@@ -3,12 +3,12 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 // Vercel-də VERCEL dəyişəni avtomatik olur -> base "/"
-// GitHub Pages-də (build zamanı) -> base "/Capstone_public_repo/"
+// GitHub Pages-də (build zamanı) -> base "/Capstone_public_/"
 export default defineConfig(({ command }) => ({
   base:
     process.env.VERCEL || command !== "build"
       ? "/"
-      : "/Capstone_public_repo/",
+      : "/Capstone_public_/",
 
   server: {
     host: "::",
