@@ -31,8 +31,8 @@ export const Fealiyyetler = () => {
                     : "bg-card text-foreground border-border hover:shadow-soft hover:-translate-y-0.5"
                 }`}
                 style={seciliMi ? {
-                  background: 'linear-gradient(135deg, hsl(150 47% 22%) 0%, hsl(92 36% 36%) 55%, hsl(38 82% 42%) 100%)',
-                  color: 'hsl(42 60% 96%)'
+                  background: 'hsl(152 28% 27%)',
+                  color: 'hsl(40 33% 96%)'
                 } : {}}
               >
                 <I className={`h-4 w-4 transition-transform duration-300 ${seciliMi ? "text-gold" : "text-primary"} group-hover:rotate-12`} />

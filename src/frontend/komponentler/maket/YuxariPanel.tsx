@@ -83,11 +83,11 @@ export const YuxariPanel = () => {
           <div className="relative">
             <Mountain
               className="h-7 w-7 transition-transform duration-500 group-hover:rotate-6 drop-shadow-md"
-              style={{ color: "hsl(42 90% 62%)" }}
+              style={{ color: "hsl(40 52% 72%)" }}
             />
             <div
               className="absolute inset-0 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ background: "hsl(38 82% 42% / 0.4)" }}
+              style={{ background: "hsl(36 50% 46% / 0.4)" }}
             />
           </div>
           <span className="font-serif text-2xl font-semibold tracking-tight text-white drop-shadow-sm">
@@ -122,7 +122,7 @@ export const YuxariPanel = () => {
           <button
             onClick={fokuslan("kendli-cagirisi", "/")}
             className="ml-3 px-4 py-2 text-sm font-bold transition-colors duration-200 border-l border-white/20 pl-5"
-            style={{ color: "hsl(42 90% 62%)" }}
+            style={{ color: "hsl(40 52% 72%)" }}
           >
             {t("nav.host")}
           </button>
@@ -142,9 +142,9 @@ export const YuxariPanel = () => {
                   aria-label="Profil"
                   className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full font-semibold text-sm transition-all duration-300 hover:scale-105"
                   style={{
-                    background: "linear-gradient(135deg, hsl(150 47% 22%) 0%, hsl(92 36% 36%) 55%, hsl(38 82% 42%) 100%)",
-                    color: "hsl(42 60% 96%)",
-                    boxShadow: "0 0 0 2px hsl(38 82% 42% / 0.6)",
+                    background: "hsl(152 28% 27%)",
+                    color: "hsl(40 33% 96%)",
+                    boxShadow: "0 0 0 2px hsl(36 50% 46% / 0.6)",
                   }}
                 >
                   {basHerfleri}
@@ -183,9 +183,9 @@ export const YuxariPanel = () => {
               <Button
                 className="rounded-full px-5 font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95 border-0"
                 style={{
-                  background: "hsl(42 60% 96%)",
-                  color: "hsl(150 47% 14%)",
-                  boxShadow: "0 2px 12px hsl(38 82% 42% / 0.28)",
+                  background: "hsl(40 33% 96%)",
+                  color: "hsl(152 22% 16%)",
+                  boxShadow: "0 2px 12px hsl(36 50% 46% / 0.28)",
                 }}
               >
                 {t("nav.login")}
@@ -209,8 +209,8 @@ export const YuxariPanel = () => {
         <div
           className="md:hidden border-t mt-3"
           style={{
-            background: "hsl(150 47% 13%)",
-            borderColor: "hsl(150 40% 22%)",
+            background: "hsl(152 22% 15%)",
+            borderColor: "hsl(152 14% 25%)",
           }}
         >
           <div className="container mx-auto px-6 py-4 flex flex-col gap-1">
@@ -221,7 +221,7 @@ export const YuxariPanel = () => {
                   to={item.to}
                   onClick={() => setOpen(false)}
                   className="py-2.5 text-white/85 hover:text-white transition-colors text-sm font-medium"
-                  style={{ borderBottom: "1px solid hsl(150 40% 22%)" }}
+                  style={{ borderBottom: "1px solid hsl(152 14% 25%)" }}
                 >
                   {item.label}
                 </Link>
@@ -231,7 +231,7 @@ export const YuxariPanel = () => {
                   href="#"
                   onClick={item.onClick}
                   className="py-2.5 text-white/85 hover:text-white transition-colors text-sm font-medium cursor-pointer"
-                  style={{ borderBottom: "1px solid hsl(150 40% 22%)" }}
+                  style={{ borderBottom: "1px solid hsl(152 14% 25%)" }}
                 >
                   {item.label}
                 </a>
@@ -245,8 +245,8 @@ export const YuxariPanel = () => {
               }}
               className="py-2.5 font-bold mt-2 pt-3 text-sm"
               style={{
-                color: "hsl(42 90% 62%)",
-                borderTop: "1px solid hsl(150 40% 22%)",
+                color: "hsl(40 52% 72%)",
+                borderTop: "1px solid hsl(152 14% 25%)",
               }}
             >
               {t("nav.host")}
@@ -256,8 +256,8 @@ export const YuxariPanel = () => {
                 <Button
                   className="w-full rounded-full mt-2 font-semibold border-0"
                   style={{
-                    background: "linear-gradient(135deg, hsl(150 47% 22%) 0%, hsl(38 82% 42%) 100%)",
-                    color: "hsl(42 60% 96%)",
+                    background: "hsl(152 28% 27%)",
+                    color: "hsl(40 33% 96%)",
                   }}
                 >
                   {t("profile.title")}
@@ -268,8 +268,8 @@ export const YuxariPanel = () => {
                 <Button
                   className="w-full rounded-full mt-2 font-semibold border-0"
                   style={{
-                    background: "hsl(42 60% 96%)",
-                    color: "hsl(150 47% 14%)",
+                    background: "hsl(40 33% 96%)",
+                    color: "hsl(152 22% 16%)",
                   }}
                 >
                   {t("nav.login")}

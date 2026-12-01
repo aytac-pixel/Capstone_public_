@@ -5,13 +5,24 @@
 //  - Karusel kartları daha kiçik və mausla saga-sola sürüklənə bilir (drag-scroll)
 //  - Arxa fon mausla dəyişmir (Sehne3D-də ləğv edildi)
 
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, MapPin, Star } from "lucide-react";
 import { Sehne3D } from "./Sehne3D";
 import { useElanlar } from "@/backend/qarmaqlar/useElanlar";
 
 const HERFLER = ["K", "ə", "n", "d", "i", "m"];
+
+// 3D səhnə yüklənmədikdə (məs. bulud teksturu açılmasa) bütün səhifə ağ qalmasın.
+class SehneQoruyucu extends Component<{ children: ReactNode }, { xeta: boolean }> {
+  state = { xeta: false };
+  static getDerivedStateFromError() {
+    return { xeta: true };
+  }
+  render() {
+    return this.state.xeta ? null : this.props.children;
+  }
+}
 
 export const Birinci3DSehife = () => {
   const [hazir, setHazir] = useState(false);
@@ -53,7 +64,9 @@ export const Birinci3DSehife = () => {
     <section className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100">
       {/* 3D arxa plan */}
       <div className="absolute inset-0">
-        <Sehne3D />
+        <SehneQoruyucu>
+          <Sehne3D />
+        </SehneQoruyucu>
       </div>
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/70" />
@@ -77,9 +90,9 @@ export const Birinci3DSehife = () => {
                   opacity: hazir ? 1 : 0,
                   transitionDelay: `${i * 130}ms`,
                   textShadow:
-                    "0 6px 24px hsl(150 47% 22% / 0.50), 0 2px 0 hsl(38 82% 42% / 0.35)",
+                    "0 6px 24px hsl(152 28% 27% / 0.50), 0 2px 0 hsl(36 50% 46% / 0.35)",
                   background:
-                    "linear-gradient(180deg, hsl(150 47% 22%) 0%, hsl(92 36% 36%) 55%, hsl(38 82% 42%) 100%)",
+                    "linear-gradient(180deg, hsl(152 28% 27%) 0%, hsl(120 16% 40%) 55%, hsl(36 50% 46%) 100%)",
                   WebkitBackgroundClip: "text",
                   backgroundClip: "text",
                   WebkitTextFillColor: "transparent",
@@ -158,8 +171,7 @@ export const Birinci3DSehife = () => {
 
         <button
           onClick={ikinciyeKes}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 transition-colors animate-bounce"
-          style={{ color: "hsl(42 28% 82%)" }}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-foreground/60 hover:text-foreground transition-colors"
         >
           <span className="text-[11px] uppercase tracking-widest font-semibold">
             Aşağı sürüşdür

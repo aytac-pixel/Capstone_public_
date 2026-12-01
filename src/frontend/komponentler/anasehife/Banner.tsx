@@ -19,21 +19,21 @@ export const Banner = () => {
     <section
       className="relative min-h-screen w-full overflow-hidden"
       style={{
-        background: "linear-gradient(160deg, hsl(150 52% 12%) 0%, hsl(148 46% 20%) 60%, hsl(92 36% 22%) 100%)",
+        background: "linear-gradient(160deg, hsl(152 22% 15%) 0%, hsl(152 20% 20%) 60%, hsl(140 14% 22%) 100%)",
       }}
     >
       {/* Dekorativ blur dairələri — mis-qızılı */}
       <div
         className="pointer-events-none absolute top-1/3 right-10 w-[420px] h-[420px] rounded-full blur-3xl"
-        style={{ background: "hsl(38 82% 42% / 0.12)" }}
+        style={{ background: "hsl(36 50% 46% / 0.12)" }}
       />
       <div
         className="pointer-events-none absolute -bottom-20 -left-20 w-[520px] h-[520px] rounded-full blur-3xl"
-        style={{ background: "hsl(92 36% 36% / 0.18)" }}
+        style={{ background: "hsl(120 16% 40% / 0.18)" }}
       />
       <div
         className="pointer-events-none absolute top-10 left-1/3 w-[300px] h-[300px] rounded-full blur-3xl"
-        style={{ background: "hsl(38 82% 42% / 0.07)" }}
+        style={{ background: "hsl(36 50% 46% / 0.07)" }}
       />
 
       <div className="container mx-auto px-6 relative z-10 min-h-screen flex flex-col justify-center pt-28 pb-20">
@@ -43,15 +43,15 @@ export const Banner = () => {
           <div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full backdrop-blur-md border animate-fade-in"
             style={{
-              background: "hsl(38 82% 42% / 0.15)",
-              borderColor: "hsl(38 82% 42% / 0.45)",
+              background: "hsl(36 50% 46% / 0.15)",
+              borderColor: "hsl(36 50% 46% / 0.45)",
               opacity: 0,
             }}
           >
-            <Sparkles className="h-3.5 w-3.5" style={{ color: "hsl(42 90% 62%)" }} />
+            <Sparkles className="h-3.5 w-3.5" style={{ color: "hsl(40 52% 72%)" }} />
             <span
               className="text-xs font-semibold uppercase tracking-wider"
-              style={{ color: "hsl(42 90% 72%)" }}
+              style={{ color: "hsl(40 48% 80%)" }}
             >
               {t("hero.tagline")}
             </span>
@@ -59,7 +59,7 @@ export const Banner = () => {
 
           {/* Hero başlıq */}
           <h1
-            className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.05] drop-shadow-2xl overflow-hidden"
+            className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.05] overflow-hidden"
             style={{ perspective: "800px", transformStyle: "preserve-3d" }}
           >
             <span
@@ -73,7 +73,7 @@ export const Banner = () => {
               style={{
                 animationDelay: "0.4s",
                 opacity: 0,
-                color: "hsl(42 90% 62%)",
+                color: "hsl(40 52% 72%)",
               }}
             >
               {t("hero.titleAccent")}
@@ -82,11 +82,11 @@ export const Banner = () => {
 
           {/* Alt başlıq */}
           <p
-            className="text-lg md:text-xl max-w-2xl leading-relaxed drop-shadow-lg animate-saga-sola"
+            className="text-lg md:text-xl max-w-2xl leading-relaxed animate-saga-sola"
             style={{
               animationDelay: "0.7s",
               opacity: 0,
-              color: "hsl(42 28% 88%)",
+              color: "hsl(40 20% 86%)",
             }}
           >
             {t("hero.subtitle")}
@@ -95,11 +95,11 @@ export const Banner = () => {
           {/* Animasiya keyframe */}
           <style>{`
             @keyframes saga-sola {
-              0%   { opacity: 0; transform: translateX(120px); }
+              0%   { opacity: 0; transform: translateX(24px); }
               100% { opacity: 1; transform: translateX(0);     }
             }
             .animate-saga-sola {
-              animation: saga-sola 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+              animation: saga-sola 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
             }
           `}</style>
 
@@ -116,23 +116,23 @@ export const Banner = () => {
             <div
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-md border"
               style={{
-                background: "hsl(150 47% 8% / 0.45)",
-                borderColor: "hsl(42 60% 96% / 0.25)",
+                background: "hsl(152 22% 10% / 0.45)",
+                borderColor: "hsl(40 33% 96% / 0.18)",
               }}
             >
-              <MapPin className="h-3.5 w-3.5" style={{ color: "hsl(42 90% 62%)" }} />
+              <MapPin className="h-3.5 w-3.5" style={{ color: "hsl(40 52% 72%)" }} />
               <span className="text-xs font-medium text-white">120+ kənd · 26 region</span>
             </div>
             <div
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full backdrop-blur-md border"
               style={{
-                background: "hsl(150 47% 8% / 0.45)",
-                borderColor: "hsl(42 60% 96% / 0.25)",
+                background: "hsl(152 22% 10% / 0.45)",
+                borderColor: "hsl(40 33% 96% / 0.18)",
               }}
             >
-              <Star className="h-3.5 w-3.5" style={{ fill: "hsl(42 90% 62%)", color: "hsl(42 90% 62%)" }} />
+              <Star className="h-3.5 w-3.5" style={{ fill: "hsl(40 52% 72%)", color: "hsl(40 52% 72%)" }} />
               <span className="text-xs font-bold text-white">4.9</span>
-              <span className="text-[11px]" style={{ color: "hsl(42 28% 78%)" }}>· 2,400+ qonaq</span>
+              <span className="text-[11px]" style={{ color: "hsl(40 16% 76%)" }}>· 2,400+ qonaq</span>
             </div>
           </div>
         </div>

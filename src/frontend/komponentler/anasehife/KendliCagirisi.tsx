@@ -42,7 +42,7 @@ export const KendliCagirisi = () => {
                   <Button
                     size="lg"
                     className="rounded-full hover:shadow-gold transition-all duration-300 px-7 py-6 text-base font-semibold group border-0"
-                    style={{ background: 'hsl(38 82% 42%)', color: 'hsl(42 60% 96%)' }}
+                    style={{ background: 'hsl(36 50% 46%)', color: 'hsl(40 33% 96%)' }}
                   >
                     {t("hostCta.button")}
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -54,7 +54,7 @@ export const KendliCagirisi = () => {
 
             <div className="hidden lg:block">
               <div className="relative ml-auto max-w-sm">
-                <div className="glass-dark rounded-2xl p-6 backdrop-blur-xl border border-gold/20 animate-float-slow">
+                <div className="glass-dark rounded-2xl p-6 backdrop-blur-xl border border-gold/20">
                   <div className="text-background/60 text-xs uppercase tracking-widest mb-2">
                     Bu ay qazanc
                   </div>
@@ -64,7 +64,7 @@ export const KendliCagirisi = () => {
                     Yalnız 3% komissiya · Aylıq ödəniş
                   </div>
                 </div>
-                <div className="absolute -top-6 -right-6 glass-dark rounded-xl p-3 backdrop-blur-xl border border-gold/20 animate-float">
+                <div className="absolute -top-6 -right-6 glass-dark rounded-xl p-3 backdrop-blur-xl border border-gold/20">
                   <div className="text-2xl">⭐ 4.9</div>
                 </div>
               </div>

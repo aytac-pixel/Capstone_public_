@@ -6,9 +6,9 @@ export const NeceIsleyir = () => {
   const { t } = useTranslation();
 
   const addimlar = [
-    { ikon: Search, baslq: t("how.step1Title"), tesvir: t("how.step1Desc"), reng: "from-emerald-800 to-emerald-600" },
-    { ikon: MousePointerClick, baslq: t("how.step2Title"), tesvir: t("how.step2Desc"), reng: "from-emerald-700 to-lime-700" },
-    { ikon: Heart, baslq: t("how.step3Title"), tesvir: t("how.step3Desc"), reng: "from-amber-600 to-amber-400" },
+    { ikon: Search, baslq: t("how.step1Title"), tesvir: t("how.step1Desc"), reng: "bg-primary text-primary-foreground" },
+    { ikon: MousePointerClick, baslq: t("how.step2Title"), tesvir: t("how.step2Desc"), reng: "bg-primary/10 text-primary" },
+    { ikon: Heart, baslq: t("how.step3Title"), tesvir: t("how.step3Desc"), reng: "bg-gold/15 text-gold" },
   ];
 
   return (
@@ -28,13 +28,12 @@ export const NeceIsleyir = () => {
           {addimlar.map((s, i) => (
             <div
               key={s.baslq}
-              className="group relative bg-card rounded-2xl p-8 shadow-soft hover:shadow-elegant transition-all duration-500 hover:-translate-y-2"
+              className="group relative bg-card rounded-2xl p-8 shadow-soft hover:shadow-elegant transition-shadow duration-200"
             >
               <div
-                className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${s.reng} flex items-center justify-center shadow-soft animate-float mb-6`}
-                style={{ animationDelay: `${i * 0.5}s` }}
+                className={`w-16 h-16 rounded-2xl ${s.reng} flex items-center justify-center mb-6`}
               >
-                <s.ikon className="h-7 w-7 text-primary-foreground" />
+                <s.ikon className="h-7 w-7" />
               </div>
               <h3 className="font-serif text-2xl font-medium mb-3 text-foreground">{s.baslq}</h3>
               <p className="text-muted-foreground leading-relaxed">{s.tesvir}</p>
