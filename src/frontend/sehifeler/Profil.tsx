@@ -121,7 +121,7 @@ const Profil = () => {
               {basHerfleri}
             </div>
             <div>
-              <h1 className="font-serif text-3xl font-medium text-foreground">
+              <h1 className="text-3xl font-semibold text-foreground">
                 Salam!
               </h1>
               <p className="text-base text-foreground/80 font-medium mt-1">
@@ -133,7 +133,7 @@ const Profil = () => {
           {/* Profil məlumatları kartı */}
           <div className="bg-card rounded-2xl p-6 ring-1 ring-border shadow-soft mb-6">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="font-serif text-xl font-medium text-foreground">
+              <h2 className="text-xl font-semibold text-foreground">
                 {t("profile.personalInfo")}
               </h2>
               {!redakteRejimi ? (
@@ -209,7 +209,7 @@ const Profil = () => {
           {/* Parol dəyişdirmə kartı (eyni səhifədə açılır) */}
           <div className="bg-card rounded-2xl p-6 ring-1 ring-border shadow-soft mb-6">
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-xl font-medium text-foreground">
+              <h2 className="text-xl font-semibold text-foreground">
                 {t("profile.changePassword")}
               </h2>
               <Button

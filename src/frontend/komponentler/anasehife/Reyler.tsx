@@ -35,7 +35,7 @@ export const Reyler = () => {
     <section className="py-16 bg-gradient-to-b from-background to-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif font-semibold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
             {t("reviews.title", "Qonaq Rəyləri")}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -50,7 +50,7 @@ export const Reyler = () => {
               className="bg-card rounded-xl p-6 shadow-elegant border border-border hover:shadow-gold transition-all duration-300"
             >
               <Quote className="h-8 w-8 text-gold mb-4" />
-              <p className="text-foreground mb-4 italic leading-relaxed">
+              <p className="text-foreground mb-4 leading-relaxed">
                 "{rey.sitat}"
               </p>
               <div className="flex items-center justify-between">

@@ -8,17 +8,16 @@ export const NeceIsleyir = () => {
   const addimlar = [
     { ikon: Search, baslq: t("how.step1Title"), tesvir: t("how.step1Desc"), reng: "bg-primary text-primary-foreground" },
     { ikon: MousePointerClick, baslq: t("how.step2Title"), tesvir: t("how.step2Desc"), reng: "bg-primary/10 text-primary" },
-    { ikon: Heart, baslq: t("how.step3Title"), tesvir: t("how.step3Desc"), reng: "bg-gold/15 text-gold" },
+    { ikon: Heart, baslq: t("how.step3Title"), tesvir: t("how.step3Desc"), reng: "bg-accent text-primary" },
   ];
 
   return (
     <section className="py-24 bg-secondary/40 relative overflow-hidden">
       <div className="absolute top-20 right-10 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
-      <div className="absolute bottom-20 left-10 w-96 h-96 rounded-full bg-gold/5 blur-3xl" />
 
       <div className="container mx-auto px-6 relative">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="font-serif text-4xl md:text-5xl font-medium text-foreground">
+          <h2 className="text-4xl md:text-5xl font-semibold text-foreground">
             {t("how.title")}
           </h2>
           <p className="mt-3 text-muted-foreground">{t("how.subtitle")}</p>
@@ -35,7 +34,7 @@ export const NeceIsleyir = () => {
               >
                 <s.ikon className="h-7 w-7" />
               </div>
-              <h3 className="font-serif text-2xl font-medium mb-3 text-foreground">{s.baslq}</h3>
+              <h3 className="text-2xl font-semibold mb-3 text-foreground">{s.baslq}</h3>
               <p className="text-muted-foreground leading-relaxed">{s.tesvir}</p>
 
               {i < addimlar.length - 1 && (

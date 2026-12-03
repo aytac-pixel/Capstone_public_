@@ -28,12 +28,12 @@ const Admin = () => {
           .map(([k, ad]) => (
             <div key={k} className="bg-card rounded-2xl ring-1 ring-border p-4">
               <p className="text-xs text-muted-foreground">{ad}</p>
-              <p className="font-serif text-3xl">{a.statistika?.[k] ?? "–"}</p>
+              <p className="text-3xl">{a.statistika?.[k] ?? "–"}</p>
             </div>
           ))}
       </div>
 
-      <h2 className="font-serif text-2xl mb-3">Şikayətlər</h2>
+      <h2 className="text-2xl mb-3">Şikayətlər</h2>
       <div className="grid gap-2 mb-10">
         {a.sikayetler.map((s) => (
           <Kart key={s.id}>
@@ -47,7 +47,7 @@ const Admin = () => {
         ))}
       </div>
 
-      <h2 className="font-serif text-2xl mb-3">İstifadəçilər</h2>
+      <h2 className="text-2xl mb-3">İstifadəçilər</h2>
       <div className="grid gap-2 mb-10">
         {a.istifadeciler.map((u) => (
           <Kart key={u.id}>
@@ -60,7 +60,7 @@ const Admin = () => {
         ))}
       </div>
 
-      <h2 className="font-serif text-2xl mb-3">Komissiya faizi</h2>
+      <h2 className="text-2xl mb-3">Komissiya faizi</h2>
       <Kart className="mb-2">
         <span className="text-sm">Cari: <b>{a.komissiya[0]?.faiz ?? "–"}%</b></span>
         <Input type="number" className="w-28" placeholder="Yeni %" value={faiz} onChange={(e) => setFaiz(e.target.value)} />
@@ -68,7 +68,7 @@ const Admin = () => {
       </Kart>
       <p className="text-xs text-muted-foreground mb-10">Köhnə faizlər dəyişmir, hər dəyişiklik tarixçədə yeni sətirdir.</p>
 
-      <h2 className="font-serif text-2xl mb-3">Audit jurnalı</h2>
+      <h2 className="text-2xl mb-3">Audit jurnalı</h2>
       <div className="text-sm grid gap-1">
         {a.audit.map((l) => (
           <div key={l.id} className="flex gap-3 border-b border-border py-1">

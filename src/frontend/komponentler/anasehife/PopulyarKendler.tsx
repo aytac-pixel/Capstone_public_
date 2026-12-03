@@ -30,7 +30,7 @@ export const PopulyarKendler = () => {
         {/* Sola hizalanmış başlıq + sağda "Hamısını göstər" */}
         <div className="flex items-end justify-between mb-10 gap-4">
           <div>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground">
+            <h2 className="text-3xl md:text-4xl font-semibold text-foreground">
               {t("villages.title")}
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
@@ -68,13 +68,13 @@ export const PopulyarKendler = () => {
               </div>
 
               <div className="absolute bottom-0 left-0 right-0 p-3 text-background">
-                <h3 className="font-serif text-lg font-medium leading-tight">{v.ad}</h3>
+                <h3 className="text-lg font-semibold leading-tight">{v.ad}</h3>
                 <p className="text-[11px] text-background/75 mb-1.5 line-clamp-1">{v.tesvir}</p>
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-wider text-gold font-semibold">
+                  <span className="text-[10px] uppercase tracking-wider text-white/80 font-semibold">
                     {t("villages.homes", { count: v.evler })}
                   </span>
-                  <span className="w-7 h-7 rounded-full bg-gold/90 text-foreground flex items-center justify-center text-xs transition-all duration-500 group-hover:bg-gold group-hover:scale-110">
+                  <span className="w-7 h-7 rounded-full bg-white text-primary flex items-center justify-center text-xs transition-colors">
                     →
                   </span>
                 </div>

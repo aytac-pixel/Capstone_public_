@@ -118,7 +118,7 @@ const EviniYerleshdir = () => {
       <main className="flex-1 pt-28 pb-20">
         <div id="elan-hero" className="container mx-auto px-6 max-w-3xl">
           <div className="text-center mb-10">
-            <h1 className="font-serif text-4xl font-medium text-foreground">
+            <h1 className="text-4xl font-semibold text-foreground">
               Evini yerləşdir
             </h1>
             <p className="text-muted-foreground mt-2">
@@ -133,7 +133,7 @@ const EviniYerleshdir = () => {
           >
             {/* Addım 1: əsas məlumatlar */}
             <section className="space-y-4">
-              <h2 className="font-serif text-xl flex items-center gap-2">
+              <h2 className="text-xl flex items-center gap-2">
                 <Home className="h-5 w-5 text-primary" />
                 Əsas məlumatlar
               </h2>
@@ -168,7 +168,7 @@ const EviniYerleshdir = () => {
 
             {/* Addım 2: media + xidmətlər */}
             <section className="space-y-4 border-t border-border pt-6">
-              <h2 className="font-serif text-xl flex items-center gap-2">
+              <h2 className="text-xl flex items-center gap-2">
                 <ImagePlus className="h-5 w-5 text-primary" />
                 Şəkillər və xidmətlər
               </h2>
@@ -188,7 +188,7 @@ const EviniYerleshdir = () => {
 
             {/* Addım 3: qiymət + təsvir */}
             <section className="space-y-4 border-t border-border pt-6">
-              <h2 className="font-serif text-xl flex items-center gap-2">
+              <h2 className="text-xl flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-primary" />
                 Qiymət və təsvir
               </h2>

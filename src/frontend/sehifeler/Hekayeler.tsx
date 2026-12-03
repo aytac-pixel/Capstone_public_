@@ -38,7 +38,7 @@ const Hekayeler = () => {
         <div className="container mx-auto px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <BookOpen className="h-8 w-8 text-primary mx-auto mb-3" />
-            <h1 className="font-serif text-4xl md:text-5xl font-medium text-foreground">
+            <h1 className="text-4xl md:text-5xl font-semibold text-foreground">
               Hekayələr
             </h1>
             <p className="text-muted-foreground mt-2">
@@ -59,11 +59,11 @@ const Hekayeler = () => {
                     />
                   </div>
                   <div className="p-5">
-                    <h2 className="font-serif text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                    <h2 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
                       {h.ad_soyad}
                     </h2>
                     <p className="text-xs text-muted-foreground">{h.seher}</p>
-                    <p className="text-sm text-foreground/80 mt-3 line-clamp-4 italic">"{h.metn}"</p>
+                    <p className="text-sm text-foreground/80 mt-3 line-clamp-4">"{h.metn}"</p>
                   </div>
                 </article>
               ))}

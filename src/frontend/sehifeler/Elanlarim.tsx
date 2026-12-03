@@ -32,7 +32,7 @@ const Elanlarim = () => {
     return (
       <Kart>
         <div className="flex-1 min-w-[200px]">
-          <Link to={`/elan/${e.slug}`} className="font-serif text-2xl font-medium hover:text-primary">{e.baslq}</Link>
+          <Link to={`/elan/${e.slug}`} className="text-2xl font-semibold hover:text-primary">{e.baslq}</Link>
           <p className="text-sm text-muted-foreground">{e.region}, {e.rayon} · {e.qiymet} ₼ / gecə</p>
         </div>
         <Nisan>{STATUS[e.status]}</Nisan>
@@ -61,7 +61,7 @@ const Elanlarim = () => {
         : <div className="grid gap-4">{elanlar.map((e) => <ElanKarti key={e.id} e={e} />)}</div>}
 
       <section className="mt-12">
-        <h2 className="font-serif text-2xl mb-2">Ödəniş hesabı</h2>
+        <h2 className="text-2xl mb-2">Ödəniş hesabı</h2>
         <p className="text-sm text-muted-foreground mb-4">Qazancınız (komissiya çıxılmaqla) bu hesaba köçürülür.</p>
         <Kart>
           <Input placeholder="Hesab sahibi" className="w-56" value={hesab.sahib} onChange={(x) => setHesab({ ...hesab, sahib: x.target.value })} />

@@ -1,16 +1,4 @@
-// YuxariPanel — Premium Navbar
-// Design: "Azərbaycan Torpağı"
-// ─────────────────────────────────────────────────────────────
-// Readability fix:
-//   • scroll=false → navbar-transparent (dark semi-opaque bg + white text)
-//   • scroll=true  → navbar-solid (deep emerald + white text)
-//   Both states guarantee white/cream text on dark bg → always readable.
-// Premium touches:
-//   • Gold animated underline on hover (nav-link-underline)
-//   • Copper-gold "Elan yerləşdir" accent link
-//   • "Daxil ol" button: solid cream bg + dark text (high contrast)
-//   • Logo: white text + amber mountain icon glow
-// ─────────────────────────────────────────────────────────────
+// YuxariPanel — sadə ağ navbar, yaşıl mətn və düymələr.
 import { useEffect, useState } from "react";
 import { Link, NavLink as RNavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -90,17 +78,8 @@ export const YuxariPanel = () => {
       <div className="container mx-auto px-6 flex items-center justify-between">
         {/* ── Logo ── */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="relative">
-            <Mountain
-              className="h-7 w-7 transition-transform duration-500 group-hover:rotate-6 drop-shadow-md"
-              style={{ color: "hsl(40 52% 72%)" }}
-            />
-            <div
-              className="absolute inset-0 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ background: "hsl(36 50% 46% / 0.4)" }}
-            />
-          </div>
-          <span className="font-serif text-2xl font-semibold tracking-tight text-white drop-shadow-sm">
+          <Mountain className="h-6 w-6 text-primary" />
+          <span className="text-xl font-semibold tracking-tight text-primary">
             Kəndim
           </span>
         </Link>
@@ -112,7 +91,7 @@ export const YuxariPanel = () => {
               <RNavLink
                 key={i}
                 to={item.to}
-                className="nav-link-underline px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors duration-200"
+                className="px-4 py-2 text-sm font-medium text-foreground/75 hover:text-primary transition-colors duration-200"
               >
                 {item.label}
               </RNavLink>
@@ -121,18 +100,17 @@ export const YuxariPanel = () => {
                 key={i}
                 href="#"
                 onClick={item.onClick}
-                className="nav-link-underline px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors duration-200 cursor-pointer"
+                className="px-4 py-2 text-sm font-medium text-foreground/75 hover:text-primary transition-colors duration-200 cursor-pointer"
               >
                 {item.label}
               </a>
             )
           )}
 
-          {/* Elan yerləşdir — copper-gold accent */}
+          {/* Elan yerləşdir */}
           <button
             onClick={fokuslan("kendli-cagirisi", "/")}
-            className="ml-3 px-4 py-2 text-sm font-bold transition-colors duration-200 border-l border-white/20 pl-5"
-            style={{ color: "hsl(40 52% 72%)" }}
+            className="ml-3 px-4 py-2 text-sm font-semibold text-primary hover:underline underline-offset-4 border-l border-border pl-5"
           >
             {t("nav.host")}
           </button>
@@ -141,7 +119,7 @@ export const YuxariPanel = () => {
         {/* ── Right actions ── */}
         <div className="flex items-center gap-2">
           {/* Language selector */}
-          <div className="[&_button]:text-white [&_button]:border-white/30 [&_button:hover]:bg-white/10">
+          <div>
             <DilSecici />
           </div>
 
@@ -150,12 +128,7 @@ export const YuxariPanel = () => {
               <DropdownMenuTrigger asChild>
                 <button
                   aria-label="Profil"
-                  className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full font-semibold text-sm transition-all duration-300 hover:scale-105"
-                  style={{
-                    background: "hsl(152 28% 27%)",
-                    color: "hsl(40 33% 96%)",
-                    boxShadow: "0 0 0 2px hsl(36 50% 46% / 0.6)",
-                  }}
+                  className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full font-semibold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   {basHerfleri}
                 </button>
@@ -175,12 +148,7 @@ export const YuxariPanel = () => {
           ) : (
             <Link to="/giris" className="hidden sm:block">
               <Button
-                className="rounded-full px-5 font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95 border-0"
-                style={{
-                  background: "hsl(40 33% 96%)",
-                  color: "hsl(152 22% 16%)",
-                  boxShadow: "0 2px 12px hsl(36 50% 46% / 0.28)",
-                }}
+                className="rounded-full px-5 font-semibold text-sm"
               >
                 {t("nav.login")}
               </Button>
@@ -190,7 +158,7 @@ export const YuxariPanel = () => {
           {/* Mobile menu toggle */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
+            className="md:hidden p-2 rounded-lg text-foreground hover:bg-muted transition-colors"
             aria-label="menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -201,11 +169,7 @@ export const YuxariPanel = () => {
       {/* ── Mobile menu ── */}
       {open && (
         <div
-          className="md:hidden border-t mt-3"
-          style={{
-            background: "hsl(152 22% 15%)",
-            borderColor: "hsl(152 14% 25%)",
-          }}
+          className="md:hidden border-t border-border mt-3 bg-background"
         >
           <div className="container mx-auto px-6 py-4 flex flex-col gap-1">
             {navItems.map((item, i) =>
@@ -214,8 +178,8 @@ export const YuxariPanel = () => {
                   key={i}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className="py-2.5 text-white/85 hover:text-white transition-colors text-sm font-medium"
-                  style={{ borderBottom: "1px solid hsl(152 14% 25%)" }}
+                  className="py-2.5 text-foreground/80 hover:text-primary transition-colors text-sm font-medium"
+                  style={{ borderBottom: "1px solid hsl(var(--border))" }}
                 >
                   {item.label}
                 </Link>
@@ -224,8 +188,8 @@ export const YuxariPanel = () => {
                   key={i}
                   href="#"
                   onClick={item.onClick}
-                  className="py-2.5 text-white/85 hover:text-white transition-colors text-sm font-medium cursor-pointer"
-                  style={{ borderBottom: "1px solid hsl(152 14% 25%)" }}
+                  className="py-2.5 text-foreground/80 hover:text-primary transition-colors text-sm font-medium cursor-pointer"
+                  style={{ borderBottom: "1px solid hsl(var(--border))" }}
                 >
                   {item.label}
                 </a>
@@ -237,27 +201,19 @@ export const YuxariPanel = () => {
                 setOpen(false);
                 fokuslan("kendli-cagirisi", "/")(e);
               }}
-              className="py-2.5 font-bold mt-2 pt-3 text-sm"
-              style={{
-                color: "hsl(40 52% 72%)",
-                borderTop: "1px solid hsl(152 14% 25%)",
-              }}
+              className="py-2.5 font-semibold mt-2 pt-3 text-sm text-primary border-t border-border"
             >
               {t("nav.host")}
             </a>
             {istifadeci && hesabLinkleri.map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2 text-white/85 hover:text-white text-sm">
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2 text-foreground/80 hover:text-primary text-sm">
                 {l.ad}
               </Link>
             ))}
             {istifadeci ? (
               <Link to="/profil" onClick={() => setOpen(false)}>
                 <Button
-                  className="w-full rounded-full mt-2 font-semibold border-0"
-                  style={{
-                    background: "hsl(152 28% 27%)",
-                    color: "hsl(40 33% 96%)",
-                  }}
+                  className="w-full rounded-full mt-2 font-semibold"
                 >
                   {t("profile.title")}
                 </Button>
@@ -265,11 +221,7 @@ export const YuxariPanel = () => {
             ) : (
               <Link to="/giris" onClick={() => setOpen(false)}>
                 <Button
-                  className="w-full rounded-full mt-2 font-semibold border-0"
-                  style={{
-                    background: "hsl(40 33% 96%)",
-                    color: "hsl(152 22% 16%)",
-                  }}
+                  className="w-full rounded-full mt-2 font-semibold"
                 >
                   {t("nav.login")}
                 </Button>

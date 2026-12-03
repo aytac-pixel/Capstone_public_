@@ -105,7 +105,7 @@ const RegionDetal = () => {
         <YuxariPanel />
         <main className="flex-1 flex items-center justify-center pt-32 pb-20">
           <div className="text-center">
-            <h1 className="font-serif text-3xl">Region tapılmadı</h1>
+            <h1 className="text-3xl">Region tapılmadı</h1>
             <Link to="/elanlar" className="text-primary underline mt-3 inline-block">
               Bütün elanlara bax
             </Link>
@@ -269,7 +269,7 @@ const RegionDetal = () => {
           </nav>
 
           <div className="mb-8">
-            <h1 className="font-serif text-3xl md:text-4xl font-medium text-foreground">
+            <h1 className="text-3xl md:text-4xl font-semibold text-foreground">
               {region ? region.ad : bolgeAdi || "Bütün Elanlar"}
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -303,16 +303,16 @@ const RegionDetal = () => {
                       />
                       {/* Sol kuncdə xəritə ikonu + kənd adı */}
                       <div className="absolute top-2 left-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-dark text-background text-[11px] font-semibold backdrop-blur-md">
-                        <MapPin className="h-3 w-3 text-gold" />
+                        <MapPin className="h-3 w-3 text-gold-light" />
                         {e.rayon}
                       </div>
                       <div className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full glass-dark text-background text-[11px] font-semibold">
-                        <Star className="h-3 w-3 fill-gold text-gold" />
+                        <Star className="h-3 w-3 fill-gold-light text-gold-light" />
                         {e.reyting}
                       </div>
                     </div>
                     <div className="p-4">
-                      <h3 className="font-serif text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                      <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
                         {e.baslq}
                       </h3>
                       <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-1">
@@ -339,7 +339,7 @@ const RegionDetal = () => {
                       </div>
                       <div className="mt-3 pt-3 border-t border-border flex items-center justify-between">
                         <div>
-                          <span className="font-serif text-lg font-semibold text-foreground">
+                          <span className="text-lg font-semibold text-foreground">
                             {yekunQiymet}₼
                           </span>
                           <span className="text-[11px] text-muted-foreground"> / gecə</span>

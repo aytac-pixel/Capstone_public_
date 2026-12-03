@@ -34,8 +34,7 @@ export const AxtarisPaneli = () => {
 
   return (
     <div
-      className="glass rounded-2xl p-2 md:p-3 shadow-elegant border border-white/40 max-w-3xl mx-auto md:mx-0 animate-fade-in"
-      style={{ animationDelay: "0.6s", opacity: 0 }}
+      className="bg-card rounded-2xl p-2 md:p-3 shadow-soft border border-border max-w-3xl mx-auto md:mx-0"
     >
       <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1.1fr_auto] gap-1">
         <BolgeSecici deyer={bolge} deyisdi={setBolge} />
@@ -45,8 +44,7 @@ export const AxtarisPaneli = () => {
         <Button
           size="lg"
           onClick={axtar}
-          className="rounded-xl hover:shadow-gold transition-all duration-300 px-6 h-auto md:h-full border-0 font-semibold"
-          style={{ background: 'hsl(152 28% 27%)', color: 'hsl(40 33% 96%)' }}
+          className="rounded-xl px-6 h-auto md:h-full font-semibold"
         >
           <Search className="h-5 w-5 md:mr-2" />
           <span className="md:inline">{t("hero.search")}</span>

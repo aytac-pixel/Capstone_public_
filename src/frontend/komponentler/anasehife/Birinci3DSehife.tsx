@@ -61,7 +61,7 @@ export const Birinci3DSehife = () => {
   };
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100">
+    <section className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-accent to-background">
       {/* 3D arxa plan */}
       <div className="absolute inset-0">
         <SehneQoruyucu>
@@ -69,16 +69,14 @@ export const Birinci3DSehife = () => {
         </SehneQoruyucu>
       </div>
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/70" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background/30 to-transparent" />
 
       {/* "Kəndim" yazısı — mərkəzdə */}
       <div className="relative z-10 h-full flex flex-col items-center justify-center px-6">
         <h1
-          className="font-serif font-semibold text-foreground select-none"
+          className="font-semibold text-primary select-none"
           style={{ perspective: "800px", transformStyle: "preserve-3d" }}
         >
-          <span className="flex items-end gap-1 md:gap-2 text-7xl md:text-9xl drop-shadow-2xl">
+          <span className="flex items-end gap-0.5 md:gap-1 text-7xl md:text-9xl tracking-tight">
             {HERFLER.map((h, i) => (
               <span
                 key={i}
@@ -89,13 +87,6 @@ export const Birinci3DSehife = () => {
                     : "translateY(80px) translateZ(-200px) scale(0.4)",
                   opacity: hazir ? 1 : 0,
                   transitionDelay: `${i * 130}ms`,
-                  textShadow:
-                    "0 6px 24px hsl(152 28% 27% / 0.50), 0 2px 0 hsl(36 50% 46% / 0.35)",
-                  background:
-                    "linear-gradient(180deg, hsl(152 28% 27%) 0%, hsl(120 16% 40%) 55%, hsl(36 50% 46%) 100%)",
-                  WebkitBackgroundClip: "text",
-                  backgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
                 }}
               >
                 {h}
@@ -130,11 +121,7 @@ export const Birinci3DSehife = () => {
                   // əgər sürükləmə baş veribsə klik baş vermir
                   if (Math.abs(ev.clientX - drag.current.startX) > 5) ev.preventDefault();
                 }}
-                className="block w-52 shrink-0 rounded-xl overflow-hidden bg-card shadow-elegant ring-1 ring-border hover:ring-gold transition-all duration-500"
-                style={{
-                  transform: `rotateY(${i % 2 === 0 ? -8 : -4}deg)`,
-                  transformOrigin: "center",
-                }}
+                className="block w-52 shrink-0 rounded-xl overflow-hidden bg-card shadow-soft ring-1 ring-border hover:ring-primary transition-all duration-300"
               >
                 <div className="relative h-32">
                   <img
@@ -148,18 +135,18 @@ export const Birinci3DSehife = () => {
                   <div className="absolute bottom-0 left-0 right-0 p-2 text-background">
                     <div className="flex items-center justify-between text-[10px]">
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-2.5 w-2.5 text-gold" />
+                        <MapPin className="h-2.5 w-2.5" />
                         {e.rayon}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Star className="h-2.5 w-2.5 fill-gold text-gold" />
+                        <Star className="h-2.5 w-2.5 fill-current" />
                         {e.reyting}
                       </span>
                     </div>
-                    <h3 className="font-serif text-xs font-semibold mt-0.5 truncate">
+                    <h3 className="text-xs font-semibold mt-0.5 truncate">
                       {e.baslq}
                     </h3>
-                    <div className="text-[11px] text-gold font-semibold">
+                    <div className="text-[11px] font-semibold">
                       {Math.round(e.qiymet * 1.03)}₼/gecə
                     </div>
                   </div>
