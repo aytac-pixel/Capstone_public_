@@ -1,8 +1,9 @@
-// Qonaq rəyləri bölməsi (nömrələmə silindi).
+// Qonaq rəyləri: bazadakı son rəylər; baza boşdursa nümunə rəylər göstərilir.
 import { useTranslation } from "react-i18next";
 import { Star, Quote } from "lucide-react";
+import { useReyler } from "@/backend/api";
 
-const reyler = [
+const NUMUNE = [
   {
     sitat: "Xınalıqdakı 3 gün ömürlük xatirə oldu. Ev sahibəsi Səkinə xala bizi ailə kimi qarşıladı, yerli yeməklər inanılmaz idi.",
     ad: "Aysel Məmmədova",
@@ -25,6 +26,10 @@ const reyler = [
 
 export const Reyler = () => {
   const { t } = useTranslation();
+  const { reyler: db } = useReyler();
+  const reyler = db.length
+    ? db.slice(0, 3).map((r) => ({ sitat: r.metn, ad: r.ad_soyad || "Qonaq", yer: "", reyting: r.ulduz }))
+    : NUMUNE;
 
   return (
     <section className="py-16 bg-gradient-to-b from-background to-muted/30">

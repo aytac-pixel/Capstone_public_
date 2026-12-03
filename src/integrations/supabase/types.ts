@@ -14,126 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
-      rezervasiyalar: {
+      audit_jurnali: {
         Row: {
-          id: string
-          elan_id: string
-          qonaq_id: string
-          giris: string
-          cixis: string
-          qonaq_sayi: number
-          mebleg: number
-          komissiya: number
-          cem: number
-          status: string
-          yaradilma_tarixi: string
+          cedvel: string
+          detallar: Json | null
+          emeliyyat: string
+          icraci_id: string | null
+          id: number
+          qeyd_id: string | null
+          tarix: string
         }
         Insert: {
-          id?: string
-          elan_id: string
-          qonaq_id: string
-          giris: string
-          cixis: string
-          qonaq_sayi?: number
-          mebleg?: number
-          komissiya?: number
-          cem?: number
-          status?: string
-          yaradilma_tarixi?: string
+          cedvel: string
+          detallar?: Json | null
+          emeliyyat: string
+          icraci_id?: string | null
+          id?: number
+          qeyd_id?: string | null
+          tarix?: string
         }
         Update: {
-          id?: string
-          elan_id?: string
-          qonaq_id?: string
-          giris?: string
-          cixis?: string
-          qonaq_sayi?: number
-          mebleg?: number
-          komissiya?: number
-          cem?: number
-          status?: string
-          yaradilma_tarixi?: string
-        }
-        Relationships: []
-      }
-      odenisler: {
-        Row: {
-          id: string
-          rezervasiya_id: string
-          mebleg: number
-          komissiya: number
-          status: string
-          yaradilma_tarixi: string
-        }
-        Insert: {
-          id?: string
-          rezervasiya_id: string
-          mebleg: number
-          komissiya: number
-          status?: string
-          yaradilma_tarixi?: string
-        }
-        Update: {
-          id?: string
-          rezervasiya_id?: string
-          mebleg?: number
-          komissiya?: number
-          status?: string
-          yaradilma_tarixi?: string
-        }
-        Relationships: []
-      }
-      mesajlar: {
-        Row: {
-          id: string
-          rezervasiya_id: string
-          gonderen_id: string
-          metn: string
-          yaradilma_tarixi: string
-        }
-        Insert: {
-          id?: string
-          rezervasiya_id: string
-          gonderen_id: string
-          metn: string
-          yaradilma_tarixi?: string
-        }
-        Update: {
-          id?: string
-          rezervasiya_id?: string
-          gonderen_id?: string
-          metn?: string
-          yaradilma_tarixi?: string
-        }
-        Relationships: []
-      }
-      sikayetler: {
-        Row: {
-          id: string
-          sikayetci_id: string
-          elan_id: string | null
-          rezervasiya_id: string | null
-          sebeb: string
-          status: string
-          yaradilma_tarixi: string
-        }
-        Insert: {
-          id?: string
-          sikayetci_id: string
-          elan_id?: string | null
-          rezervasiya_id?: string | null
-          sebeb: string
-          status?: string
-          yaradilma_tarixi?: string
-        }
-        Update: {
-          id?: string
-          sikayetci_id?: string
-          elan_id?: string | null
-          rezervasiya_id?: string | null
-          sebeb?: string
-          status?: string
-          yaradilma_tarixi?: string
+          cedvel?: string
+          detallar?: Json | null
+          emeliyyat?: string
+          icraci_id?: string | null
+          id?: number
+          qeyd_id?: string | null
+          tarix?: string
         }
         Relationships: []
       }
@@ -141,69 +48,65 @@ export type Database = {
         Row: {
           id: string
           istifadeci_id: string
+          kanal: string
           metn: string
-          link: string | null
+          novu: string
           oxunub: boolean
+          rezervasiya_id: string | null
           yaradilma_tarixi: string
         }
         Insert: {
           id?: string
           istifadeci_id: string
+          kanal?: string
           metn: string
-          link?: string | null
+          novu?: string
           oxunub?: boolean
+          rezervasiya_id?: string | null
           yaradilma_tarixi?: string
         }
         Update: {
           id?: string
           istifadeci_id?: string
+          kanal?: string
           metn?: string
-          link?: string | null
+          novu?: string
           oxunub?: boolean
+          rezervasiya_id?: string | null
           yaradilma_tarixi?: string
         }
         Relationships: []
       }
-      audit_jurnali: {
+      elan_bloklari: {
         Row: {
-          id: number
-          cedvel: string
-          emeliyyat: string
-          qeyd_id: string | null
-          istifadeci_id: string | null
-          kohne: Json | null
-          yeni: Json | null
-          tarix: string
+          baslama: string
+          bitme: string
+          elan_id: string
+          id: string
+          sebeb: string
         }
         Insert: {
-          id?: number
-          cedvel: string
-          emeliyyat: string
-          qeyd_id?: string | null
-          istifadeci_id?: string | null
-          kohne?: Json | null
-          yeni?: Json | null
-          tarix?: string
+          baslama: string
+          bitme: string
+          elan_id: string
+          id?: string
+          sebeb?: string
         }
         Update: {
-          id?: number
-          cedvel?: string
-          emeliyyat?: string
-          qeyd_id?: string | null
-          istifadeci_id?: string | null
-          kohne?: Json | null
-          yeni?: Json | null
-          tarix?: string
+          baslama?: string
+          bitme?: string
+          elan_id?: string
+          id?: string
+          sebeb?: string
         }
         Relationships: []
       }
       elanlar: {
         Row: {
-          aktivdir: boolean
           baslq: string
+          baxis_sayi: number
           bos_gun_baslama: string | null
           bos_gun_bitme: string | null
-          elaqe_telefon: string
           enlik: number | null
           ev_sahibi: string
           id: string
@@ -219,8 +122,10 @@ export type Database = {
           sahib_id: string | null
           sekiller: string[]
           slug: string
+          status: string
           tesvir: string
           tip: string
+          unvan: string
           uzunluq: number | null
           xidmetler: string[]
           yaradilma_tarixi: string
@@ -228,11 +133,10 @@ export type Database = {
           yenilenme_tarixi: string
         }
         Insert: {
-          aktivdir?: boolean
           baslq: string
+          baxis_sayi?: number
           bos_gun_baslama?: string | null
           bos_gun_bitme?: string | null
-          elaqe_telefon?: string
           enlik?: number | null
           ev_sahibi?: string
           id?: string
@@ -248,8 +152,10 @@ export type Database = {
           sahib_id?: string | null
           sekiller?: string[]
           slug: string
+          status?: string
           tesvir?: string
           tip?: string
+          unvan?: string
           uzunluq?: number | null
           xidmetler?: string[]
           yaradilma_tarixi?: string
@@ -257,11 +163,10 @@ export type Database = {
           yenilenme_tarixi?: string
         }
         Update: {
-          aktivdir?: boolean
           baslq?: string
+          baxis_sayi?: number
           bos_gun_baslama?: string | null
           bos_gun_bitme?: string | null
-          elaqe_telefon?: string
           enlik?: number | null
           ev_sahibi?: string
           id?: string
@@ -277,8 +182,10 @@ export type Database = {
           sahib_id?: string | null
           sekiller?: string[]
           slug?: string
+          status?: string
           tesvir?: string
           tip?: string
+          unvan?: string
           uzunluq?: number | null
           xidmetler?: string[]
           yaradilma_tarixi?: string
@@ -365,13 +272,154 @@ export type Database = {
         }
         Relationships: []
       }
+      kocurmeler: {
+        Row: {
+          hesab_id: string | null
+          id: string
+          mebleg: number
+          odenis_id: string
+          odenis_tarixi: string | null
+          status: string
+        }
+        Insert: {
+          hesab_id?: string | null
+          id?: string
+          mebleg: number
+          odenis_id: string
+          odenis_tarixi?: string | null
+          status?: string
+        }
+        Update: {
+          hesab_id?: string | null
+          id?: string
+          mebleg?: number
+          odenis_id?: string
+          odenis_tarixi?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      komissiya_ayarlari: {
+        Row: {
+          faiz: number
+          id: string
+          quvvede_tarixi: string
+          yaradan: string | null
+          yaradilma_tarixi: string
+        }
+        Insert: {
+          faiz: number
+          id?: string
+          quvvede_tarixi?: string
+          yaradan?: string | null
+          yaradilma_tarixi?: string
+        }
+        Update: {
+          faiz?: number
+          id?: string
+          quvvede_tarixi?: string
+          yaradan?: string | null
+          yaradilma_tarixi?: string
+        }
+        Relationships: []
+      }
+      mesajlar: {
+        Row: {
+          gonderen_id: string
+          gonderilme_tarixi: string
+          id: string
+          metn: string
+          oxunma_tarixi: string | null
+          sohbet_id: string
+        }
+        Insert: {
+          gonderen_id: string
+          gonderilme_tarixi?: string
+          id?: string
+          metn: string
+          oxunma_tarixi?: string | null
+          sohbet_id: string
+        }
+        Update: {
+          gonderen_id?: string
+          gonderilme_tarixi?: string
+          id?: string
+          metn?: string
+          oxunma_tarixi?: string | null
+          sohbet_id?: string
+        }
+        Relationships: []
+      }
+      odenis_hesablari: {
+        Row: {
+          aktivdir: boolean
+          hesab_nomresi: string
+          hesab_sahibi: string
+          id: string
+          istifadeci_id: string
+          yaradilma_tarixi: string
+        }
+        Insert: {
+          aktivdir?: boolean
+          hesab_nomresi: string
+          hesab_sahibi: string
+          id?: string
+          istifadeci_id: string
+          yaradilma_tarixi?: string
+        }
+        Update: {
+          aktivdir?: boolean
+          hesab_nomresi?: string
+          hesab_sahibi?: string
+          id?: string
+          istifadeci_id?: string
+          yaradilma_tarixi?: string
+        }
+        Relationships: []
+      }
+      odenisler: {
+        Row: {
+          id: string
+          komissiya: number
+          komissiya_ayar_id: string
+          mebleg: number
+          odenis_tarixi: string
+          qaytarilan: number
+          rezervasiya_id: string
+          status: string
+        }
+        Insert: {
+          id?: string
+          komissiya: number
+          komissiya_ayar_id: string
+          mebleg: number
+          odenis_tarixi?: string
+          qaytarilan?: number
+          rezervasiya_id: string
+          status?: string
+        }
+        Update: {
+          id?: string
+          komissiya?: number
+          komissiya_ayar_id?: string
+          mebleg?: number
+          odenis_tarixi?: string
+          qaytarilan?: number
+          rezervasiya_id?: string
+          status?: string
+        }
+        Relationships: []
+      }
       profiller: {
         Row: {
           ad_soyad: string
           email: string
           id: string
           istifadeci_id: string
+          razilik_tarixi: string | null
           rol: string
+          status: string
+          telefon: string | null
           yaradilma_tarixi: string
           yenilenme_tarixi: string
         }
@@ -380,7 +428,10 @@ export type Database = {
           email?: string
           id?: string
           istifadeci_id: string
+          razilik_tarixi?: string | null
           rol?: string
+          status?: string
+          telefon?: string | null
           yaradilma_tarixi?: string
           yenilenme_tarixi?: string
         }
@@ -389,7 +440,10 @@ export type Database = {
           email?: string
           id?: string
           istifadeci_id?: string
+          razilik_tarixi?: string | null
           rol?: string
+          status?: string
+          telefon?: string | null
           yaradilma_tarixi?: string
           yenilenme_tarixi?: string
         }
@@ -438,6 +492,8 @@ export type Database = {
           id: string
           istifadeci_id: string | null
           metn: string
+          rezervasiya_id: string | null
+          status: string
           ulduz: number
           yaradilma_tarixi: string
         }
@@ -447,6 +503,8 @@ export type Database = {
           id?: string
           istifadeci_id?: string | null
           metn?: string
+          rezervasiya_id?: string | null
+          status?: string
           ulduz?: number
           yaradilma_tarixi?: string
         }
@@ -456,18 +514,60 @@ export type Database = {
           id?: string
           istifadeci_id?: string | null
           metn?: string
+          rezervasiya_id?: string | null
+          status?: string
           ulduz?: number
           yaradilma_tarixi?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "reyler_elan_id_fkey"
-            columns: ["elan_id"]
-            isOneToOne: false
-            referencedRelation: "elanlar"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
+      }
+      rezervasiyalar: {
+        Row: {
+          cavab_muddeti: string
+          cixis: string
+          elan_id: string
+          gecelik_qiymet: number
+          giris: string
+          id: string
+          legv_eden: string | null
+          legv_sebebi: string | null
+          odenis_muddeti: string | null
+          qonaq_id: string
+          qonaq_sayi: number
+          status: string
+          yaradilma_tarixi: string
+        }
+        Insert: {
+          cavab_muddeti?: string
+          cixis: string
+          elan_id: string
+          gecelik_qiymet?: number
+          giris: string
+          id?: string
+          legv_eden?: string | null
+          legv_sebebi?: string | null
+          odenis_muddeti?: string | null
+          qonaq_id: string
+          qonaq_sayi?: number
+          status?: string
+          yaradilma_tarixi?: string
+        }
+        Update: {
+          cavab_muddeti?: string
+          cixis?: string
+          elan_id?: string
+          gecelik_qiymet?: number
+          giris?: string
+          id?: string
+          legv_eden?: string | null
+          legv_sebebi?: string | null
+          odenis_muddeti?: string | null
+          qonaq_id?: string
+          qonaq_sayi?: number
+          status?: string
+          yaradilma_tarixi?: string
+        }
+        Relationships: []
       }
       sevimliler: {
         Row: {
@@ -488,22 +588,113 @@ export type Database = {
           istifadeci_id?: string
           yaradilma_tarixi?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "sevimliler_elan_id_fkey"
-            columns: ["elan_id"]
-            isOneToOne: false
-            referencedRelation: "elanlar"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
+      }
+      sikayetler: {
+        Row: {
+          elan_id: string | null
+          hell_eden: string | null
+          hell_tarixi: string | null
+          id: string
+          mesaj_id: string | null
+          qerar: string | null
+          rey_id: string | null
+          rezervasiya_id: string | null
+          sebeb: string
+          sikayetci_id: string
+          status: string
+          yaradilma_tarixi: string
+        }
+        Insert: {
+          elan_id?: string | null
+          hell_eden?: string | null
+          hell_tarixi?: string | null
+          id?: string
+          mesaj_id?: string | null
+          qerar?: string | null
+          rey_id?: string | null
+          rezervasiya_id?: string | null
+          sebeb: string
+          sikayetci_id: string
+          status?: string
+          yaradilma_tarixi?: string
+        }
+        Update: {
+          elan_id?: string | null
+          hell_eden?: string | null
+          hell_tarixi?: string | null
+          id?: string
+          mesaj_id?: string | null
+          qerar?: string | null
+          rey_id?: string | null
+          rezervasiya_id?: string | null
+          sebeb?: string
+          sikayetci_id?: string
+          status?: string
+          yaradilma_tarixi?: string
+        }
+        Relationships: []
+      }
+      sohbetler: {
+        Row: {
+          elan_id: string
+          id: string
+          qonaq_id: string
+          yaradilma_tarixi: string
+        }
+        Insert: {
+          elan_id: string
+          id?: string
+          qonaq_id: string
+          yaradilma_tarixi?: string
+        }
+        Update: {
+          elan_id?: string
+          id?: string
+          qonaq_id?: string
+          yaradilma_tarixi?: string
+        }
+        Relationships: []
       }
     }
     Views: {
-      [_ in never]: never
+      rezervasiya_detallari: {
+        Row: {
+          cavab_muddeti: string | null
+          cixis: string | null
+          elan_basliq: string | null
+          elan_id: string | null
+          elan_slug: string | null
+          gece: number | null
+          gecelik_qiymet: number | null
+          giris: string | null
+          id: string | null
+          komissiya: number | null
+          legv_eden: string | null
+          legv_sebebi: string | null
+          mebleg: number | null
+          odenis_muddeti: string | null
+          odenis_statusu: string | null
+          qaytarilan: number | null
+          qonaq_id: string | null
+          qonaq_sayi: number | null
+          rey_yazilib: boolean | null
+          sahib_id: string | null
+          status: string | null
+          yaradilma_tarixi: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      admin_statistika: { Args: never; Returns: Json }
       admindir: { Args: never; Returns: boolean }
+      elan_sahibi: { Args: { _elan: string }; Returns: string }
+      ev_sahibi_telefonu: { Args: { _elan: string }; Returns: string }
+      rezervasiyalari_yenile: { Args: never; Returns: undefined }
+      rezervasiyani_ode: { Args: { _rez: string }; Returns: undefined }
+      sistemdir: { Args: never; Returns: boolean }
+      sohbet_istirakcisi: { Args: { _s: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

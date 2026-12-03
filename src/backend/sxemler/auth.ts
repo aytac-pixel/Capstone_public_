@@ -33,6 +33,12 @@ export const qeydiyyatSxemi = z
       .min(8, { message: "Parol ən azı 8 simvol olmalıdır" })
       .max(72),
     parolTesdiqi: z.string().min(6).max(72),
+    // BR-01: telefon və razılıq məcburidir
+    telefon: z
+      .string()
+      .trim()
+      .regex(/^\+994\s?\d{2}\s?\d{3}\s?\d{2}\s?\d{2}$/, { message: "Telefon +994 XX XXX XX XX formatında olmalıdır" }),
+    razilik: z.literal(true, { errorMap: () => ({ message: "İstifadə şərtləri ilə razılaşmalısınız" }) }),
   })
   .refine((d) => d.parol === d.parolTesdiqi, {
     message: "Parollar uyğun gəlmir",

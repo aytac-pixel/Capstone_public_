@@ -1,7 +1,7 @@
 // Səhifənin alt paneli (footer).
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Mountain, Instagram, Facebook, Twitter, Mail } from "lucide-react";
+import { Mountain } from "lucide-react";
 
 export const AltPanel = () => {
   const { t } = useTranslation();
@@ -46,8 +46,7 @@ export const AltPanel = () => {
             <h4 className="font-serif text-lg mb-4" style={{ color: 'hsl(38 50% 64%)' }}>{t("footer.forHosts")}</h4>
             <ul className="space-y-2 text-sm text-background/70">
               <li><a href="#" onClick={hostClick} className="hover:text-gold transition-colors cursor-pointer">{t("nav.host")}</a></li>
-              <li><a href="#" onClick={hostClick} className="hover:text-gold transition-colors cursor-pointer">Kəndli olmaq</a></li>
-              <li><a href="#" onClick={hostClick} className="hover:text-gold transition-colors cursor-pointer">Komissiya</a></li>
+              <li><Link to="/faq" className="hover:text-gold transition-colors">Komissiya və ödəniş</Link></li>
             </ul>
           </div>
         </div>
@@ -56,21 +55,6 @@ export const AltPanel = () => {
           <p className="text-sm text-background/50">
             © {new Date().getFullYear()} Kəndim. {t("footer.rights")}.
           </p>
-          <div className="flex items-center gap-3">
-            {[Instagram, Facebook, Twitter, Mail].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                className="w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300"
-                style={{ background: 'hsl(152 14% 21%)' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = 'hsl(36 50% 46%)'; (e.currentTarget as HTMLAnchorElement).style.color = 'hsl(40 33% 96%)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = 'hsl(152 14% 21%)'; (e.currentTarget as HTMLAnchorElement).style.color = ''; }}
-                aria-label="social"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

@@ -49,23 +49,14 @@ const Qeydiyyat = () => {
 
   const onSubmit = async (d: QeydiyyatDeyerleri) => {
     setYuklenir(true);
-    const { data: authData, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email: d.email,
       password: d.parol,
       options: {
-        emailRedirectTo: `${window.location.origin}/`,
-        data: { ad_soyad: d.adSoyad },
+        emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`,
+        data: { ad_soyad: d.adSoyad, telefon: d.telefon.replace(/\s/g, ""), razilik: d.razilik },
       },
     });
-
-    // Əgər qeydiyyat uğurlu olubsa və istifadəçi yaradılıbsa, profil cədvəlinə əlavə et
-    if (!error && authData.user) {
-      await supabase.from("profiller").insert({
-        istifadeci_id: authData.user.id,
-        ad_soyad: d.adSoyad,
-        email: d.email,
-      });
-    }
 
     setYuklenir(false);
     if (error) {
@@ -187,6 +178,19 @@ const Qeydiyyat = () => {
             <p className="text-xs text-destructive">{errors.parolTesdiqi.message}</p>
           )}
         </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="telefon" className={authLabel}>Telefon</Label>
+          <Input id="telefon" type="tel" autoComplete="tel" {...register("telefon")} className={authInput}
+            placeholder="+994 50 123 45 67" aria-invalid={!!errors.telefon} />
+          {errors.telefon && <p className="text-xs text-destructive">{errors.telefon.message}</p>}
+        </div>
+
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" {...register("razilik")} className="mt-1" />
+          <span>İstifadə şərtləri və şəxsi məlumatların emalı ilə razıyam</span>
+        </label>
+        {errors.razilik && <p className="text-xs text-destructive">{errors.razilik.message}</p>}
 
         <Button type="submit" disabled={yuklenir} className={authDuyme}>
           {yuklenir ? t("auth.loading") : t("auth.signup")}

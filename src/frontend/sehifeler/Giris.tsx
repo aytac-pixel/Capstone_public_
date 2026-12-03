@@ -126,6 +126,10 @@ const Giris = () => {
           )}
         </div>
 
+        <div className="text-right -mt-2">
+          <Link to="/sifre-berpa" className={authLink}>Şifrəni unutmusan?</Link>
+        </div>
+
         <Button type="submit" disabled={yuklenir} className={authDuyme}>
           {yuklenir ? t("auth.loading") : t("auth.signin")}
         </Button>

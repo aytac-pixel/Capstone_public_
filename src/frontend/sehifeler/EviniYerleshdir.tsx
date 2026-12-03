@@ -13,7 +13,8 @@ import { BolgeSecici } from "@/frontend/komponentler/forma/BolgeSecici";
 import { XidmetSecici } from "@/frontend/komponentler/forma/XidmetSecici";
 import { toast } from "sonner";
 import type { Bolge } from "@/backend/melumat/bolgeler";
-import { useSessiya, elanYarat } from "@/backend/api";
+import { useSessiya, elanYarat, sekilYukle } from "@/backend/api";
+import { supabase } from "@/backend/supabase";
 import { z } from "zod";
 
 // Ev yerləşdirmə forması üçün validation sxemi
@@ -45,8 +46,10 @@ const EviniYerleshdir = () => {
   const [qiymet, setQiymet] = useState("");
   const [tesvir, setTesvir] = useState("");
   const [telefon, setTelefon] = useState("");
-  const [bosBaslama, setBosBaslama] = useState("");
-  const [bosBitme, setBosBitme] = useState("");
+  const [unvan, setUnvan] = useState("");
+  const [qonaq, setQonaq] = useState("2");
+  const [otaq, setOtaq] = useState("1");
+  const [sekiller, setSekiller] = useState<File[]>([]);
   const [yuklenir, setYuklenir] = useState(false);
 
   const gonder = async (e: React.FormEvent) => {
@@ -61,6 +64,11 @@ const EviniYerleshdir = () => {
       toast.error("Bölgə seçilməlidir.");
       return;
     }
+
+    // BR-06, BR-07
+    if (!unvan.trim()) return toast.error("Ünvan məcburidir.");
+    if (+qonaq < 1 || +otaq < 1) return toast.error("Qonaq və otaq sayı ən azı 1 olmalıdır.");
+    if (sekiller.length < 1 || sekiller.length > 10) return toast.error("1-dən 10-a qədər şəkil seçin.");
 
     // Validation
     const validation = evYerlesdirSxemi.safeParse({
@@ -77,6 +85,9 @@ const EviniYerleshdir = () => {
 
     setYuklenir(true);
     try {
+      const urller = await Promise.all(sekiller.map((f) => sekilYukle(istifadeci.id, f)));
+      // Telefon profildə saxlanılır, qonağa yalnız təsdiqlənmiş rezervasiyadan sonra görünür (BR-24)
+      await supabase.from("profiller").update({ telefon: telefon.replace(/\s/g, "") }).eq("istifadeci_id", istifadeci.id);
       const { slug } = await elanYarat(istifadeci.id, {
         baslq: ad,
         tesvir,
@@ -86,9 +97,10 @@ const EviniYerleshdir = () => {
         qiymet: Number(qiymet),
         xidmetler,
         ev_sahibi: profil?.ad_soyad ?? "",
-        elaqe_telefon: telefon,
-        bos_gun_baslama: bosBaslama || null,
-        bos_gun_bitme: bosBitme || null,
+        unvan: unvan.trim(),
+        qonaq: +qonaq,
+        yatag: +otaq,
+        sekiller: urller,
       });
       toast.success("Elanın dərc olundu!");
       navigate(`/elan/${slug}`);
@@ -160,13 +172,12 @@ const EviniYerleshdir = () => {
                 <ImagePlus className="h-5 w-5 text-primary" />
                 Şəkillər və xidmətlər
               </h2>
-              <button
-                type="button"
-                className="w-full h-32 rounded-xl border-2 border-dashed border-border hover:border-primary transition-colors flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary"
-              >
+              <label className="w-full h-32 rounded-xl border-2 border-dashed border-border hover:border-primary transition-colors flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary cursor-pointer">
                 <ImagePlus className="h-6 w-6" />
-                <span className="text-sm">Şəkilləri yüklə (tezliklə)</span>
-              </button>
+                <span className="text-sm">{sekiller.length ? `${sekiller.length} şəkil seçilib` : "Şəkilləri yüklə (1–10)"}</span>
+                <input type="file" accept="image/*" multiple className="hidden"
+                  onChange={(e) => setSekiller(Array.from(e.target.files ?? []).slice(0, 10))} />
+              </label>
               <div>
                 <Label>Təklif etdiyin fəaliyyətlər</Label>
                 <div className="rounded-xl ring-1 ring-input">
@@ -190,7 +201,7 @@ const EviniYerleshdir = () => {
                   placeholder="məs. 65"
                 />
                 <p className="text-[11px] text-muted-foreground mt-1">
-                  Komissiya (3%) qonağa göstərilən qiymətə əlavə olunur.
+                  Platforma komissiyası (hazırda 10%) qazancından çıxılır.
                 </p>
               </div>
               <div>
@@ -210,20 +221,20 @@ const EviniYerleshdir = () => {
                   placeholder="+994 ..."
                 />
               </div>
-              {/* Boş gün aralığı — kəndlinin qonaq qəbul edə biləcəyi vaxt */}
+              <div>
+                <Label>Ünvan</Label>
+                <Input value={unvan} onChange={(e) => setUnvan(e.target.value)} placeholder="Kənd, küçə, ev" />
+              </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Boş günlər (başlama)</Label>
-                  <Input type="date" value={bosBaslama} onChange={(e) => setBosBaslama(e.target.value)} />
+                  <Label>Maksimum qonaq</Label>
+                  <Input type="number" min={1} value={qonaq} onChange={(e) => setQonaq(e.target.value)} />
                 </div>
                 <div>
-                  <Label>Boş günlər (bitmə)</Label>
-                  <Input type="date" value={bosBitme} onChange={(e) => setBosBitme(e.target.value)} />
+                  <Label>Otaq sayı</Label>
+                  <Input type="number" min={1} value={otaq} onChange={(e) => setOtaq(e.target.value)} />
                 </div>
               </div>
-              <p className="text-[11px] text-muted-foreground -mt-2">
-                Qonaq bu aralıqda axtardığı zaman evin nəticələrdə görünəcək.
-              </p>
             </section>
 
             <Button

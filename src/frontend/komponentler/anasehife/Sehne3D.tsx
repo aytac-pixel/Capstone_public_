@@ -68,7 +68,7 @@ const SurunenBuludlar = () => {
 
 
 
-export const Sehne3D = ({}: { mouse?: any }) => {
+export const Sehne3D = (_props: { mouse?: unknown }) => {
   return (
     <Canvas
       camera={{ position: [0, 0, 6], fov: 55 }}
