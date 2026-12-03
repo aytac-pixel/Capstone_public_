@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import AnaSehife from "@/frontend/sehifeler/AnaSehife";
 import TapilmadiSehife from "@/frontend/sehifeler/TapilmadiSehife";
-import TezlikleGelir from "@/frontend/sehifeler/TezlikleGelir";
 import Giris from "@/frontend/sehifeler/Giris";
 import Qeydiyyat from "@/frontend/sehifeler/Qeydiyyat";
 import Profil from "@/frontend/sehifeler/Profil";
@@ -18,6 +17,10 @@ import Faq from "@/frontend/sehifeler/Faq";
 import Haqqimizda from "@/frontend/sehifeler/Haqqimizda";
 import Elanlarim from "@/frontend/sehifeler/Elanlarim";
 import Rezervasiyalar from "@/frontend/sehifeler/Rezervasiyalar";
+import Mesajlar from "@/frontend/sehifeler/Mesajlar";
+import Bildirisler from "@/frontend/sehifeler/Bildirisler";
+import Admin from "@/frontend/sehifeler/Admin";
+import SifreBerpa from "@/frontend/sehifeler/SifreBerpa";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -56,6 +59,10 @@ const App = () => (
           <Route path="/profil" element={<Profil />} />
           <Route path="/elanlarim" element={<Elanlarim />} />
           <Route path="/rezervasiyalar" element={<Rezervasiyalar />} />
+          <Route path="/mesajlar" element={<Mesajlar />} />
+          <Route path="/bildirisler" element={<Bildirisler />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/sifre-berpa" element={<SifreBerpa />} />
           {/* Köhnə yollar üçün uyğunluq */}
           <Route path="/auth" element={<Giris />} />
           <Route path="/dashboard" element={<Profil />} />

@@ -5,9 +5,7 @@ import { Heart, MapPin, Star, X, ArrowLeft } from "lucide-react";
 import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
-import { useElanlar } from "@/backend/qarmaqlar/useElanlar";
-import { useSevimliler } from "@/backend/qarmaqlar/useSevimliler";
-import { useSessiya } from "@/backend/qarmaqlar/useSessiya";
+import { useElanlar, useSevimliler, useSessiya } from "@/backend/api";
 
 const Sevimliler = () => {
   const { istifadeci } = useSessiya();

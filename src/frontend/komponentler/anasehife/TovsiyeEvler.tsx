@@ -7,9 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Star, Bed, ArrowUpRight, Heart, Sparkles } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useElanlar } from "@/backend/qarmaqlar/useElanlar";
-import { useSevimliler } from "@/backend/qarmaqlar/useSevimliler";
-import { useSessiya } from "@/backend/qarmaqlar/useSessiya";
+import { useElanlar, useSevimliler, useSessiya } from "@/backend/api";
 import { toast } from "sonner";
 
 export const TovsiyeEvler = () => {

@@ -24,12 +24,22 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { useSessiya } from "@/backend/qarmaqlar/useSessiya";
+import { useSessiya, useBildirisler } from "@/backend/api";
 
 export const YuxariPanel = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { istifadeci, profil } = useSessiya();
+  const { istifadeci, profil, admindir } = useSessiya();
+  const { oxunmamis } = useBildirisler(istifadeci?.id);
+  const hesabLinkleri = [
+    { to: "/elanlarim", ad: "Elanlarım" },
+    { to: "/rezervasiyalar", ad: "Rezervasiyalarım" },
+    { to: "/mesajlar", ad: "Mesajlar" },
+    { to: "/bildirisler", ad: oxunmamis ? `Bildirişlər (${oxunmamis})` : "Bildirişlər" },
+    { to: "/sevimliler", ad: "Sevimlilər" },
+    { to: "/profil", ad: "Profil" },
+    ...(admindir ? [{ to: "/admin", ad: "Admin paneli" }] : []),
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -155,27 +165,11 @@ export const YuxariPanel = () => {
                   <p className="font-semibold text-foreground">{profil?.ad_soyad}</p>
                 </div>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link to="/elanlarim" className="cursor-pointer">
-                    Elanlarım
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/sevimliler" className="cursor-pointer">
-                    Sevimlilər
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/rezervasiyalar" className="cursor-pointer">
-                    Rezervasiyalarım
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link to="/profil" className="cursor-pointer">
-                    Profil
-                  </Link>
-                </DropdownMenuItem>
+                {hesabLinkleri.map((l) => (
+                  <DropdownMenuItem key={l.to} asChild>
+                    <Link to={l.to} className="cursor-pointer">{l.ad}</Link>
+                  </DropdownMenuItem>
+                ))}
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
@@ -251,6 +245,11 @@ export const YuxariPanel = () => {
             >
               {t("nav.host")}
             </a>
+            {istifadeci && hesabLinkleri.map((l) => (
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2 text-white/85 hover:text-white text-sm">
+                {l.ad}
+              </Link>
+            ))}
             {istifadeci ? (
               <Link to="/profil" onClick={() => setOpen(false)}>
                 <Button

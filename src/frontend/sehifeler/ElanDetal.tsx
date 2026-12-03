@@ -22,9 +22,9 @@ import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useElan } from "@/backend/qarmaqlar/useElanlar";
+import { useElan, useSessiya, useReyler, rezervasiyaEt, sohbetAc, evSahibiTelefonu } from "@/backend/api";
+import { SikayetDuymesi } from "@/frontend/komponentler/forma/SikayetDuymesi";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
-import { KOMISSIYA_CARPANI } from "@/backend/melumat/sabitler";
 import { toast } from "sonner";
 
 // İmkan adı → ikon uyğunlaşdırması
@@ -54,6 +54,9 @@ const ElanDetal = () => {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const { elan, yuklenir } = useElan(id);
+  const { istifadeci } = useSessiya();
+  const { reyler } = useReyler(elan?.id);
+  const [gonderilir, setGonderilir] = useState(false);
 
   const [giris, setGiris] = useState("");
   const [cixis, setCixis] = useState("");
@@ -88,17 +91,44 @@ const ElanDetal = () => {
     );
   }
 
-  const yekunQiymet = Math.round(elan.qiymet * KOMISSIYA_CARPANI);
+  const yekunQiymet = elan.qiymet;
+
+  // BR-24: telefon yalnız təsdiqlənmiş rezervasiyadan sonra
+  const zeng = async () => {
+    if (!istifadeci) return navigate(`/giris?redirect=/elan/${elan.slug}`);
+    const tel = await evSahibiTelefonu(elan.id).catch(() => null);
+    if (tel) window.location.href = `tel:${tel}`;
+    else toast.info("Telefon nömrəsi rezervasiyanız təsdiqləndikdən sonra görünür. Hələlik mesaj yaza bilərsiniz.");
+  };
+  const mesaj = async () => {
+    if (!istifadeci) return navigate(`/giris?redirect=/elan/${elan.slug}`);
+    if (istifadeci.id === elan.sahib_id) return navigate("/mesajlar");
+    try { navigate(`/mesajlar?s=${await sohbetAc(elan.id, istifadeci.id)}`); }
+    catch (e) { toast.error((e as Error).message); }
+  };
   const gece = giris && cixis
     ? Math.max(1, Math.round((+new Date(cixis) - +new Date(giris)) / 86400000))
     : 0;
 
-  const sifaris = () => {
-    if (!giris || !cixis) {
-      toast.error("Tarixləri seç.");
+  const sifaris = async () => {
+    if (!giris || !cixis || cixis <= giris) {
+      toast.error("Düzgün giriş və çıxış tarixlərini seç.");
       return;
     }
-    toast.success(`Sorğu göndərildi! ${gece} gecə üçün ev sahibinin təsdiqini gözlə.`);
+    if (!istifadeci) {
+      navigate(`/giris?redirect=/elan/${elan.slug}`);
+      return;
+    }
+    setGonderilir(true);
+    try {
+      await rezervasiyaEt({ elan_id: elan.id, qonaq_id: istifadeci.id, giris, cixis, qonaq_sayi: qonaq });
+      toast.success("Sorğu göndərildi. Ev sahibi 24 saat ərzində cavab verəcək.");
+      navigate("/rezervasiyalar");
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setGonderilir(false);
+    }
   };
 
   return (
@@ -245,6 +275,22 @@ const ElanDetal = () => {
                 </p>
               </div>
 
+              {/* Rəylər (BR-21) */}
+              <div className="border-t border-border mt-6 pt-6">
+                <h2 className="font-serif text-2xl mb-4">Rəylər</h2>
+                {reyler.length === 0 ? <p className="text-sm text-muted-foreground">Hələ rəy yoxdur.</p> : (
+                  <div className="grid gap-3">
+                    {reyler.map((r) => (
+                      <div key={r.id} className="p-4 rounded-xl ring-1 ring-border">
+                        <p className="text-sm font-medium">{r.ad_soyad || "Qonaq"} · <span className="text-gold">{"★".repeat(r.ulduz)}</span></p>
+                        <p className="text-sm text-foreground/80 mt-1">{r.metn}</p>
+                        <SikayetDuymesi hedef={{ rey_id: r.id }} metn="Rəyə şikayət" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {/* Ev sahibi əlaqəsi */}
               <div className="border-t border-border mt-6 pt-6">
                 <h2 className="font-serif text-2xl mb-4">Ev sahibi ilə əlaqə</h2>
@@ -256,14 +302,15 @@ const ElanDetal = () => {
                     <p className="font-medium">{elan.ev_sahibi}</p>
                     <p className="text-xs text-muted-foreground">Ev sahibi</p>
                   </div>
-                  <Button variant="outline" size="sm" className="rounded-full">
+                  <Button variant="outline" size="sm" className="rounded-full" onClick={zeng}>
                     <Phone className="h-3 w-3 mr-1" />
                     Zəng
                   </Button>
-                  <Button variant="outline" size="sm" className="rounded-full">
+                  <Button variant="outline" size="sm" className="rounded-full" onClick={mesaj}>
                     <MessageCircle className="h-3 w-3 mr-1" />
                     Mesaj
                   </Button>
+                  <SikayetDuymesi hedef={{ elan_id: elan.id }} metn="Elana şikayət" />
                 </div>
               </div>
             </div>
@@ -310,13 +357,14 @@ const ElanDetal = () => {
 
                 <Button
                   onClick={sifaris}
+                  disabled={gonderilir}
                   className="w-full bg-gradient-warm text-primary-foreground hover:shadow-gold"
                 >
                   Sifariş et
                 </Button>
 
                 <p className="text-[11px] text-muted-foreground text-center mt-2">
-                  Bu mərhələdə ödəniş alınmır
+                  Ödəniş ev sahibi təsdiqlədikdən sonra edilir
                 </p>
 
                 {gece > 0 && (

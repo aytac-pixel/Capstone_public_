@@ -1,229 +1,76 @@
-// Elanlarım — İstifadəçinin göndərdiyi elanları göstərən səhifə
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { ArrowLeft, ListPlus, Clock, CheckCircle, XCircle } from "lucide-react";
-import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
-import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
+// Elanlarım — ev sahibinin elanları: gizlət, sil, tarix bağla, ödəniş hesabı (BR-09, 10, 29)
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/backend/supabase";
-import { useSessiya } from "@/backend/qarmaqlar/useSessiya";
+import { Input } from "@/components/ui/input";
+import { Sehife, Kart, Nisan } from "@/frontend/komponentler/maket/Sehife";
+import { useSessiya, useElanlarim, elanStatus, tarixBagla, odenisHesabiYaz, type Elan } from "@/backend/api";
 
-type EvSahibiMuraciet = {
-  id: string;
-  ev_adi: string;
-  bolge: string;
-  rayon: string;
-  tip: string;
-  qiymet: number;
-  tesvir: string;
-  elaqe_telefon: string;
-  status: string;
-  yaradilma_tarixi: string;
-};
+const STATUS = { aktiv: "Dərc olunub", gizli: "Gizlədilib", silinib: "Silinib" } as Record<string, string>;
 
 const Elanlarim = () => {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const { istifadeci, yuklenir: sessiyaYuklenir } = useSessiya();
-  const [elanlar, setElanlar] = useState<EvSahibiMuraciet[]>([]);
-  const [yuklenir, setYuklenir] = useState(true);
+  const qc = useQueryClient();
+  const { istifadeci } = useSessiya();
+  const { elanlar, yuklenir } = useElanlarim(istifadeci?.id);
+  const [hesab, setHesab] = useState({ sahib: "", nomre: "" });
 
-  // Auth gate
-  useEffect(() => {
-    if (!sessiyaYuklenir && !istifadeci) {
-      navigate("/giris?redirect=/elanlarim", { replace: true });
-    }
-  }, [sessiyaYuklenir, istifadeci, navigate]);
-
-  // İstifadəçinin elanlarını yüklə
-  useEffect(() => {
-    if (!istifadeci) return;
-
-    const elanlarYukle = async () => {
-      setYuklenir(true);
-      const { data, error } = await supabase
-        .from("ev_sahibi_muracietleri")
-        .select("*")
-        .eq("istifadeci_id", istifadeci.id)
-        .order("yaradilma_tarixi", { ascending: false });
-
-      if (!error && data) {
-        setElanlar(data as EvSahibiMuraciet[]);
-      }
-      setYuklenir(false);
-    };
-
-    elanlarYukle();
-  }, [istifadeci]);
-
-  const statusReng = (status: string) => {
-    switch (status) {
-      case "pending":
-        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200";
-      case "approved":
-        return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200";
-      case "rejected":
-        return "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200";
-      default:
-        return "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200";
+  const et = async (fn: () => Promise<unknown>, ugur: string) => {
+    try {
+      await fn();
+      toast.success(ugur);
+      qc.invalidateQueries({ queryKey: ["elanlarim"] });
+      qc.invalidateQueries({ queryKey: ["elanlar"] });
+    } catch (e) {
+      toast.error((e as Error).message);
     }
   };
 
-  const statusIkon = (status: string) => {
-    switch (status) {
-      case "pending":
-        return <Clock className="h-4 w-4" />;
-      case "approved":
-        return <CheckCircle className="h-4 w-4" />;
-      case "rejected":
-        return <XCircle className="h-4 w-4" />;
-      default:
-        return null;
-    }
-  };
-
-  const statusMetn = (status: string) => {
-    switch (status) {
-      case "pending":
-        return "Gözləmədə";
-      case "approved":
-        return "Təsdiqlənib";
-      case "rejected":
-        return "Rədd edilib";
-      default:
-        return status;
-    }
-  };
-
-  if (yuklenir) {
+  const ElanKarti = ({ e }: { e: Elan }) => {
+    const [t, setT] = useState({ bas: "", son: "" });
     return (
-      <div className="min-h-screen bg-background flex flex-col">
-        <YuxariPanel />
-        <main className="flex-1 flex items-center justify-center pt-32 pb-20">
-          <p className="text-muted-foreground">Yüklənir...</p>
-        </main>
-        <AltPanel />
-      </div>
+      <Kart>
+        <div className="flex-1 min-w-[200px]">
+          <Link to={`/elan/${e.slug}`} className="font-serif text-2xl font-medium hover:text-primary">{e.baslq}</Link>
+          <p className="text-sm text-muted-foreground">{e.region}, {e.rayon} · {e.qiymet} ₼ / gecə</p>
+        </div>
+        <Nisan>{STATUS[e.status]}</Nisan>
+        <Button variant="outline" size="sm" onClick={() => et(() => elanStatus(e.id, e.status === "aktiv" ? "gizli" : "aktiv"), "Yeniləndi")}>
+          {e.status === "aktiv" ? "Gizlət" : "Dərc et"}
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => et(() => elanStatus(e.id, "silinib"), "Elan silindi")}>Sil</Button>
+        <div className="w-full flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Tarixləri bağla:</span>
+          <Input type="date" className="w-40" value={t.bas} onChange={(x) => setT({ ...t, bas: x.target.value })} />
+          <Input type="date" className="w-40" value={t.son} onChange={(x) => setT({ ...t, son: x.target.value })} />
+          <Button size="sm" variant="secondary" disabled={!t.bas || !t.son}
+            onClick={() => et(() => tarixBagla(e.id, t.bas, t.son), "Tarixlər bağlandı")}>Bağla</Button>
+        </div>
+      </Kart>
     );
-  }
+  };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <YuxariPanel />
-      <main className="flex-1 pt-28 pb-20">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Ana səhifəyə qayıt
-          </Link>
+    <Sehife basliq="Elanlarım" girisLazim>
+      <div className="flex justify-end mb-6">
+        <Link to="/evini-yerlesdir"><Button className="rounded-full">Yeni elan</Button></Link>
+      </div>
+      {yuklenir ? <p className="text-muted-foreground">Yüklənir...</p>
+        : elanlar.length === 0 ? <p className="text-muted-foreground">Hələ elanınız yoxdur.</p>
+        : <div className="grid gap-4">{elanlar.map((e) => <ElanKarti key={e.id} e={e} />)}</div>}
 
-          <div className="mb-10">
-            <h1 className="font-serif text-4xl font-medium text-foreground mb-2">
-              Elanlarım
-            </h1>
-            <p className="text-muted-foreground">
-              Göndərdiyiniz elanlarınızı idarə edin
-            </p>
-          </div>
-
-          {elanlar.length === 0 ? (
-            <div className="text-center py-20">
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-warm shadow-gold mb-8">
-                <ListPlus className="h-9 w-9 text-primary-foreground" />
-              </div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-                Elan yoxdur
-              </p>
-              <h2 className="font-serif text-3xl font-medium text-foreground mb-4">
-                Hələ elan göndərməmisiniz
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-                Evinizi yerləşdirərək qonaq qəbul etməyə başlayın
-              </p>
-              <Link to="/#kendli-cagirisi">
-                <Button size="lg" className="rounded-full bg-foreground text-background hover:bg-foreground/90">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Elan göndər
-                </Button>
-              </Link>
-            </div>
-          ) : (
-            <div className="grid gap-6">
-              {elanlar.map((elan) => (
-                <div key={elan.id} className="bg-card rounded-2xl p-6 ring-1 ring-border shadow-soft hover:shadow-elegant transition-shadow">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
-                      <h3 className="font-serif text-2xl font-medium text-foreground mb-2">
-                        {elan.ev_adi}
-                      </h3>
-                      <p className="text-sm text-muted-foreground">
-                        {elan.bolge}, {elan.rayon}
-                      </p>
-                    </div>
-                    <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${statusReng(elan.status)}`}>
-                      {statusIkon(elan.status)}
-                      {statusMetn(elan.status)}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Yerləşmə növü</p>
-                      <p className="text-sm font-medium">{elan.tip}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Gecəlik qiymət</p>
-                      <p className="text-sm font-medium">{elan.qiymet} ₼</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Göndərilmə tarixi</p>
-                      <p className="text-sm font-medium">
-                        {new Date(elan.yaradilma_tarixi).toLocaleDateString('az-AZ')}
-                      </p>
-                    </div>
-                  </div>
-
-                  {elan.tesvir && (
-                    <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
-                      {elan.tesvir}
-                    </p>
-                  )}
-
-                  {elan.status === "pending" && (
-                    <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3">
-                      <p className="text-xs text-yellow-800 dark:text-yellow-200">
-                        ⏳ Elanınız komandamız tərəfindən yoxlanılır. Təsdiq edildikdən sonra email bildirişi alacaqsınız.
-                      </p>
-                    </div>
-                  )}
-
-                  {elan.status === "approved" && (
-                    <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-3">
-                      <p className="text-xs text-green-800 dark:text-green-200">
-                        ✅ Elanınız təsdiqlənib və indi saytda göstərilir!
-                      </p>
-                    </div>
-                  )}
-
-                  {elan.status === "rejected" && (
-                    <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                      <p className="text-xs text-red-800 dark:text-red-200">
-                        ❌ Elanınız təəssüf ki, təsdiq edilmədi. Daha ətraflı məlumat üçün email-inizi yoxlayın.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </main>
-      <AltPanel />
-    </div>
+      <section className="mt-12">
+        <h2 className="font-serif text-2xl mb-2">Ödəniş hesabı</h2>
+        <p className="text-sm text-muted-foreground mb-4">Qazancınız (komissiya çıxılmaqla) bu hesaba köçürülür.</p>
+        <Kart>
+          <Input placeholder="Hesab sahibi" className="w-56" value={hesab.sahib} onChange={(x) => setHesab({ ...hesab, sahib: x.target.value })} />
+          <Input placeholder="IBAN / kart nömrəsi" className="w-64" value={hesab.nomre} onChange={(x) => setHesab({ ...hesab, nomre: x.target.value })} />
+          <Button disabled={!hesab.sahib || hesab.nomre.length < 8}
+            onClick={() => et(() => odenisHesabiYaz(istifadeci!.id, hesab.sahib, hesab.nomre), "Hesab yadda saxlanıldı")}>Yadda saxla</Button>
+        </Kart>
+      </section>
+    </Sehife>
   );
 };
 

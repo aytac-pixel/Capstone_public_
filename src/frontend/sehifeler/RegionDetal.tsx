@@ -14,8 +14,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useElanlar } from "@/backend/qarmaqlar/useElanlar";
-import { useRegionlar } from "@/backend/qarmaqlar/useRegionlar";
+import { useElanlar, useRegionlar } from "@/backend/api";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
 
 const TIP_ETIKETLERI: Record<string, string> = {
