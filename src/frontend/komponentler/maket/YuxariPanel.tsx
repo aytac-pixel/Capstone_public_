@@ -24,7 +24,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { useSessiya } from "@/backend/qarmaqlar/useSessiya";
+import { useSessiya } from "@/backend/api";
 
 export const YuxariPanel = () => {
   const { t } = useTranslation();

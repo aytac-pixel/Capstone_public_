@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { supabase } from "@/backend/supabase";
-import { useSessiya } from "@/backend/qarmaqlar/useSessiya";
+import { useSessiya } from "@/backend/api";
 import {
   parolDeyisSxemi,
   profilSxemi,

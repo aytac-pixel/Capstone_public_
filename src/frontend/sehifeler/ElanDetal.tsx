@@ -22,7 +22,7 @@ import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useElan } from "@/backend/qarmaqlar/useElanlar";
+import { useElan, useSessiya, rezervasiyaEt } from "@/backend/api";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
 import { KOMISSIYA_CARPANI } from "@/backend/melumat/sabitler";
 import { toast } from "sonner";
@@ -54,6 +54,8 @@ const ElanDetal = () => {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const { elan, yuklenir } = useElan(id);
+  const { istifadeci } = useSessiya();
+  const [gonderilir, setGonderilir] = useState(false);
 
   const [giris, setGiris] = useState("");
   const [cixis, setCixis] = useState("");
@@ -93,12 +95,25 @@ const ElanDetal = () => {
     ? Math.max(1, Math.round((+new Date(cixis) - +new Date(giris)) / 86400000))
     : 0;
 
-  const sifaris = () => {
-    if (!giris || !cixis) {
-      toast.error("Tarixləri seç.");
+  const sifaris = async () => {
+    if (!giris || !cixis || cixis <= giris) {
+      toast.error("Düzgün giriş və çıxış tarixlərini seç.");
       return;
     }
-    toast.success(`Sorğu göndərildi! ${gece} gecə üçün ev sahibinin təsdiqini gözlə.`);
+    if (!istifadeci) {
+      navigate(`/giris?redirect=/elan/${elan.slug}`);
+      return;
+    }
+    setGonderilir(true);
+    try {
+      const r = await rezervasiyaEt({ elan_id: elan.id, qonaq_id: istifadeci.id, giris, cixis, qonaq_sayi: qonaq });
+      toast.success(`Sorğu göndərildi (${r.cem}₼). Ev sahibinin təsdiqini gözlə.`);
+      navigate("/rezervasiyalar");
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setGonderilir(false);
+    }
   };
 
   return (
@@ -310,13 +325,14 @@ const ElanDetal = () => {
 
                 <Button
                   onClick={sifaris}
+                  disabled={gonderilir}
                   className="w-full bg-gradient-warm text-primary-foreground hover:shadow-gold"
                 >
                   Sifariş et
                 </Button>
 
                 <p className="text-[11px] text-muted-foreground text-center mt-2">
-                  Bu mərhələdə ödəniş alınmır
+                  Ödəniş ev sahibi təsdiqlədikdən sonra
                 </p>
 
                 {gece > 0 && (

@@ -9,7 +9,7 @@ import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, MapPin, Star } from "lucide-react";
 import { Sehne3D } from "./Sehne3D";
-import { useElanlar } from "@/backend/qarmaqlar/useElanlar";
+import { useElanlar } from "@/backend/api";
 
 const HERFLER = ["K", "ə", "n", "d", "i", "m"];
 

@@ -1,5 +1,4 @@
-// Evini yerləşdir səhifəsi — kəndlinin evinin məlumatlarını daxil etdiyi sadə form.
-// UI-only — submit zamanı toast göstərir (real DB əlavəsi sonradan).
+// Evini yerləşdir səhifəsi — elan admin təsdiqi olmadan dərhal dərc olunur (BR).
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -14,8 +13,7 @@ import { BolgeSecici } from "@/frontend/komponentler/forma/BolgeSecici";
 import { XidmetSecici } from "@/frontend/komponentler/forma/XidmetSecici";
 import { toast } from "sonner";
 import type { Bolge } from "@/backend/melumat/bolgeler";
-import { supabase } from "@/backend/supabase";
-import { useSessiya } from "@/backend/qarmaqlar/useSessiya";
+import { useSessiya, elanYarat } from "@/backend/api";
 import { z } from "zod";
 
 // Ev yerləşdirmə forması üçün validation sxemi
@@ -30,7 +28,7 @@ const evYerlesdirSxemi = z.object({
 
 const EviniYerleshdir = () => {
   const navigate = useNavigate();
-  const { istifadeci, yuklenir: sessiyaYuklenir } = useSessiya();
+  const { istifadeci, profil, yuklenir: sessiyaYuklenir } = useSessiya();
 
   // Auth gate — daxil olmayan istifadəçini girişə yönləndir,
   // sonra avtomatik bu səhifəyə qayıtsın.
@@ -78,25 +76,27 @@ const EviniYerleshdir = () => {
     }
 
     setYuklenir(true);
-    const { error } = await supabase.from("ev_sahibi_muracietleri").insert({
-      istifadeci_id: istifadeci.id,
-      ev_adi: ad,
-      bolge: bolge.ad,
-      rayon: bolge.rayon,
-      tip,
-      qiymet: Number(qiymet),
-      tesvir,
-      elaqe_telefon: telefon,
-      bos_gun_baslama: bosBaslama || null,
-      bos_gun_bitme: bosBitme || null,
-    });
-    setYuklenir(false);
-    if (error) {
-      toast.error(error.message);
-      return;
+    try {
+      const { slug } = await elanYarat(istifadeci.id, {
+        baslq: ad,
+        tesvir,
+        region: bolge.ad,
+        rayon: bolge.rayon,
+        tip,
+        qiymet: Number(qiymet),
+        xidmetler,
+        ev_sahibi: profil?.ad_soyad ?? "",
+        elaqe_telefon: telefon,
+        bos_gun_baslama: bosBaslama || null,
+        bos_gun_bitme: bosBitme || null,
+      });
+      toast.success("Elanın dərc olundu!");
+      navigate(`/elan/${slug}`);
+    } catch (err) {
+      toast.error((err as Error).message);
+    } finally {
+      setYuklenir(false);
     }
-    toast.success("Elanın komandamız tərəfindən yoxlanılır. Email ilə bildiriş alacaqsan.");
-    setTimeout(() => navigate("/"), 1200);
   };
 
   return (
