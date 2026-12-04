@@ -124,7 +124,7 @@ const EviniYerleshdir = () => {
               {m("Evini yerləşdir")}
             </h1>
             <p className="text-muted-foreground mt-2">
-              {m("Yalnız 3% komissiya. Hər rezervasiyaya sən təsdiq verirsən.")}
+              {m("Elan yerləşdirmək pulsuzdur, hər rezervasiyadan 10% komissiya tutulur. Hər rezervasiyaya sən təsdiq verirsən.")}
             </p>
           </div>
 

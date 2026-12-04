@@ -39,7 +39,7 @@ export const YuxariPanel = () => {
   }, []);
 
   // Menyu sırası: Elanlara bax, Elan yerləşdir, Yardım, Haqqımızda, Missiyamız
-  const navItems: { label: string; to?: string; onClick?: (e: React.MouseEvent) => void; vurgu?: boolean }[] = [
+  const navItems: { label: string; to: string; vurgu?: boolean }[] = [
     { label: m("Elanlara bax"), to: "/elanlar" },
     { label: m("Elan yerləşdir"), to: "/evini-yerlesdir", vurgu: true },
     { label: m("Yardım"), to: "/faq" },
@@ -72,30 +72,19 @@ export const YuxariPanel = () => {
 
         {/* ── Desktop Nav ── */}
         <nav className="hidden md:flex items-center gap-1">
-          {navItems.map((item, i) =>
-            item.to ? (
-              <RNavLink
-                key={i}
-                to={item.to}
-                className={({ isActive }) =>
-                  `px-3 lg:px-4 py-2 text-sm transition-colors duration-200 hover:text-primary ${
-                    item.vurgu ? "font-semibold text-primary" : "font-medium"
-                  } ${isActive ? "text-primary" : item.vurgu ? "" : "text-foreground/75"}`
-                }
-              >
-                {item.label}
-              </RNavLink>
-            ) : (
-              <a
-                key={i}
-                href="#"
-                onClick={item.onClick}
-                className="px-3 lg:px-4 py-2 text-sm font-medium text-foreground/75 hover:text-primary transition-colors duration-200 cursor-pointer"
-              >
-                {item.label}
-              </a>
-            )
-          )}
+          {navItems.map((item, i) => (
+            <RNavLink
+              key={i}
+              to={item.to}
+              className={({ isActive }) =>
+                `px-3 lg:px-4 py-2 text-sm transition-colors duration-200 hover:text-primary ${
+                  item.vurgu ? "font-semibold text-primary" : "font-medium"
+                } ${isActive ? "text-primary" : item.vurgu ? "" : "text-foreground/75"}`
+              }
+            >
+              {item.label}
+            </RNavLink>
+          ))}
 
         </nav>
 
@@ -155,31 +144,19 @@ export const YuxariPanel = () => {
           className="md:hidden border-t border-border mt-3 bg-background"
         >
           <div className="container mx-auto px-6 py-4 flex flex-col gap-1">
-            {navItems.map((item, i) =>
-              item.to ? (
-                <Link
-                  key={i}
-                  to={item.to}
-                  onClick={() => setOpen(false)}
-                  className={`py-2.5 hover:text-primary transition-colors text-sm ${
-                    item.vurgu ? "font-semibold text-primary" : "font-medium text-foreground/80"
-                  }`}
-                  style={{ borderBottom: "1px solid hsl(var(--border))" }}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={i}
-                  href="#"
-                  onClick={item.onClick}
-                  className="py-2.5 text-foreground/80 hover:text-primary transition-colors text-sm font-medium cursor-pointer"
-                  style={{ borderBottom: "1px solid hsl(var(--border))" }}
-                >
-                  {item.label}
-                </a>
-              )
-            )}
+            {navItems.map((item, i) => (
+              <Link
+                key={i}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className={`py-2.5 hover:text-primary transition-colors text-sm ${
+                  item.vurgu ? "font-semibold text-primary" : "font-medium text-foreground/80"
+                }`}
+                style={{ borderBottom: "1px solid hsl(var(--border))" }}
+              >
+                {item.label}
+              </Link>
+            ))}
             {istifadeci && hesabLinkleri.map((l) => (
               <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2 text-foreground/80 hover:text-primary text-sm">
                 {l.ad}

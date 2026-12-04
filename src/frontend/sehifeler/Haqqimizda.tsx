@@ -1,13 +1,26 @@
 // Haqqımızda — Kəndim layihəsinin missiya və hekayəsi.
-// Tünd yaşıl + qızılı palitra. Bento-style bloklar, white-space dolu.
+// Missiya ayrıca /missiyamiz səhifəsindədir; burada hekayə, rəqəmlər, dəyərlər və komanda.
 
 import { Link } from "react-router-dom";
-import { Leaf, HeartHandshake, MountainSnow, Sprout, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
 import xinaliq from "@/frontend/medialar/banner/xinaliq-mountains.jpg";
 import { useMetn } from "@/frontend/dil/metn";
+
+const KOMANDA = [
+  {
+    ad: "Aytac Mirzeyeva",
+    rol: "Layihə müəllifi, KOM24B",
+    metn: "Biznes qaydalarını, ER modelini, PostgreSQL sxemini və saytın özünü hazırlayıb.",
+  },
+  {
+    ad: "Şamil Hümbətov",
+    rol: "Elmi rəhbər",
+    metn: "Layihəni mərhələ-mərhələ (problem analizi, məntiqi dizayn, verilənlər bazası) yoxlayıb istiqamətləndirir.",
+  },
+];
 
 const Haqqimizda = () => {
   const { m } = useMetn();
@@ -49,48 +62,6 @@ const Haqqimizda = () => {
           </div>
         </section>
 
-        {/* Missiya — tünd yaşıl bento blok */}
-        <section className="py-20 bg-primary text-primary-foreground relative overflow-hidden">
-          <div className="container mx-auto px-6 relative">
-            <h2 className="text-3xl md:text-4xl mb-12 text-center">
-              {m("Missiyamız")}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {[
-                {
-                  icon: Sprout,
-                  ad: "Sosial-iqtisadi inkişaf",
-                  metn: "Kənd sakinlərinə əlavə gəlir mənbəyi yaratmaq və yerli iqtisadiyyatı gücləndirmək.",
-                },
-                {
-                  icon: MountainSnow,
-                  ad: "Kənd turizminin inkişafı",
-                  metn: "Azərbaycanın gizli kənd qiymətlilərini ölkə və dünya üçün açmaq.",
-                },
-                {
-                  icon: HeartHandshake,
-                  ad: "Səmimi qonaqpərvərlik",
-                  metn: "Otel sterilliyi yox, ailə hərarəti — qonaq evin bir hissəsi olur.",
-                },
-                {
-                  icon: Leaf,
-                  ad: "Təbiətin qorunması",
-                  metn: "Mövcud evlərdə qonaqpərvərlik — yeni tikinti yox, davamlı turizm.",
-                },
-              ].map(({ icon: Icon, ad, metn }, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl p-7 bg-background/5 ring-1 ring-white/15 backdrop-blur-sm hover:bg-background/10 transition-all duration-500 hover:-translate-y-1"
-                >
-                  <Icon className="h-8 w-8 text-gold-light mb-4" strokeWidth={1.4} />
-                  <h3 className="text-xl mb-2">{m(ad)}</h3>
-                  <p className="text-sm text-primary-foreground/75 leading-relaxed">{m(metn)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Rəqəmlərlə biz */}
         <section className="py-20">
           <div className="container mx-auto px-6">
@@ -128,8 +99,8 @@ const Haqqimizda = () => {
             </h2>
             <div className="space-y-5">
               {[
-                ["Şəffaflıq", "Yalnız 3% komissiya — heç bir gizli ödəniş yoxdur."],
-                ["Yerli icmaya dəstək", "Hər rezervasiyanın 97%-i birbaşa ev sahibinə gedir."],
+                ["Şəffaflıq", "Elanda gördüyün qiymət yekundur. Platforma ev sahibinin qazancından 10% komissiya alır, gizli ödəniş yoxdur."],
+                ["Yerli icmaya dəstək", "Hər rezervasiyanın 90%-i birbaşa ev sahibinə köçürülür."],
                 ["Təbiətin qorunması", "Mövcud evlər, yerli ərzaq, davamlı turizm."],
                 ["Səmimiyyət", "Stok şəkillər yox — real evlər, real insanlar."],
               ].map(([ad, metn], i) => (
@@ -140,6 +111,32 @@ const Haqqimizda = () => {
                   <div>
                     <h3 className="text-xl text-foreground">{m(ad)}</h3>
                     <p className="text-muted-foreground">{m(metn)}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Komanda */}
+        <section id="komanda" className="py-20 scroll-mt-24">
+          <div className="container mx-auto px-6 max-w-4xl">
+            <h2 className="text-3xl md:text-4xl text-foreground mb-3">
+              {m("Komanda")}
+            </h2>
+            <p className="text-muted-foreground mb-10 max-w-2xl">
+              {m("Kəndim Qarabağ Universitetində VBİS fənni üzrə capstone layihəsi kimi hazırlanıb: problem analizindən verilənlər bazasına və işlək sayta qədər.")}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {KOMANDA.map((u) => (
+                <div key={u.ad} className="flex gap-4 items-start p-6 rounded-2xl bg-secondary/40 ring-1 ring-border">
+                  <div className="h-14 w-14 shrink-0 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-semibold">
+                    {u.ad.split(" ").map((s) => s[0]).join("")}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">{u.ad}</h3>
+                    <p className="text-sm text-primary font-medium">{m(u.rol)}</p>
+                    <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{m(u.metn)}</p>
                   </div>
                 </div>
               ))}

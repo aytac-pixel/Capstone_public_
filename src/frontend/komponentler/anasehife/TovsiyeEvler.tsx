@@ -56,10 +56,21 @@ export const TovsiyeEvler = () => {
           </Link>
         </div>
 
+        {/* Bazada hələ elan yoxdursa boş grid əvəzinə çağırış */}
+        {evler.length === 0 && (
+          <div className="text-center py-14 px-6 rounded-2xl bg-secondary/50 ring-1 ring-border">
+            <p className="text-foreground font-medium">{m("Hələ elan yoxdur.")}</p>
+            <p className="text-sm text-muted-foreground mt-1">{m("İlk kənd evini sən yerləşdir, qonaqlar burada görsün.")}</p>
+            <Link to="/evini-yerlesdir">
+              <Button className="rounded-full mt-5 px-6">{m("Elan yerləşdir")}</Button>
+            </Link>
+          </div>
+        )}
+
         {/* Daha kiçik kartlar — 4 sütunlu grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {evler.map((h) => {
-            const yekunQiymet = Math.round(h.qiymet * 1.03);
+            const yekunQiymet = h.qiymet;
             const sevimlidir = idler.has(h.id);
             const yenidir = yeniMi(h.yaradilma_tarixi);
 

@@ -109,12 +109,6 @@ const Missiyamiz = () => {
       .then(({ data }) => setHekayeler((data ?? []) as Hekaye[]));
   }, []);
 
-  useEffect(() => {
-    if (window.location.hash === "#hekayeler") {
-      document.getElementById("hekayeler")?.scrollIntoView({ block: "start" });
-    }
-  }, []);
-
   const gosterilen = hekayeler.length ? hekayeler : NUMUNE_HEKAYELER;
 
   return (

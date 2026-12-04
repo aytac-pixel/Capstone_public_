@@ -21,6 +21,7 @@ import Mesajlar from "@/frontend/sehifeler/Mesajlar";
 import Bildirisler from "@/frontend/sehifeler/Bildirisler";
 import Admin from "@/frontend/sehifeler/Admin";
 import SifreBerpa from "@/frontend/sehifeler/SifreBerpa";
+import { HashScroll } from "@/frontend/komponentler/maket/HashScroll";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -43,6 +44,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <HashScroll />
         <Routes>
           <Route path="/" element={<AnaSehife />} />
           <Route path="/regionlar" element={<Navigate to="/" replace />} />
