@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const KendliCagirisi = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
 
   return (
     <section id="kendli-cagirisi" className="py-24 bg-background">
@@ -44,12 +46,12 @@ export const KendliCagirisi = () => {
               <div className="relative ml-auto max-w-sm">
                 <div className="rounded-2xl p-6 bg-white text-foreground">
                   <div className="text-muted-foreground text-xs uppercase tracking-widest mb-2">
-                    Bu ay qazanc
+                    {m("Bu ay qazanc")}
                   </div>
                   <div className="text-5xl font-semibold text-primary mb-1">2,840₼</div>
-                  <div className="text-muted-foreground text-sm">↗ 18 rezervasiya</div>
+                  <div className="text-muted-foreground text-sm">↗ {m("18 rezervasiya")}</div>
                   <div className="mt-4 pt-4 border-t border-border text-muted-foreground text-xs">
-                    Yalnız 3% komissiya · Aylıq ödəniş
+                    {m("Yalnız 3% komissiya · Aylıq ödəniş")}
                   </div>
                 </div>
               </div>

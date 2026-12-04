@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, MapPin, Star } from "lucide-react";
 import { Sehne3D } from "./Sehne3D";
 import { useElanlar } from "@/backend/api";
+import { useMetn } from "@/frontend/dil/metn";
 
 const HERFLER = ["K", "ə", "n", "d", "i", "m"];
 
@@ -26,6 +27,7 @@ class SehneQoruyucu extends Component<{ children: ReactNode }, { xeta: boolean }
 
 export const Birinci3DSehife = () => {
   const [hazir, setHazir] = useState(false);
+  const { m } = useMetn();
 
   useEffect(() => {
     const t = setTimeout(() => setHazir(true), 150);
@@ -147,7 +149,7 @@ export const Birinci3DSehife = () => {
                       {e.baslq}
                     </h3>
                     <div className="text-[11px] font-semibold">
-                      {Math.round(e.qiymet * 1.03)}₼/gecə
+                      {Math.round(e.qiymet * 1.03)}₼/{m("gecə")}
                     </div>
                   </div>
                 </div>
@@ -161,7 +163,7 @@ export const Birinci3DSehife = () => {
           className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-foreground/60 hover:text-foreground transition-colors"
         >
           <span className="text-[11px] uppercase tracking-widest font-semibold">
-            Aşağı sürüşdür
+            {m("Aşağı sürüşdür")}
           </span>
           <ChevronDown className="h-5 w-5" />
         </button>

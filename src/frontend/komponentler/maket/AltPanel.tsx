@@ -2,9 +2,11 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Mountain } from "lucide-react";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const AltPanel = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
 
   return (
     <footer className="mt-20" style={{ background: 'hsl(150 38% 20%)', color: 'hsl(0 0% 100%)' }}>
@@ -21,9 +23,9 @@ export const AltPanel = () => {
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-white">{t("footer.about")}</h4>
             <ul className="space-y-2 text-sm text-white/70">
-              <li><Link to="/missiyamiz" className="hover:text-white transition-colors">Missiyamız</Link></li>
-              <li><Link to="/" className="hover:text-white transition-colors">Komanda</Link></li>
-              <li><Link to="/" className="hover:text-white transition-colors">Karyera</Link></li>
+              <li><Link to="/missiyamiz" className="hover:text-white transition-colors">{m("Missiyamız")}</Link></li>
+              <li><Link to="/" className="hover:text-white transition-colors">{m("Komanda")}</Link></li>
+              <li><Link to="/" className="hover:text-white transition-colors">{m("Karyera")}</Link></li>
             </ul>
           </div>
 
@@ -40,7 +42,7 @@ export const AltPanel = () => {
             <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-white">{t("footer.forHosts")}</h4>
             <ul className="space-y-2 text-sm text-white/70">
               <li><Link to="/evini-yerlesdir" className="hover:text-white transition-colors">{t("nav.host")}</Link></li>
-              <li><Link to="/faq" className="hover:text-white transition-colors">Komissiya və ödəniş</Link></li>
+              <li><Link to="/faq" className="hover:text-white transition-colors">{m("Komissiya və ödəniş")}</Link></li>
             </ul>
           </div>
         </div>

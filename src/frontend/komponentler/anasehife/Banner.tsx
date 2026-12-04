@@ -3,9 +3,11 @@
 import { useTranslation } from "react-i18next";
 import { MapPin, Star, Sparkles } from "lucide-react";
 import { AxtarisPaneli } from "./AxtarisPaneli";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const Banner = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
 
   return (
     <section className="relative w-full bg-secondary">
@@ -51,12 +53,12 @@ export const Banner = () => {
           >
             <div className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 text-primary" />
-              <span>120+ kənd · 26 region</span>
+              <span>{m("120+ kənd · 26 region")}</span>
             </div>
             <div className="inline-flex items-center gap-1.5">
               <Star className="h-4 w-4 text-primary fill-current" />
               <span className="font-semibold text-foreground">4.9</span>
-              <span>· 2,400+ qonaq</span>
+              <span>· {m("2,400+ qonaq")}</span>
             </div>
           </div>
         </div>

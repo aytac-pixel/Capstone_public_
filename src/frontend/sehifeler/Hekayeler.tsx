@@ -9,6 +9,7 @@ import { supabase } from "@/backend/supabase";
 import home1 from "@/frontend/medialar/evler/home1.jpg";
 import home4 from "@/frontend/medialar/evler/home4.jpg";
 import home6 from "@/frontend/medialar/evler/home6.jpg";
+import { useMetn } from "@/frontend/dil/metn";
 
 const FON_SEKILLERI = [home1, home4, home6];
 
@@ -22,6 +23,7 @@ type Hekaye = {
 
 const Hekayeler = () => {
   const [hekayeler, setHekayeler] = useState<Hekaye[]>([]);
+  const { m } = useMetn();
 
   useEffect(() => {
     supabase
@@ -39,14 +41,14 @@ const Hekayeler = () => {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <BookOpen className="h-8 w-8 text-primary mx-auto mb-3" />
             <h1 className="text-4xl md:text-5xl font-semibold text-foreground">
-              Hekayələr
+              {m("Hekayələr")}
             </h1>
             <p className="text-muted-foreground mt-2">
-              Kəndim qonaqlarının paylaşdığı təcrübələr
+              {m("Kəndim qonaqlarının paylaşdığı təcrübələr")}
             </p>
           </div>
           {hekayeler.length === 0 ? (
-            <p className="text-center text-muted-foreground py-10">Hələlik hekayə yoxdur.</p>
+            <p className="text-center text-muted-foreground py-10">{m("Hələlik hekayə yoxdur.")}</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {hekayeler.map((h, i) => (
@@ -71,7 +73,7 @@ const Hekayeler = () => {
           )}
           <div className="text-center mt-10">
             <Link to="/" className="text-primary underline text-sm">
-              Ana səhifəyə qayıt
+              {m("Ana səhifəyə qayıt")}
             </Link>
           </div>
         </div>

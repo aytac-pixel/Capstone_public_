@@ -17,6 +17,7 @@ import {
   type Xidmet,
 } from "@/backend/melumat/xidmetler";
 import { cn } from "@/lib/utils";
+import { useMetn } from "@/frontend/dil/metn";
 
 type Props = {
   secilmisler: string[];
@@ -25,10 +26,17 @@ type Props = {
 
 export const XidmetSecici = ({ secilmisler, deyisdi }: Props) => {
   const { t } = useTranslation();
+  const { m, dil } = useMetn();
   const [acik, setAcik] = useState(false);
   const [soz, setSoz] = useState("");
 
-  const suzulmus = useMemo(() => xidmetleriSuz(soz), [soz]);
+  // Seçilmiş dildə yazılan söz də tapılsın (məs. EN-də "horse").
+  const suzulmus = useMemo(() => {
+    const q = soz.trim().toLocaleLowerCase();
+    if (!q) return xidmetleriSuz("");
+    return XIDMETLER.filter((x) => xidmetleriSuz(soz).includes(x) || m(x.ad).toLocaleLowerCase().includes(q));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [soz, dil]);
 
   const tikla = (x: Xidmet) => {
     const var_mi = secilmisler.includes(x.acar);
@@ -42,7 +50,7 @@ export const XidmetSecici = ({ secilmisler, deyisdi }: Props) => {
   const yazi = (() => {
     if (secilmisler.length === 0) return t("hero.serviceAny");
     if (secilmisler.length === 1) {
-      return XIDMETLER.find((x) => x.acar === secilmisler[0])?.ad ?? "";
+      return m(XIDMETLER.find((x) => x.acar === secilmisler[0])?.ad ?? "");
     }
     return t("service.selected", { count: secilmisler.length });
   })();
@@ -106,7 +114,7 @@ export const XidmetSecici = ({ secilmisler, deyisdi }: Props) => {
                     )}
                   >
                     <I className="h-3.5 w-3.5" />
-                    {x.ad}
+                    {m(x.ad)}
                     {seciliMi && <X className="h-3 w-3 opacity-70" />}
                   </button>
                 );

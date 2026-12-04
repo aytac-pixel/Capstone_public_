@@ -26,6 +26,7 @@ import { useElan, useSessiya, useReyler, rezervasiyaEt, sohbetAc, evSahibiTelefo
 import { SikayetDuymesi } from "@/frontend/komponentler/forma/SikayetDuymesi";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
 import { toast } from "sonner";
+import { useMetn } from "@/frontend/dil/metn";
 
 // İmkan adı → ikon uyğunlaşdırması
 const IKONLAR: Record<string, typeof Wifi> = {
@@ -52,6 +53,7 @@ const validateCoordinates = (lat: number | null, lng: number | null): { lat: num
 
 const ElanDetal = () => {
   const { id = "" } = useParams();
+  const { m } = useMetn();
   const navigate = useNavigate();
   const { elan, yuklenir } = useElan(id);
   const { istifadeci } = useSessiya();
@@ -67,7 +69,7 @@ const ElanDetal = () => {
       <div className="min-h-screen flex flex-col bg-background">
         <YuxariPanel />
         <main className="flex-1 flex items-center justify-center pt-32 pb-20">
-          <p className="text-muted-foreground">Yüklənir...</p>
+          <p className="text-muted-foreground">{m("Yüklənir...")}</p>
         </main>
         <AltPanel />
       </div>
@@ -80,9 +82,9 @@ const ElanDetal = () => {
         <YuxariPanel />
         <main className="flex-1 flex items-center justify-center pt-32 pb-20">
           <div className="text-center">
-            <h1 className="text-3xl">Elan tapılmadı</h1>
+            <h1 className="text-3xl">{m("Elan tapılmadı")}</h1>
             <Link to="/elanlar" className="text-primary underline mt-3 inline-block">
-              Bütün elanlara qayıt
+              {m("Bütün elanlara qayıt")}
             </Link>
           </div>
         </main>
@@ -98,13 +100,13 @@ const ElanDetal = () => {
     if (!istifadeci) return navigate(`/giris?redirect=/elan/${elan.slug}`);
     const tel = await evSahibiTelefonu(elan.id).catch(() => null);
     if (tel) window.location.href = `tel:${tel}`;
-    else toast.info("Telefon nömrəsi rezervasiyanız təsdiqləndikdən sonra görünür. Hələlik mesaj yaza bilərsiniz.");
+    else toast.info(m("Telefon nömrəsi rezervasiyanız təsdiqləndikdən sonra görünür. Hələlik mesaj yaza bilərsiniz."));
   };
   const mesaj = async () => {
     if (!istifadeci) return navigate(`/giris?redirect=/elan/${elan.slug}`);
     if (istifadeci.id === elan.sahib_id) return navigate("/mesajlar");
     try { navigate(`/mesajlar?s=${await sohbetAc(elan.id, istifadeci.id)}`); }
-    catch (e) { toast.error((e as Error).message); }
+    catch (e) { toast.error(m((e as Error).message)); }
   };
   const gece = giris && cixis
     ? Math.max(1, Math.round((+new Date(cixis) - +new Date(giris)) / 86400000))
@@ -112,7 +114,7 @@ const ElanDetal = () => {
 
   const sifaris = async () => {
     if (!giris || !cixis || cixis <= giris) {
-      toast.error("Düzgün giriş və çıxış tarixlərini seç.");
+      toast.error(m("Düzgün giriş və çıxış tarixlərini seç."));
       return;
     }
     if (!istifadeci) {
@@ -122,10 +124,10 @@ const ElanDetal = () => {
     setGonderilir(true);
     try {
       await rezervasiyaEt({ elan_id: elan.id, qonaq_id: istifadeci.id, giris, cixis, qonaq_sayi: qonaq });
-      toast.success("Sorğu göndərildi. Ev sahibi 24 saat ərzində cavab verəcək.");
+      toast.success(m("Sorğu göndərildi. Ev sahibi 24 saat ərzində cavab verəcək."));
       navigate("/rezervasiyalar");
     } catch (e) {
-      toast.error((e as Error).message);
+      toast.error(m((e as Error).message));
     } finally {
       setGonderilir(false);
     }
@@ -142,7 +144,7 @@ const ElanDetal = () => {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            Axtarışa davam et
+            {m("Axtarışa davam et")}
           </button>
 
           {/* Şəkillər qriddi */}
@@ -177,22 +179,22 @@ const ElanDetal = () => {
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <Star className="h-4 w-4 fill-gold text-gold" />
-                    {elan.reyting} ({elan.rey_sayi} rəy)
+                    {elan.reyting} ({m("{{n}} rəy", { n: elan.rey_sayi })})
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground mt-2">
-                  {elan.metr} m² · {elan.qonaq} qonaq · {elan.yatag} yataq otağı
+                  {elan.metr} m² · {m("{{n}} qonaq", { n: elan.qonaq })} · {m("{{n}} yataq otağı", { n: elan.yatag })}
                 </p>
               </div>
 
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="text-2xl mb-3">Bu məkan haqqında</h2>
+                <h2 className="text-2xl mb-3">{m("Bu məkan haqqında")}</h2>
                 <p className="text-foreground/80 leading-relaxed">{elan.tesvir}</p>
               </div>
 
               {/* Mövcud xidmətlər (imkanlar) */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="text-2xl mb-4">Mövcud xidmətlər</h2>
+                <h2 className="text-2xl mb-4">{m("Mövcud xidmətlər")}</h2>
                 <div className="grid grid-cols-2 gap-3">
                   {elan.imkanlar.map((im) => {
                     const I = IKONLAR[im] || HomeIcon;
@@ -202,7 +204,7 @@ const ElanDetal = () => {
                         className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary/60"
                       >
                         <I className="h-4 w-4 text-primary" />
-                        <span className="text-sm">{im}</span>
+                        <span className="text-sm">{m(im)}</span>
                       </div>
                     );
                   })}
@@ -211,7 +213,7 @@ const ElanDetal = () => {
 
               {/* Fəaliyyətlər */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="text-2xl mb-4">Təklif olunan fəaliyyətlər</h2>
+                <h2 className="text-2xl mb-4">{m("Təklif olunan fəaliyyətlər")}</h2>
                 <div className="flex flex-wrap gap-2">
                   {elan.xidmetler.map((acar) => {
                     const x = XIDMETLER.find((y) => y.acar === acar);
@@ -223,7 +225,7 @@ const ElanDetal = () => {
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-medium"
                       >
                         <I className="h-3 w-3" />
-                        {x.ad}
+                        {m(x.ad)}
                       </span>
                     );
                   })}
@@ -232,33 +234,33 @@ const ElanDetal = () => {
 
               {/* Otaqlar */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="text-2xl mb-4">Otaqlar</h2>
+                <h2 className="text-2xl mb-4">{m("Otaqlar")}</h2>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl ring-1 ring-border">
                     <Bed className="h-5 w-5 text-primary" />
-                    <p className="font-medium mt-2">Yataq otağı</p>
+                    <p className="font-medium mt-2">{m("Yataq otağı")}</p>
                     <p className="text-sm text-muted-foreground">
-                      {elan.yatag} yataq
+                      {m("{{n}} yataq", { n: elan.yatag })}
                     </p>
                   </div>
                   <div className="p-4 rounded-xl ring-1 ring-border">
                     <HomeIcon className="h-5 w-5 text-primary" />
-                    <p className="font-medium mt-2">Vanna otağı</p>
-                    <p className="text-sm text-muted-foreground">1 vanna</p>
+                    <p className="font-medium mt-2">{m("Vanna otağı")}</p>
+                    <p className="text-sm text-muted-foreground">{m("1 vanna")}</p>
                   </div>
                 </div>
               </div>
 
               {/* Google Maps */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="text-2xl mb-4">Yerləşmə xəritədə</h2>
+                <h2 className="text-2xl mb-4">{m("Yerləşmə xəritədə")}</h2>
                 <div className="rounded-2xl overflow-hidden ring-1 ring-border shadow-soft aspect-video">
                   {(() => {
                     const { lat, lng } = validateCoordinates(elan.enlik, elan.uzunluq);
                     const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(lat)},${encodeURIComponent(lng)}&z=12&output=embed`;
                     return (
                       <iframe
-                        title={`${elan.baslq} xəritə`}
+                        title={`${elan.baslq} — ${m("xəritə")}`}
                         src={mapUrl}
                         width="100%"
                         height="100%"
@@ -271,20 +273,20 @@ const ElanDetal = () => {
                   })()}
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">
-                  📍 {elan.rayon} · Dəqiq ünvan rezervasiya təsdiqindən sonra paylaşılır
+                  📍 {elan.rayon} · {m("Dəqiq ünvan rezervasiya təsdiqindən sonra paylaşılır")}
                 </p>
               </div>
 
               {/* Rəylər (BR-21) */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="text-2xl mb-4">Rəylər</h2>
-                {reyler.length === 0 ? <p className="text-sm text-muted-foreground">Hələ rəy yoxdur.</p> : (
+                <h2 className="text-2xl mb-4">{m("Rəylər")}</h2>
+                {reyler.length === 0 ? <p className="text-sm text-muted-foreground">{m("Hələ rəy yoxdur.")}</p> : (
                   <div className="grid gap-3">
                     {reyler.map((r) => (
                       <div key={r.id} className="p-4 rounded-xl ring-1 ring-border">
-                        <p className="text-sm font-medium">{r.ad_soyad || "Qonaq"} · <span className="text-gold">{"★".repeat(r.ulduz)}</span></p>
+                        <p className="text-sm font-medium">{r.ad_soyad || m("Qonaq")} · <span className="text-gold">{"★".repeat(r.ulduz)}</span></p>
                         <p className="text-sm text-foreground/80 mt-1">{r.metn}</p>
-                        <SikayetDuymesi hedef={{ rey_id: r.id }} metn="Rəyə şikayət" />
+                        <SikayetDuymesi hedef={{ rey_id: r.id }} metn={m("Rəyə şikayət")} />
                       </div>
                     ))}
                   </div>
@@ -293,24 +295,24 @@ const ElanDetal = () => {
 
               {/* Ev sahibi əlaqəsi */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="text-2xl mb-4">Ev sahibi ilə əlaqə</h2>
+                <h2 className="text-2xl mb-4">{m("Ev sahibi ilə əlaqə")}</h2>
                 <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/40">
                   <div className="h-14 w-14 rounded-full bg-gradient-warm text-background flex items-center justify-center text-xl font-semibold">
                     {elan.ev_sahibi[0]}
                   </div>
                   <div className="flex-1">
                     <p className="font-medium">{elan.ev_sahibi}</p>
-                    <p className="text-xs text-muted-foreground">Ev sahibi</p>
+                    <p className="text-xs text-muted-foreground">{m("Ev sahibi")}</p>
                   </div>
                   <Button variant="outline" size="sm" className="rounded-full" onClick={zeng}>
                     <Phone className="h-3 w-3 mr-1" />
-                    Zəng
+                    {m("Zəng")}
                   </Button>
                   <Button variant="outline" size="sm" className="rounded-full" onClick={mesaj}>
                     <MessageCircle className="h-3 w-3 mr-1" />
-                    Mesaj
+                    {m("Mesaj")}
                   </Button>
-                  <SikayetDuymesi hedef={{ elan_id: elan.id }} metn="Elana şikayət" />
+                  <SikayetDuymesi hedef={{ elan_id: elan.id }} metn={m("Elana şikayət")} />
                 </div>
               </div>
             </div>
@@ -322,12 +324,12 @@ const ElanDetal = () => {
                   <span className="text-3xl font-semibold text-foreground">
                     {yekunQiymet}₼
                   </span>
-                  <span className="text-sm text-muted-foreground">/ gecə</span>
+                  <span className="text-sm text-muted-foreground">{m("/ gecə")}</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 mb-3">
                   <div>
-                    <Label className="text-[10px] uppercase">Giriş</Label>
+                    <Label className="text-[10px] uppercase">{m("Giriş")}</Label>
                     <Input
                       type="date"
                       value={giris}
@@ -335,7 +337,7 @@ const ElanDetal = () => {
                     />
                   </div>
                   <div>
-                    <Label className="text-[10px] uppercase">Çıxış</Label>
+                    <Label className="text-[10px] uppercase">{m("Çıxış")}</Label>
                     <Input
                       type="date"
                       value={cixis}
@@ -345,7 +347,7 @@ const ElanDetal = () => {
                 </div>
 
                 <div className="mb-4">
-                  <Label className="text-[10px] uppercase">Qonaqlar</Label>
+                  <Label className="text-[10px] uppercase">{m("Qonaqlar")}</Label>
                   <Input
                     type="number"
                     min={1}
@@ -360,23 +362,23 @@ const ElanDetal = () => {
                   disabled={gonderilir}
                   className="w-full bg-gradient-warm text-primary-foreground hover:shadow-gold"
                 >
-                  Sifariş et
+                  {m("Sifariş et")}
                 </Button>
 
                 <p className="text-[11px] text-muted-foreground text-center mt-2">
-                  Ödəniş ev sahibi təsdiqlədikdən sonra edilir
+                  {m("Ödəniş ev sahibi təsdiqlədikdən sonra edilir")}
                 </p>
 
                 {gece > 0 && (
                   <div className="border-t border-border mt-4 pt-3 text-sm">
                     <div className="flex justify-between">
                       <span>
-                        {yekunQiymet}₼ × {gece} gecə
+                        {yekunQiymet}₼ × {m("{{n}} gecə", { n: gece })}
                       </span>
                       <span>{yekunQiymet * gece}₼</span>
                     </div>
                     <div className="flex justify-between font-semibold mt-2">
-                      <span>Cəmi</span>
+                      <span>{m("Cəmi")}</span>
                       <span>{yekunQiymet * gece}₼</span>
                     </div>
                   </div>

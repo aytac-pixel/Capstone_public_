@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Mountain } from "lucide-react";
 import xinaliqDag from "@/frontend/medialar/banner/xinaliq-mountains.jpg";
+import { useMetn } from "@/frontend/dil/metn";
 
 type Props = {
   nisan: string;
@@ -28,6 +29,7 @@ export const AuthMaket = ({
   alt,
 }: Props) => {
   const { t } = useTranslation();
+  const { m } = useMetn();
 
   return (
     <div className="min-h-screen w-full grid lg:grid-cols-[1fr_minmax(480px,1fr)] bg-background">
@@ -35,7 +37,7 @@ export const AuthMaket = ({
       <aside className="hidden lg:flex relative overflow-hidden items-end p-12">
         <img
           src={xinaliqDag}
-          alt="Xınalıq dağları"
+          alt={m("Xınalıq dağları")}
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(152_22%_10%/0.85)] via-[hsl(152_22%_10%/0.35)] to-transparent" />

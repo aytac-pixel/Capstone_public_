@@ -21,9 +21,11 @@ import {
   authLabel,
   authLink,
 } from "@/frontend/komponentler/maket/AuthMaket";
+import { useMetn, serverXetasi } from "@/frontend/dil/metn";
 
 const Qeydiyyat = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // Auth bitdikdən sonra geri qayıtmaq üçün hədəf URL.
@@ -61,9 +63,9 @@ const Qeydiyyat = () => {
     setYuklenir(false);
     if (error) {
       if (error.message.includes("already")) {
-        toast.error("Bu email artıq qeydiyyatdadır. Daxil ol bölməsinə keç.");
+        toast.error(m("Bu email artıq qeydiyyatdadır. Daxil ol bölməsinə keç."));
       } else {
-        toast.error(error.message);
+        toast.error(serverXetasi(error.message));
       }
     } else {
       toast.success(t("auth.successSignup"));
@@ -72,11 +74,11 @@ const Qeydiyyat = () => {
 
   return (
     <AuthMaket
-      nisan="Xoş gəlmisən"
-      panelBasliq={<>Yeni macəra başlayır</>}
-      panelMetn="120+ kənddə yerli ailələrin evində unudulmaz təcrübələri kəşf et — sadəcə bir hesabla."
-      formaBasliq="Bizə qoşul"
-      formaAlt="Hesab yarat və kəndin nəfəsini yaşa"
+      nisan={m("Xoş gəlmisən")}
+      panelBasliq={<>{m("Yeni macəra başlayır")}</>}
+      panelMetn={m("120+ kənddə yerli ailələrin evində unudulmaz təcrübələri kəşf et — sadəcə bir hesabla.")}
+      formaBasliq={m("Bizə qoşul")}
+      formaAlt={m("Hesab yarat və kəndin nəfəsini yaşa")}
       alt={
         <>
           {t("auth.haveAccount")}{" "}
@@ -98,12 +100,12 @@ const Qeydiyyat = () => {
               autoComplete="name"
               {...register("adSoyad")}
               className={authInput}
-              placeholder="Adın Soyadın"
+              placeholder={m("Adın Soyadın")}
               aria-invalid={!!errors.adSoyad}
             />
           </div>
           {errors.adSoyad && (
-            <p className="text-xs text-destructive">{errors.adSoyad.message}</p>
+            <p className="text-xs text-destructive">{m(errors.adSoyad.message ?? "")}</p>
           )}
         </div>
 
@@ -119,12 +121,12 @@ const Qeydiyyat = () => {
               autoComplete="email"
               {...register("email")}
               className={authInput}
-              placeholder="sen@example.com"
+              placeholder={m("sen@example.com")}
               aria-invalid={!!errors.email}
             />
           </div>
           {errors.email && (
-            <p className="text-xs text-destructive">{errors.email.message}</p>
+            <p className="text-xs text-destructive">{m(errors.email.message ?? "")}</p>
           )}
         </div>
 
@@ -140,21 +142,21 @@ const Qeydiyyat = () => {
               autoComplete="new-password"
               {...register("parol")}
               className={`${authInput} pr-10`}
-              placeholder="ən az 8 simvol"
+              placeholder={m("ən az 8 simvol")}
               aria-invalid={!!errors.parol}
             />
             <button
               type="button"
               onClick={() => setParolGoster((p) => !p)}
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded text-muted-foreground transition-colors hover:text-foreground"
-              aria-label={parolGoster ? "Parolu gizlət" : "Parolu göstər"}
+              aria-label={parolGoster ? m("Parolu gizlət") : m("Parolu göstər")}
               aria-pressed={parolGoster}
             >
               {parolGoster ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
           {errors.parol && (
-            <p className="text-xs text-destructive">{errors.parol.message}</p>
+            <p className="text-xs text-destructive">{m(errors.parol.message ?? "")}</p>
           )}
         </div>
 
@@ -170,27 +172,27 @@ const Qeydiyyat = () => {
               autoComplete="new-password"
               {...register("parolTesdiqi")}
               className={authInput}
-              placeholder="parolu təkrar yaz"
+              placeholder={m("parolu təkrar yaz")}
               aria-invalid={!!errors.parolTesdiqi}
             />
           </div>
           {errors.parolTesdiqi && (
-            <p className="text-xs text-destructive">{errors.parolTesdiqi.message}</p>
+            <p className="text-xs text-destructive">{m(errors.parolTesdiqi.message ?? "")}</p>
           )}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="telefon" className={authLabel}>Telefon</Label>
+          <Label htmlFor="telefon" className={authLabel}>{m("Telefon")}</Label>
           <Input id="telefon" type="tel" autoComplete="tel" {...register("telefon")} className={authInput}
             placeholder="+994 50 123 45 67" aria-invalid={!!errors.telefon} />
-          {errors.telefon && <p className="text-xs text-destructive">{errors.telefon.message}</p>}
+          {errors.telefon && <p className="text-xs text-destructive">{m(errors.telefon.message ?? "")}</p>}
         </div>
 
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" {...register("razilik")} className="mt-1" />
-          <span>İstifadə şərtləri və şəxsi məlumatların emalı ilə razıyam</span>
+          <span>{m("İstifadə şərtləri və şəxsi məlumatların emalı ilə razıyam")}</span>
         </label>
-        {errors.razilik && <p className="text-xs text-destructive">{errors.razilik.message}</p>}
+        {errors.razilik && <p className="text-xs text-destructive">{m(errors.razilik.message ?? "")}</p>}
 
         <Button type="submit" disabled={yuklenir} className={authDuyme}>
           {yuklenir ? t("auth.loading") : t("auth.signup")}

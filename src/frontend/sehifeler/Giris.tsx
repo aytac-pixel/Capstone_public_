@@ -21,9 +21,11 @@ import {
   authLabel,
   authLink,
 } from "@/frontend/komponentler/maket/AuthMaket";
+import { useMetn, serverXetasi } from "@/frontend/dil/metn";
 
 const Giris = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // Auth bitdikdən sonra geri qayıtmaq üçün hədəf URL.
@@ -54,17 +56,17 @@ const Giris = () => {
       password: d.parol,
     });
     setYuklenir(false);
-    if (error) toast.error(error.message);
+    if (error) toast.error(serverXetasi(error.message));
     else toast.success(t("auth.successSignin"));
   };
 
   return (
     <AuthMaket
-      nisan="Xoş gəldin"
-      panelBasliq={<>Kəndin nəfəsini yaşa</>}
-      panelMetn="Xınalıqdan Lahıca, dağ sularından üzüm bağlarına — hesabına daxil ol və yarımçıq qalan səyahətini davam etdir."
-      formaBasliq="Yenidən salam"
-      formaAlt="Hesabına daxil ol və səyahətə davam et"
+      nisan={m("Xoş gəldin")}
+      panelBasliq={<>{m("Kəndin nəfəsini yaşa")}</>}
+      panelMetn={m("Xınalıqdan Lahıca, dağ sularından üzüm bağlarına — hesabına daxil ol və yarımçıq qalan səyahətini davam etdir.")}
+      formaBasliq={m("Yenidən salam")}
+      formaAlt={m("Hesabına daxil ol və səyahətə davam et")}
       alt={
         <>
           {t("auth.noAccount")}{" "}
@@ -87,12 +89,12 @@ const Giris = () => {
               autoComplete="email"
               {...register("email")}
               className={authInput}
-              placeholder="sen@example.com"
+              placeholder={m("sen@example.com")}
               aria-invalid={!!errors.email}
             />
           </div>
           {errors.email && (
-            <p className="text-xs text-destructive">{errors.email.message}</p>
+            <p className="text-xs text-destructive">{m(errors.email.message ?? "")}</p>
           )}
         </div>
 
@@ -115,19 +117,19 @@ const Giris = () => {
               type="button"
               onClick={() => setParolGoster((p) => !p)}
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded text-muted-foreground transition-colors hover:text-foreground"
-              aria-label={parolGoster ? "Parolu gizlət" : "Parolu göstər"}
+              aria-label={parolGoster ? m("Parolu gizlət") : m("Parolu göstər")}
               aria-pressed={parolGoster}
             >
               {parolGoster ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
           {errors.parol && (
-            <p className="text-xs text-destructive">{errors.parol.message}</p>
+            <p className="text-xs text-destructive">{m(errors.parol.message ?? "")}</p>
           )}
         </div>
 
         <div className="text-right -mt-2">
-          <Link to="/sifre-berpa" className={authLink}>Şifrəni unutmusan?</Link>
+          <Link to="/sifre-berpa" className={authLink}>{m("Şifrəni unutmusan?")}</Link>
         </div>
 
         <Button type="submit" disabled={yuklenir} className={authDuyme}>

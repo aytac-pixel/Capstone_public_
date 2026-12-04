@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
-import { az as azLocale } from "date-fns/locale";
+import { az, enGB, ru } from "date-fns/locale";
 import type { DateRange } from "react-day-picker";
 import {
   Popover,
@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
+import { useMetn } from "@/frontend/dil/metn";
 
 type Props = {
   deyer: DateRange | undefined;
@@ -25,6 +26,8 @@ type Props = {
 export const TarixSecici = ({ deyer, deyisdi }: Props) => {
   const { t } = useTranslation();
   const [acik, setAcik] = useState(false);
+  const { m, dil } = useMetn();
+  const azLocale = dil === "en" ? enGB : dil === "ru" ? ru : az;
 
   const baslamaSecilib = !!deyer?.from;
   const bitmeSecilib = !!deyer?.to;
@@ -107,7 +110,7 @@ export const TarixSecici = ({ deyer, deyisdi }: Props) => {
               onClick={() => deyisdi(undefined)}
               className="text-primary font-medium hover:underline"
             >
-              Sıfırla
+              {m("Sıfırla")}
             </button>
           </div>
         )}
