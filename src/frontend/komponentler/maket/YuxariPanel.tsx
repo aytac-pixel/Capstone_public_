@@ -54,11 +54,14 @@ export const YuxariPanel = () => {
     }
   };
 
-  const navItems: { label: string; to?: string; onClick?: (e: React.MouseEvent) => void }[] = [
-    { label: "Kəşf et", onClick: fokuslan("ikinci-sehife", "/") },
+  // Menyu sırası: Elanlara bax, Elan yerləşdir, Yardım, Haqqımızda, Missiyamız, Hekayələr
+  const navItems: { label: string; to?: string; onClick?: (e: React.MouseEvent) => void; vurgu?: boolean }[] = [
+    { label: "Elanlara bax", to: "/elanlar" },
+    { label: "Elan yerləşdir", to: "/evini-yerlesdir", vurgu: true },
+    { label: "Yardım", to: "/faq" },
+    { label: "Haqqımızda", to: "/haqqimizda" },
+    { label: "Missiyamız", to: "/missiyamiz" },
     { label: "Hekayələr", onClick: fokuslan("qonaq-reyleri", "/") },
-    { label: "Haqqımızda", onClick: fokuslan("haqqimizda-hero", "/haqqimizda") },
-    { label: "Yardım", onClick: fokuslan("faq-hero", "/faq") },
   ];
 
   const basHerfleri = (() => {
@@ -91,7 +94,11 @@ export const YuxariPanel = () => {
               <RNavLink
                 key={i}
                 to={item.to}
-                className="px-4 py-2 text-sm font-medium text-foreground/75 hover:text-primary transition-colors duration-200"
+                className={({ isActive }) =>
+                  `px-3 lg:px-4 py-2 text-sm transition-colors duration-200 hover:text-primary ${
+                    item.vurgu ? "font-semibold text-primary" : "font-medium"
+                  } ${isActive ? "text-primary" : item.vurgu ? "" : "text-foreground/75"}`
+                }
               >
                 {item.label}
               </RNavLink>
@@ -100,20 +107,13 @@ export const YuxariPanel = () => {
                 key={i}
                 href="#"
                 onClick={item.onClick}
-                className="px-4 py-2 text-sm font-medium text-foreground/75 hover:text-primary transition-colors duration-200 cursor-pointer"
+                className="px-3 lg:px-4 py-2 text-sm font-medium text-foreground/75 hover:text-primary transition-colors duration-200 cursor-pointer"
               >
                 {item.label}
               </a>
             )
           )}
 
-          {/* Elan yerləşdir */}
-          <button
-            onClick={fokuslan("kendli-cagirisi", "/")}
-            className="ml-3 px-4 py-2 text-sm font-semibold text-primary hover:underline underline-offset-4 border-l border-border pl-5"
-          >
-            {t("nav.host")}
-          </button>
         </nav>
 
         {/* ── Right actions ── */}
@@ -178,7 +178,9 @@ export const YuxariPanel = () => {
                   key={i}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className="py-2.5 text-foreground/80 hover:text-primary transition-colors text-sm font-medium"
+                  className={`py-2.5 hover:text-primary transition-colors text-sm ${
+                    item.vurgu ? "font-semibold text-primary" : "font-medium text-foreground/80"
+                  }`}
                   style={{ borderBottom: "1px solid hsl(var(--border))" }}
                 >
                   {item.label}
@@ -195,16 +197,6 @@ export const YuxariPanel = () => {
                 </a>
               )
             )}
-            <a
-              href="#"
-              onClick={(e) => {
-                setOpen(false);
-                fokuslan("kendli-cagirisi", "/")(e);
-              }}
-              className="py-2.5 font-semibold mt-2 pt-3 text-sm text-primary border-t border-border"
-            >
-              {t("nav.host")}
-            </a>
             {istifadeci && hesabLinkleri.map((l) => (
               <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2 text-foreground/80 hover:text-primary text-sm">
                 {l.ad}

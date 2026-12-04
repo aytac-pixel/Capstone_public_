@@ -15,6 +15,7 @@ import Hekayeler from "@/frontend/sehifeler/Hekayeler";
 import Sevimliler from "@/frontend/sehifeler/Sevimliler";
 import Faq from "@/frontend/sehifeler/Faq";
 import Haqqimizda from "@/frontend/sehifeler/Haqqimizda";
+import Missiyamiz from "@/frontend/sehifeler/Missiyamiz";
 import Elanlarim from "@/frontend/sehifeler/Elanlarim";
 import Rezervasiyalar from "@/frontend/sehifeler/Rezervasiyalar";
 import Mesajlar from "@/frontend/sehifeler/Mesajlar";
@@ -52,6 +53,7 @@ const App = () => (
           <Route path="/sevimliler" element={<Sevimliler />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/haqqimizda" element={<Haqqimizda />} />
+          <Route path="/missiyamiz" element={<Missiyamiz />} />
           <Route path="/evini-yerlesdir" element={<EviniYerleshdir />} />
           <Route path="/elanlar" element={<RegionDetal />} />
           <Route path="/giris" element={<Giris />} />
