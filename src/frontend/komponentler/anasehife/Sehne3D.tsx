@@ -5,11 +5,11 @@ import { Suspense, useRef } from "react";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { Cloud, Clouds } from "@react-three/drei";
 import * as THREE from "three";
-import xinaliqDag from "@/frontend/medialar/banner/xinaliq-mountains.jpg";
+import kendDag from "@/frontend/medialar/banner/kend-dag.jpg";
 
 // Arxa plan — dağ şəkli plane.
 const DagPaneli = () => {
-  const tex = useLoader(THREE.TextureLoader, xinaliqDag);
+  const tex = useLoader(THREE.TextureLoader, kendDag);
   tex.colorSpace = THREE.SRGBColorSpace;
   return (
     <mesh position={[0, 0, -8]}>
