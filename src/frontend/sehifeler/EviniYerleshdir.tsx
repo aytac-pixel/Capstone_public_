@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Home, MapPin, ImagePlus, Sparkles, ArrowRight } from "lucide-react";
+import { Home, MapPin, ImagePlus, ArrowRight } from "lucide-react";
 import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
@@ -191,7 +191,6 @@ const EviniYerleshdir = () => {
             {/* Addım 3: qiymət + təsvir */}
             <section className="space-y-4 border-t border-border pt-6">
               <h2 className="text-xl flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-primary" />
                 {m("Qiymət və təsvir")}
               </h2>
               <div>

@@ -1,6 +1,6 @@
 // YuxariPanel — sadə ağ navbar, yaşıl mətn və düymələr.
 import { useEffect, useState } from "react";
-import { Link, NavLink as RNavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink as RNavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Mountain, Menu, X, LogOut } from "lucide-react";
 import { DilSecici } from "./DilSecici";
@@ -18,7 +18,6 @@ import { useMetn } from "@/frontend/dil/metn";
 export const YuxariPanel = () => {
   const { t } = useTranslation();
   const { m } = useMetn();
-  const navigate = useNavigate();
   const { istifadeci, profil, admindir } = useSessiya();
   const { oxunmamis } = useBildirisler(istifadeci?.id);
   const hesabLinkleri = [
@@ -39,31 +38,13 @@ export const YuxariPanel = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const fokuslan = (id: string, route?: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    setOpen(false);
-
-    if (route && window.location.pathname !== route) {
-      navigate(`${route}#${id}`);
-      return;
-    }
-
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      window.location.hash = `#${id}`;
-    }
-  };
-
-  // Menyu sırası: Elanlara bax, Elan yerləşdir, Yardım, Haqqımızda, Missiyamız, Hekayələr
+  // Menyu sırası: Elanlara bax, Elan yerləşdir, Yardım, Haqqımızda, Missiyamız
   const navItems: { label: string; to?: string; onClick?: (e: React.MouseEvent) => void; vurgu?: boolean }[] = [
     { label: m("Elanlara bax"), to: "/elanlar" },
     { label: m("Elan yerləşdir"), to: "/evini-yerlesdir", vurgu: true },
     { label: m("Yardım"), to: "/faq" },
     { label: m("Haqqımızda"), to: "/haqqimizda" },
     { label: m("Missiyamız"), to: "/missiyamiz" },
-    { label: m("Hekayələr"), onClick: fokuslan("qonaq-reyleri", "/") },
   ];
 
   const basHerfleri = (() => {

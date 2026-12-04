@@ -12,10 +12,6 @@
     "favorites": "Sevimlilər"
   },
   "hero": {
-    "tagline": "Kənd nəfəsi",
-    "title": "Kəndin nəfəsini yaşa",
-    "titleAccent": "həqiqi qonaqpərvərlik",
-    "subtitle": "Xınalıqdan Lahıca, dağ aullarından üzüm bağlarına — yerli ailələrin evində unudulmaz təcrübələr.",
     "where": "Hara",
     "when": "Vaxt",
     "service": "Xidmət növü",
@@ -24,7 +20,13 @@
     "startDate": "Başlama tarixi",
     "endDate": "Bitmə tarixi",
     "search": "Axtar",
-    "scrollHint": "Aşağı sürüşdür"
+    "scrollHint": "Aşağı sürüşdür",
+    "stats": {
+      "villages": "Kənd",
+      "regions": "Region",
+      "rating": "Orta reytinq",
+      "guests": "Qonaq"
+    }
   },
   "regions": {
     "title": "Bölgəni seç",

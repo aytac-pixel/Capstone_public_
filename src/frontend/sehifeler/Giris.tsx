@@ -62,7 +62,6 @@ const Giris = () => {
 
   return (
     <AuthMaket
-      nisan={m("Xoş gəldin")}
       panelBasliq={<>{m("Kəndin nəfəsini yaşa")}</>}
       panelMetn={m("Xınalıqdan Lahıca, dağ sularından üzüm bağlarına — hesabına daxil ol və yarımçıq qalan səyahətini davam etdir.")}
       formaBasliq={m("Yenidən salam")}

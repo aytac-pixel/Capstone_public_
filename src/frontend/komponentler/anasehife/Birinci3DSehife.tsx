@@ -4,15 +4,27 @@
 //  - Alt ağ yazı silindi
 //  - Karusel kartları daha kiçik və mausla saga-sola sürüklənə bilir (drag-scroll)
 //  - Arxa fon mausla dəyişmir (Sehne3D-də ləğv edildi)
+//  - Şəklin üstündə tünd örtük: "Kəndim" ağ və aydın oxunur
+//  - Yazının altında əsas göstəricilər: kənd, region, reytinq, qonaq
 
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, MapPin, Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Sehne3D } from "./Sehne3D";
+import kendDag from "@/frontend/medialar/banner/kend-dag.jpg";
 import { useElanlar } from "@/backend/api";
 import { useMetn } from "@/frontend/dil/metn";
 
 const HERFLER = ["K", "ə", "n", "d", "i", "m"];
+
+// Əsas göstəricilər (etiketlər tərcümə faylındadır: hero.stats.*)
+const GOSTERICILER = [
+  { reqem: "120+", acar: "villages" },
+  { reqem: "26", acar: "regions" },
+  { reqem: "4.9", acar: "rating", ulduz: true },
+  { reqem: "2 400+", acar: "guests" },
+];
 
 // 3D səhnə yüklənmədikdə (məs. bulud teksturu açılmasa) bütün səhifə ağ qalmasın.
 class SehneQoruyucu extends Component<{ children: ReactNode }, { xeta: boolean }> {
@@ -26,6 +38,7 @@ class SehneQoruyucu extends Component<{ children: ReactNode }, { xeta: boolean }
 }
 
 export const Birinci3DSehife = () => {
+  const { t } = useTranslation();
   const [hazir, setHazir] = useState(false);
   const { m } = useMetn();
 
@@ -63,7 +76,11 @@ export const Birinci3DSehife = () => {
   };
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-gradient-to-b from-accent to-background">
+    <section
+      className="relative w-full h-screen overflow-hidden bg-cover bg-center"
+      // 3D səhnə yüklənməsə də şəkil görünsün
+      style={{ backgroundImage: `url(${kendDag})` }}
+    >
       {/* 3D arxa plan */}
       <div className="absolute inset-0">
         <SehneQoruyucu>
@@ -71,12 +88,25 @@ export const Birinci3DSehife = () => {
         </SehneQoruyucu>
       </div>
 
+      {/* Tünd örtük — yazı fonla qarışmasın */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(10,25,18,0.35) 0%, rgba(10,25,18,0.55) 45%, rgba(10,25,18,0.7) 100%)",
+        }}
+      />
+
 
       {/* "Kəndim" yazısı — mərkəzdə */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center px-6">
+      <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 pb-48 md:pb-56">
         <h1
-          className="font-semibold text-primary select-none"
-          style={{ perspective: "800px", transformStyle: "preserve-3d" }}
+          className="font-semibold text-white select-none"
+          style={{
+            perspective: "800px",
+            transformStyle: "preserve-3d",
+            textShadow: "0 4px 24px rgba(0,0,0,0.45)",
+          }}
         >
           <span className="flex items-end gap-0.5 md:gap-1 text-7xl md:text-9xl tracking-tight">
             {HERFLER.map((h, i) => (
@@ -96,6 +126,27 @@ export const Birinci3DSehife = () => {
             ))}
           </span>
         </h1>
+
+        {/* Əsas göstəricilər — reytinq birbaşa ilk ekranda */}
+        <dl
+          className="mt-6 md:mt-8 grid grid-cols-2 md:flex md:items-stretch gap-3 md:gap-0 rounded-2xl bg-black/30 ring-1 ring-white/20 backdrop-blur-sm px-4 py-4 md:px-2 md:py-5 text-white transition-opacity duration-700"
+          style={{ opacity: hazir ? 1 : 0, transitionDelay: "900ms" }}
+        >
+          {GOSTERICILER.map(({ reqem, acar, ulduz }, i) => (
+            <div
+              key={acar}
+              className={`flex flex-col items-center md:px-8 ${i > 0 ? "md:border-l md:border-white/25" : ""}`}
+            >
+              <dt className="order-2 mt-1 text-sm md:text-base tracking-wide text-white/85">
+                {t(`hero.stats.${acar}`)}
+              </dt>
+              <dd className="order-1 inline-flex items-center gap-1.5 text-3xl md:text-4xl font-semibold leading-none">
+                {ulduz && <Star className="h-6 w-6 md:h-7 md:w-7 fill-current text-white" aria-hidden="true" />}
+                {reqem}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         {/* Karusel — daha kiçik kartlar, mausla sürüklənir */}
         <div
@@ -160,10 +211,10 @@ export const Birinci3DSehife = () => {
 
         <button
           onClick={ikinciyeKes}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-foreground/60 hover:text-foreground transition-colors"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/75 hover:text-white transition-colors"
         >
           <span className="text-[11px] uppercase tracking-widest font-semibold">
-            {m("Aşağı sürüşdür")}
+            {t("hero.scrollHint")}
           </span>
           <ChevronDown className="h-5 w-5" />
         </button>
