@@ -2,6 +2,7 @@
 // Sadə yaşıl + ağ + krem palitra, tək şrift.
 
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import {
   Leaf,
   HeartHandshake,
@@ -11,10 +12,15 @@ import {
   Search,
   Home,
   ShieldCheck,
+  BookOpen,
 } from "lucide-react";
 import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/backend/supabase";
+import home1 from "@/frontend/medialar/evler/home1.jpg";
+import home4 from "@/frontend/medialar/evler/home4.jpg";
+import home6 from "@/frontend/medialar/evler/home6.jpg";
 import kendSekli from "@/frontend/medialar/banner/xinaliq-mountains.jpg";
 
 const hedefler = [
@@ -58,7 +64,57 @@ const addimlar = [
   },
 ];
 
+// Hekayələr (əvvəl ayrıca /hekayeler səhifəsi idi): Supabase hekayeler cədvəlindən oxunur,
+// cədvəl boşdursa nümunə hekayələr göstərilir.
+const FON_SEKILLERI = [home1, home4, home6];
+
+type Hekaye = {
+  id: string;
+  ad_soyad: string;
+  seher: string;
+  metn: string;
+};
+
+const NUMUNE_HEKAYELER: Hekaye[] = [
+  {
+    id: "n1",
+    ad_soyad: "Aysel Məmmədova",
+    seher: "Bakı",
+    metn: "Xınalıqdakı 3 gün ömürlük xatirə oldu. Ev sahibəsi Səkinə xala bizi ailə kimi qarşıladı, yerli yeməklər inanılmaz idi.",
+  },
+  {
+    id: "n2",
+    ad_soyad: "Markus Weber",
+    seher: "Berlin",
+    metn: "Almaniyadan gəlmişdim və bu, həyatımın ən səmimi səyahəti oldu. Dağlar, yemək, insanlar: hər şey əsl idi.",
+  },
+  {
+    id: "n3",
+    ad_soyad: "Anna Sokolova",
+    seher: "Moskva",
+    metn: "Lahıc gözləntilərimi aşdı. Yerli ustanın yanında mis qab ustad dərsi ayrıca bir zövq idi.",
+  },
+];
+
 const Missiyamiz = () => {
+  const [hekayeler, setHekayeler] = useState<Hekaye[]>([]);
+
+  useEffect(() => {
+    supabase
+      .from("hekayeler")
+      .select("*")
+      .order("yaradilma_tarixi", { ascending: false })
+      .then(({ data }) => setHekayeler((data ?? []) as Hekaye[]));
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash === "#hekayeler") {
+      document.getElementById("hekayeler")?.scrollIntoView({ block: "start" });
+    }
+  }, []);
+
+  const gosterilen = hekayeler.length ? hekayeler : NUMUNE_HEKAYELER;
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <YuxariPanel />
@@ -123,6 +179,37 @@ const Missiyamiz = () => {
                   <h3 className="text-lg font-semibold text-foreground mb-2">{ad}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{metn}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Hekayələr */}
+        <section id="hekayeler" className="py-20 bg-secondary scroll-mt-24">
+          <div className="container mx-auto px-6">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <BookOpen className="h-8 w-8 text-primary mx-auto mb-3" strokeWidth={1.5} />
+              <h2 className="text-3xl md:text-4xl text-foreground">Hekayələr</h2>
+              <p className="text-muted-foreground mt-2">
+                Missiyamızın nəticəsi: Kəndim qonaqlarının paylaşdığı təcrübələr
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {gosterilen.map((h, i) => (
+                <article key={h.id} className="bg-background rounded-2xl overflow-hidden ring-1 ring-border">
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={FON_SEKILLERI[i % FON_SEKILLERI.length]}
+                      alt={h.ad_soyad}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-semibold text-foreground">{h.ad_soyad}</h3>
+                    <p className="text-xs text-muted-foreground">{h.seher}</p>
+                    <p className="text-sm text-foreground/80 mt-3 line-clamp-4">"{h.metn}"</p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
