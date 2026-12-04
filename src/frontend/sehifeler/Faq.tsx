@@ -12,9 +12,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
-  HelpCircle,
   Search,
-  Sparkles,
+  LayoutGrid,
   Users,
   Home,
   CreditCard,
@@ -85,7 +84,7 @@ const SUALLAR: Sual[] = [
 ];
 
 const KATEQORIYALAR: { id: Kateqoriya; ad: string; ikon: typeof Users }[] = [
-  { id: "hamisi", ad: "Hamısı", ikon: Sparkles },
+  { id: "hamisi", ad: "Hamısı", ikon: LayoutGrid },
   { id: "qonaq", ad: "Qonaqlar", ikon: Users },
   { id: "evsahibi", ad: "Ev sahibləri", ikon: Home },
   { id: "odenis", ad: "Ödəniş", ikon: CreditCard },
@@ -116,20 +115,14 @@ const Faq = () => {
 
         <div className="container mx-auto px-6 max-w-4xl relative z-10">
           <div className="text-center space-y-5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-background/10 backdrop-blur-md border border-background/20">
-              <HelpCircle className="h-3.5 w-3.5 text-gold-light" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-background">
-                Yardım Mərkəzi
-              </span>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-semibold text-background drop-shadow-2xl">
-              Tez-tez verilən <span className="text-gold-light">suallar</span>
+            <h1 className="text-5xl md:text-6xl font-semibold text-background">
+              Tez-tez verilən suallar
             </h1>
             <p className="text-background/80 max-w-xl mx-auto text-lg">
               Kəndim platforması haqqında bilmək istədiklərinə cavablar — və daha çoxu.
             </p>
 
-            {/* Axtarış paneli — glassmorphic */}
+            {/* Axtarış paneli */}
             <div className="max-w-xl mx-auto pt-4">
               <div className="relative">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-background/60" />
@@ -147,11 +140,10 @@ const Faq = () => {
 
       <main className="flex-1 pt-12 pb-20 relative z-10">
         <div className="container mx-auto px-6 max-w-4xl">
-          {/* Top Suallar — bento qızıl kartlar */}
+          {/* Ən populyar suallar */}
           {!axtaris && aktivKat === "hamisi" && (
             <div className="mb-12">
-              <div className="flex items-center gap-2 mb-5">
-                <Sparkles className="h-4 w-4 text-gold" />
+              <div className="mb-5">
                 <h2 className="text-xl font-semibold text-foreground">
                   Ən populyar suallar
                 </h2>
@@ -235,11 +227,8 @@ const Faq = () => {
           <div className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-forest p-8 md:p-12 text-center">
 
             <div className="relative z-10 space-y-5 max-w-xl mx-auto">
-              <div className="inline-flex w-12 h-12 rounded-full bg-white/10 items-center justify-center mx-auto">
-                <MessageCircle className="h-5 w-5 text-gold-light" />
-              </div>
               <h3 className="text-3xl md:text-4xl font-semibold text-background">
-                Cavabını <span className="text-gold-light">tapmadın?</span>
+                Cavabını tapmadın?
               </h3>
               <p className="text-background/80">
                 Komandamız hər gün səhər 9-dan axşam 9-a qədər səninlə əlaqədədir.
@@ -248,7 +237,7 @@ const Faq = () => {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-white text-primary hover:bg-white/90 font-semibold rounded-full px-6 transition-all hover:scale-105"
+                  className="bg-white text-primary hover:bg-white/90 font-semibold rounded-full px-6"
                 >
                   <a
                     href="https://wa.me/994500000000"
@@ -263,7 +252,7 @@ const Faq = () => {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="rounded-full px-6 border-background/40 bg-background/5 text-background hover:bg-background/15 hover:text-background backdrop-blur-md transition-all hover:scale-105"
+                  className="rounded-full px-6 border-background/40 bg-background/5 text-background hover:bg-background/15 hover:text-background"
                 >
                   <a href="tel:+994500000000">
                     <Phone className="h-4 w-4 mr-2" />

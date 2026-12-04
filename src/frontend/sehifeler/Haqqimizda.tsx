@@ -23,12 +23,9 @@ const Haqqimizda = () => {
           />
           <div className="absolute inset-0 bg-foreground/50" />
           <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16">
-            <p className="text-gold-light text-xs uppercase tracking-[0.3em] font-semibold mb-3">
-              Haqqımızda
-            </p>
             <h1 className="text-4xl md:text-6xl font-semibold text-background max-w-3xl leading-tight">
               Biz Azərbaycan kəndlərinin
-              <span className="block text-gold-light">ruhuna inanırıq</span>
+              <span className="block">ruhuna inanırıq</span>
             </h1>
           </div>
         </section>
