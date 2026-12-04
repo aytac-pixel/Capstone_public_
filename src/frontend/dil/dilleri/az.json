@@ -2,7 +2,6 @@
   "nav": {
     "villages": "Kəndlər",
     "find": "Ev tap",
-    "activities": "Fəaliyyətlər",
     "forHosts": "Ev sahibləri",
     "host": "Elan yerləşdir",
     "login": "Daxil ol",
@@ -75,7 +74,7 @@
   "hostCta": {
     "tagline": "Kəndli üçün",
     "title": "Evin var? Qonaq qəbul et, qazan.",
-    "subtitle": "Yalnız 3% komissiya. Hər rezervasiyada email bildirişi. Sən təsdiq etməsən, ev kirayələnmir.",
+    "subtitle": "Komissiya 10%-dir, qonaqdan əlavə haqq alınmır. Hər rezervasiyada email bildirişi. Sən təsdiq etməsən, ev kirayələnmir.",
     "button": "Evini yerləşdir",
     "note": "Pulsuz qoş — yalnız satışdan komissiya"
   },
@@ -88,7 +87,11 @@
     "forHosts": "Kəndlilər üçün",
     "contact": "Əlaqə",
     "rights": "Bütün hüquqlar qorunur",
-    "tagline": "Azərbaycan kəndlərini dünyaya açırıq"
+    "tagline": "Azərbaycan kəndlərini dünyaya açırıq",
+    "mission": "Missiyamız",
+    "team": "Komanda",
+    "commission": "Komissiya və ödəniş",
+    "popularVillages": "Populyar kəndlər"
   },
   "comingSoon": {
     "title": "Tezliklə",

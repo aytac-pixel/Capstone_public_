@@ -1,4 +1,4 @@
-// Region detal səhifəsi — filter bar (5 dropdown), breadcrumbs, listing kartlar.
+// Elanlar / region səhifəsi — filter bar (4 dropdown), breadcrumbs, listing kartlar.
 
 import { useMemo, useState } from "react";
 import { Link, useParams, useNavigate, useSearchParams } from "react-router-dom";
@@ -42,7 +42,7 @@ const RegionDetal = () => {
   const { slug = "" } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { regionlar } = useRegionlar();
+  const { regionlar, yuklenir: regionYuklenir } = useRegionlar();
 
   // URL-dən bölgə parametrini oxu
   const bolgeAdi = searchParams.get("bolge");
@@ -62,7 +62,6 @@ const RegionDetal = () => {
 
   const [xidmetler, setXidmetler] = useState<string[]>([]);
   const [tip, setTip] = useState<string | null>(null);
-  const [fealiyyetler, setFealiyyetler] = useState<string[]>([]);
   const [qiymet, setQiymet] = useState(QIYMET_ARALIQI[0]);
   const [reyting, setReyting] = useState(REYTING_ARALIQI[0]);
 
@@ -86,20 +85,15 @@ const RegionDetal = () => {
 
       if (tip && e.tip !== tip) return false;
 
-      // Multi-select fəaliyyətlər filtri
-      if (fealiyyetler.length > 0) {
-        const fealiyyetUygun = fealiyyetler.some((f) => e.xidmetler.includes(f));
-        if (!fealiyyetUygun) return false;
-      }
-
       if (e.qiymet < qiymet.min || e.qiymet > qiymet.max) return false;
       if (e.reyting < reyting.min) return false;
       return true;
     });
-  }, [butunElanlar, bolgeAdi, slug, xidmetler, tip, fealiyyetler, qiymet, reyting]);
+  }, [butunElanlar, bolgeAdi, slug, xidmetler, tip, qiymet, reyting]);
 
-  // Əgər nə slug, nə də bolge parametri yoxdursa və region tapılmadısa
-  if (!region && !bolgeAdi) {
+  // Yalnız /regionlar/:slug açılıb və belə region yoxdursa "tapılmadı" göstər.
+  // /elanlar (slug yoxdur) bütün elanları göstərir.
+  if (slug && !region && !bolgeAdi && !regionYuklenir) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
         <YuxariPanel />
@@ -177,42 +171,6 @@ const RegionDetal = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Fəaliyyətlər - Multi-select */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="rounded-full">
-                  Fəaliyyətlər: {fealiyyetler.length > 0 ? `${fealiyyetler.length} seçildi` : "Hamısı"}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-popover z-50 max-h-72 overflow-y-auto">
-                <DropdownMenuLabel>Fəaliyyət növü (çoxlu seçim)</DropdownMenuLabel>
-                <div className="px-2 py-1">
-                  <button
-                    onClick={() => setFealiyyetler([])}
-                    className="text-xs text-primary hover:underline"
-                  >
-                    Hamısını təmizlə
-                  </button>
-                </div>
-                {XIDMETLER.map((x) => (
-                  <div
-                    key={x.acar}
-                    className="flex items-center gap-2 px-2 py-2 hover:bg-accent cursor-pointer"
-                    onClick={() => {
-                      setFealiyyetler((prev) =>
-                        prev.includes(x.acar)
-                          ? prev.filter((id) => id !== x.acar)
-                          : [...prev, x.acar]
-                      );
-                    }}
-                  >
-                    <Checkbox checked={fealiyyetler.includes(x.acar)} />
-                    <span className="text-sm">{x.ad}</span>
-                  </div>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
             {/* Gecəlik qiymət */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -281,14 +239,35 @@ const RegionDetal = () => {
           {/* LISTING CARDS */}
           {elanlar.length === 0 ? (
             <div className="text-center py-20 bg-secondary/40 rounded-2xl">
-              <p className="text-muted-foreground">
-                Bu filterlər üzrə elan tapılmadı. Filterləri sıfırla.
-              </p>
+              {butunElanlar.length === 0 ? (
+                <>
+                  <p className="text-muted-foreground">Burada hələ elan yoxdur.</p>
+                  <Link to="/evini-yerlesdir">
+                    <Button className="rounded-full mt-4 px-6">Elan yerləşdir</Button>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <p className="text-muted-foreground">Bu filterlər üzrə elan tapılmadı.</p>
+                  <Button
+                    variant="outline"
+                    className="rounded-full mt-4"
+                    onClick={() => {
+                      setXidmetler([]);
+                      setTip(null);
+                      setQiymet(QIYMET_ARALIQI[0]);
+                      setReyting(REYTING_ARALIQI[0]);
+                    }}
+                  >
+                    Filterləri sıfırla
+                  </Button>
+                </>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {elanlar.map((e) => {
-                const yekunQiymet = Math.round(e.qiymet * 1.03);
+                const yekunQiymet = e.qiymet;
                 return (
                   <article
                     key={e.id}

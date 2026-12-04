@@ -2,7 +2,6 @@
   "nav": {
     "villages": "Villages",
     "find": "Find a home",
-    "activities": "Activities",
     "forHosts": "For hosts",
     "host": "List your home",
     "login": "Sign in",
@@ -75,7 +74,7 @@
   "hostCta": {
     "tagline": "For hosts",
     "title": "Have a home? Welcome guests, earn.",
-    "subtitle": "Only 3% commission. Email notification on every reservation. Nothing books without your approval.",
+    "subtitle": "10% commission, no extra fee for guests. Email notification on every reservation. Nothing books without your approval.",
     "button": "Host your home",
     "note": "Free to join — commission only on sales"
   },
@@ -88,7 +87,11 @@
     "forHosts": "For hosts",
     "contact": "Contact",
     "rights": "All rights reserved",
-    "tagline": "Opening Azerbaijani villages to the world"
+    "tagline": "Opening Azerbaijani villages to the world",
+    "mission": "Our mission",
+    "team": "Team",
+    "commission": "Commission and payment",
+    "popularVillages": "Popular villages"
   },
   "comingSoon": {
     "title": "Coming soon",

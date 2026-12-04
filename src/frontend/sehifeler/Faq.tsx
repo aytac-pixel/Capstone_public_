@@ -34,25 +34,25 @@ interface Sual {
 const SUALLAR: Sual[] = [
   {
     s: "Rezervasiya necə edilir?",
-    c: "Bəyəndiyin elanı seç, tarix və qonaq sayını göstər, 'Sifariş et' düyməsinə bas. Ev sahibi 24 saat ərzində təsdiq edir, bundan sonra ödəniş səhifəsinə yönləndirilirsən.",
+    c: "Bəyəndiyin elanı seç, tarix və qonaq sayını göstər, rezervasiya sorğusu göndər. Ev sahibi 24 saat ərzində təsdiq edir, bundan sonra ödənişi edirsən.",
     k: "qonaq",
     top: true,
   },
   {
     s: "Ödəniş təhlükəsizdirmi? Pul birbaşa ev sahibinə çatır?",
-    c: "Bütün ödənişlər platforma vasitəsilə təhlükəsiz şəkildə aparılır. Qonaq evdən razı qaldıqdan sonra ev sahibinə pul köçürülür — bu həm sənin, həm də ev sahibinin mənafeyini qoruyur.",
+    c: "Ödəniş platformada saxlanılır və qonaqlıq başa çatandan sonra ev sahibinə köçürülür. Problem olarsa şikayət yaza bilərsən, mübahisə həll olunana qədər pul ev sahibinə keçmir.",
     k: "odenis",
     top: true,
   },
   {
     s: "Ləğv etmə qaydaları necədir?",
-    c: "Hər elanın öz lağv siyasəti var (Esnek / Orta / Sərt). Sifariş etməzdən əvvəl elanın səhifəsində 'Ləğv siyasəti' bölməsini oxu. Esnek siyasətdə 48 saat öncə tam geri qaytarma mümkündür.",
+    c: "Rezervasiyanı 'Rezervasiyalarım' bölməsindən ləğv edə bilərsən. Ev sahibi ləğv edərsə, ödədiyin məbləğ tam qaytarılır. Sən ləğv edərsən, məbləğ 10% xidmət haqqı çıxılmaqla qaytarılır.",
     k: "qonaq",
     top: true,
   },
   {
     s: "Komissiya nə qədərdir?",
-    c: "Yalnız 3% xidmət haqqı tutulur. Bu, Azərbaycan bazarında ən aşağı komissiyalardan biridir — məqsədimiz kənd icmalarına maksimum gəlir qazandırmaqdır.",
+    c: "Platforma hər rezervasiyadan 10% komissiya alır və bu, ev sahibinin qazancından çıxılır. Qonaq elanda gördüyü qiyməti ödəyir, ona əlavə haqq yazılmır.",
     k: "evsahibi",
     top: true,
   },
@@ -63,7 +63,7 @@ const SUALLAR: Sual[] = [
   },
   {
     s: "Evimi necə qeyd edə bilərəm?",
-    c: "'Elan yerləşdir' düyməsinə bas, 3 sadə addımda evinin məlumatlarını və şəkillərini yüklə. Komandamız 48 saat ərzində yoxlayıb təsdiq edir.",
+    c: "Qeydiyyatdan keç, 'Elan yerləşdir' düyməsinə bas və evinin məlumatlarını, şəkillərini yüklə. Elan admin təsdiqi gözləmədən dərhal dərc olunur. Eyni hesabla həm qonaq, həm ev sahibi ola bilərsən.",
     k: "evsahibi",
   },
   {
@@ -93,6 +93,12 @@ const KATEQORIYALAR: { id: Kateqoriya; ad: string; ikon: typeof Users }[] = [
 const Faq = () => {
   const [aktivKat, setAktivKat] = useState<Kateqoriya>("hamisi");
   const [axtaris, setAxtaris] = useState("");
+  const [acikSual, setAcikSual] = useState("");
+
+  const sualaKec = (idx: number) => {
+    setAcikSual(`item-${idx}`);
+    setTimeout(() => document.getElementById(`sual-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+  };
 
   const topSuallar = useMemo(() => SUALLAR.filter((s) => s.top), []);
 
@@ -150,10 +156,11 @@ const Faq = () => {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 {topSuallar.map((q, i) => (
-                  <a
+                  <button
+                    type="button"
                     key={i}
-                    href={`#sual-${SUALLAR.indexOf(q)}`}
-                    className="group p-5 rounded-2xl bg-card ring-1 ring-border hover:ring-gold hover:shadow-gold transition-all duration-300"
+                    onClick={() => sualaKec(SUALLAR.indexOf(q))}
+                    className="group text-left p-5 rounded-2xl bg-card ring-1 ring-border hover:ring-gold hover:shadow-gold transition-all duration-300"
                   >
                     <div className="flex items-start gap-3">
                       <div className="shrink-0 w-8 h-8 rounded-lg bg-gold/15 flex items-center justify-center text-gold font-bold text-sm">
@@ -163,7 +170,7 @@ const Faq = () => {
                         {q.s}
                       </p>
                     </div>
-                  </a>
+                  </button>
                 ))}
               </div>
             </div>
@@ -200,6 +207,8 @@ const Faq = () => {
             <Accordion
               type="single"
               collapsible
+              value={acikSual}
+              onValueChange={setAcikSual}
               className="bg-card rounded-2xl p-2 ring-1 ring-border shadow-soft"
             >
               {filtirlenmis.map((q) => {
@@ -222,6 +231,35 @@ const Faq = () => {
               })}
             </Accordion>
           )}
+
+          {/* Komissiya və ödəniş — footerdəki linkin hədəfi */}
+          <section id="komissiya" className="mt-16 scroll-mt-24">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-2">Komissiya və ödəniş</h2>
+            <p className="text-muted-foreground mb-6">
+              Qiymətlər şəffafdır: kim nə ödəyir, pul nə vaxt köçürülür.
+            </p>
+            <div className="grid md:grid-cols-3 gap-4">
+              {[
+                {
+                  ad: "Qonaq üçün",
+                  metn: "Elanda gördüyün gecəlik qiymət yekundur, üstünə xidmət haqqı gəlmir. Ödənişi ev sahibi rezervasiyanı təsdiq edəndən sonra edirsən.",
+                },
+                {
+                  ad: "Ev sahibi üçün",
+                  metn: "Elan yerləşdirmək pulsuzdur. Hər rezervasiyadan 10% komissiya tutulur, qalan 90% profildə qeyd etdiyin hesaba köçürülür.",
+                },
+                {
+                  ad: "Ləğv və qaytarma",
+                  metn: "Ev sahibi ləğv edərsə qonağa tam məbləğ qaytarılır. Qonaq ləğv edərsə məbləğ 10% çıxılmaqla qaytarılır. Şikayət olarsa pul həll olunana qədər saxlanılır.",
+                },
+              ].map((b) => (
+                <div key={b.ad} className="p-6 rounded-2xl bg-card ring-1 ring-border">
+                  <h3 className="font-semibold text-foreground mb-2">{b.ad}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{b.metn}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
           {/* CTA bloku — "Daha çox kömək lazımdır?" */}
           <div className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-forest p-8 md:p-12 text-center">

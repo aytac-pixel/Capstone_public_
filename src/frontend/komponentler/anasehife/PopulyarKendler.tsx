@@ -1,5 +1,4 @@
-// Populyar kəndlər — sola hizalı başlıq, kiçik kartlar, "Hamısını göstər".
-import { useState } from "react";
+// Populyar kəndlər — kart basılanda həmin rayonun elanları açılır (/elanlar?bolge=...).
 import { useTranslation } from "react-i18next";
 import { MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -21,11 +20,9 @@ const kendler = [
 
 export const PopulyarKendler = () => {
   const { t } = useTranslation();
-  const [hamisi, setHamisi] = useState(false);
-  const gosterilen = hamisi ? kendler : kendler.slice(0, 6);
 
   return (
-    <section className="py-24 bg-background">
+    <section id="populyar-kendler" className="py-24 bg-background scroll-mt-20">
       <div className="container mx-auto px-6">
         {/* Sola hizalanmış başlıq + sağda "Hamısını göstər" */}
         <div className="flex items-end justify-between mb-10 gap-4">
@@ -37,18 +34,18 @@ export const PopulyarKendler = () => {
               {t("villages.subtitle")}
             </p>
           </div>
-          <button
-            onClick={() => setHamisi((v) => !v)}
+          <Link
+            to="/elanlar"
             className="text-sm font-semibold text-primary hover:text-accent transition-colors whitespace-nowrap"
           >
-            {hamisi ? "Daha az göstər" : "Hamısını göstər →"}
-          </button>
+            Bütün elanlar →
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {gosterilen.map((v, i) => (
+          {kendler.map((v, i) => (
             <Link
-              to={`/regionlar/${v.slug}`}
+              to={`/elanlar?bolge=${encodeURIComponent(v.rayon)}`}
               key={v.ad + i}
               className="group relative overflow-hidden rounded-xl bg-card shadow-soft hover:shadow-elegant transition-all duration-700 cursor-pointer block"
             >

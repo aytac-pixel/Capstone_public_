@@ -122,7 +122,7 @@ const EviniYerleshdir = () => {
               Evini yerləşdir
             </h1>
             <p className="text-muted-foreground mt-2">
-              Yalnız 3% komissiya. Hər rezervasiyaya sən təsdiq verirsən.
+              Elan yerləşdirmək pulsuzdur, hər rezervasiyadan 10% komissiya tutulur. Hər rezervasiyaya sən təsdiq verirsən.
             </p>
           </div>
 

@@ -198,7 +198,7 @@ export const Birinci3DSehife = () => {
                       {e.baslq}
                     </h3>
                     <div className="text-[11px] font-semibold">
-                      {Math.round(e.qiymet * 1.03)}₼/gecə
+                      {e.qiymet}₼/gecə
                     </div>
                   </div>
                 </div>

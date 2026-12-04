@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Mountain } from "lucide-react";
 
+const basliq = "text-sm font-semibold uppercase tracking-wider mb-4 text-white";
+const link = "hover:text-white transition-colors";
+
 export const AltPanel = () => {
   const { t } = useTranslation();
 
@@ -19,28 +22,26 @@ export const AltPanel = () => {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-white">{t("footer.about")}</h4>
+            <h4 className={basliq}>{t("footer.about")}</h4>
             <ul className="space-y-2 text-sm text-white/70">
-              <li><Link to="/missiyamiz" className="hover:text-white transition-colors">Missiyamız</Link></li>
-              <li><Link to="/" className="hover:text-white transition-colors">Komanda</Link></li>
-              <li><Link to="/" className="hover:text-white transition-colors">Karyera</Link></li>
+              <li><Link to="/missiyamiz" className={link}>{t("footer.mission")}</Link></li>
+              <li><Link to="/haqqimizda#komanda" className={link}>{t("footer.team")}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-white">{t("footer.discover")}</h4>
+            <h4 className={basliq}>{t("footer.discover")}</h4>
             <ul className="space-y-2 text-sm text-white/70">
-              <li><Link to="/elanlar" className="hover:text-white transition-colors">{t("nav.find")}</Link></li>
-              <li><Link to="/elanlar" className="hover:text-white transition-colors">{t("nav.villages")}</Link></li>
-              <li><Link to="/elanlar" className="hover:text-white transition-colors">{t("nav.activities")}</Link></li>
+              <li><Link to="/elanlar" className={link}>{t("nav.find")}</Link></li>
+              <li><Link to="/#populyar-kendler" className={link}>{t("footer.popularVillages")}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-white">{t("footer.forHosts")}</h4>
+            <h4 className={basliq}>{t("footer.forHosts")}</h4>
             <ul className="space-y-2 text-sm text-white/70">
-              <li><Link to="/evini-yerlesdir" className="hover:text-white transition-colors">{t("nav.host")}</Link></li>
-              <li><Link to="/faq" className="hover:text-white transition-colors">Komissiya və ödəniş</Link></li>
+              <li><Link to="/evini-yerlesdir" className={link}>{t("nav.host")}</Link></li>
+              <li><Link to="/faq#komissiya" className={link}>{t("footer.commission")}</Link></li>
             </ul>
           </div>
         </div>
