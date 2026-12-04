@@ -11,14 +11,24 @@ import { useMetn } from "@/frontend/dil/metn";
 
 const KOMANDA = [
   {
-    ad: "Aytac Mirzeyeva",
-    rol: "Layihə müəllifi, KOM24B",
-    metn: "Biznes qaydalarını, ER modelini, PostgreSQL sxemini və saytın özünü hazırlayıb.",
+    ad: "Aytac Mirzəyeva",
+    rol: "Developer",
+    metn: "Saytı qurub: React və TypeScript ilə interfeys, Supabase ilə backend, giriş, elanlar, rezervasiya və tərcümə sistemi.",
   },
   {
-    ad: "Şamil Hümbətov",
-    rol: "Elmi rəhbər",
-    metn: "Layihəni mərhələ-mərhələ (problem analizi, məntiqi dizayn, verilənlər bazası) yoxlayıb istiqamətləndirir.",
+    ad: "Təhminə Ələsgərova",
+    rol: "Biznes analitik",
+    metn: "Problemi araşdırıb, istifadəçi rollarını (qonaq, ev sahibi, admin) və platformanın biznes qaydalarını müəyyənləşdirib.",
+  },
+  {
+    ad: "Səidə Həsənli",
+    rol: "Verilənlər bazası dizayneri",
+    metn: "ER modelini və məntiqi dizaynı hazırlayıb, PostgreSQL sxemini, triggerləri və yoxlama sorğularını yazıb.",
+  },
+  {
+    ad: "Aysu Babalı",
+    rol: "UI/UX dizayner",
+    metn: "Saytın ilk dizaynını, səhifə quruluşunu və mətnlərini hazırlayıb, istifadəçi yolunu sadə saxlayıb.",
   },
 ];
 
@@ -141,6 +151,9 @@ const Haqqimizda = () => {
                 </div>
               ))}
             </div>
+            <p className="text-sm text-muted-foreground mt-8">
+              {m("Elmi rəhbər")}: <span className="font-medium text-foreground">Şamil Hümbətov</span>
+            </p>
           </div>
         </section>
 
