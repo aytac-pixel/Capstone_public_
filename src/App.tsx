@@ -11,7 +11,6 @@ import Profil from "@/frontend/sehifeler/Profil";
 import RegionDetal from "@/frontend/sehifeler/RegionDetal";
 import ElanDetal from "@/frontend/sehifeler/ElanDetal";
 import EviniYerleshdir from "@/frontend/sehifeler/EviniYerleshdir";
-import Hekayeler from "@/frontend/sehifeler/Hekayeler";
 import Sevimliler from "@/frontend/sehifeler/Sevimliler";
 import Faq from "@/frontend/sehifeler/Faq";
 import Haqqimizda from "@/frontend/sehifeler/Haqqimizda";
@@ -49,7 +48,7 @@ const App = () => (
           <Route path="/regionlar" element={<Navigate to="/" replace />} />
           <Route path="/regionlar/:slug" element={<RegionDetal />} />
           <Route path="/elan/:id" element={<ElanDetal />} />
-          <Route path="/hekayeler" element={<Hekayeler />} />
+          <Route path="/hekayeler" element={<Navigate to="/missiyamiz#hekayeler" replace />} />
           <Route path="/sevimliler" element={<Sevimliler />} />
           <Route path="/faq" element={<Faq />} />
           <Route path="/haqqimizda" element={<Haqqimizda />} />
