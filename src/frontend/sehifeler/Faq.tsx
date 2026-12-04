@@ -111,21 +111,19 @@ const Faq = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <YuxariPanel />
 
-      {/* Hero — tünd yaşıl + qızıl aksent */}
+      {/* Hero — tünd yaşıl */}
       <section id="faq-hero" className="relative pt-32 pb-20 bg-gradient-forest overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 right-1/4 w-[500px] h-[500px] rounded-full bg-gold/15 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 -left-20 w-[400px] h-[400px] rounded-full bg-accent/15 blur-3xl" />
 
         <div className="container mx-auto px-6 max-w-4xl relative z-10">
           <div className="text-center space-y-5">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-background/10 backdrop-blur-md border border-background/20">
-              <HelpCircle className="h-3.5 w-3.5 text-gold" />
+              <HelpCircle className="h-3.5 w-3.5 text-gold-light" />
               <span className="text-xs font-semibold uppercase tracking-wider text-background">
                 Yardım Mərkəzi
               </span>
             </div>
-            <h1 className="font-serif text-5xl md:text-6xl font-medium text-background drop-shadow-2xl">
-              Tez-tez verilən <span className="italic text-gold">suallar</span>
+            <h1 className="text-5xl md:text-6xl font-semibold text-background drop-shadow-2xl">
+              Tez-tez verilən <span className="text-gold-light">suallar</span>
             </h1>
             <p className="text-background/80 max-w-xl mx-auto text-lg">
               Kəndim platforması haqqında bilmək istədiklərinə cavablar — və daha çoxu.
@@ -147,14 +145,14 @@ const Faq = () => {
         </div>
       </section>
 
-      <main className="flex-1 -mt-10 pb-20 relative z-10">
+      <main className="flex-1 pt-12 pb-20 relative z-10">
         <div className="container mx-auto px-6 max-w-4xl">
           {/* Top Suallar — bento qızıl kartlar */}
           {!axtaris && aktivKat === "hamisi" && (
             <div className="mb-12">
               <div className="flex items-center gap-2 mb-5">
                 <Sparkles className="h-4 w-4 text-gold" />
-                <h2 className="font-serif text-xl font-semibold text-foreground">
+                <h2 className="text-xl font-semibold text-foreground">
                   Ən populyar suallar
                 </h2>
               </div>
@@ -234,16 +232,14 @@ const Faq = () => {
           )}
 
           {/* CTA bloku — "Daha çox kömək lazımdır?" */}
-          <div className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-forest p-8 md:p-12 text-center ring-1 ring-gold/30">
-            <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-gold/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-accent/15 blur-3xl" />
+          <div className="mt-16 relative overflow-hidden rounded-3xl bg-gradient-forest p-8 md:p-12 text-center">
 
             <div className="relative z-10 space-y-5 max-w-xl mx-auto">
-              <div className="inline-flex w-12 h-12 rounded-full bg-gold/20 items-center justify-center mx-auto">
-                <MessageCircle className="h-5 w-5 text-gold" />
+              <div className="inline-flex w-12 h-12 rounded-full bg-white/10 items-center justify-center mx-auto">
+                <MessageCircle className="h-5 w-5 text-gold-light" />
               </div>
-              <h3 className="font-serif text-3xl md:text-4xl font-medium text-background">
-                Cavabını <span className="italic text-gold">tapmadın?</span>
+              <h3 className="text-3xl md:text-4xl font-semibold text-background">
+                Cavabını <span className="text-gold-light">tapmadın?</span>
               </h3>
               <p className="text-background/80">
                 Komandamız hər gün səhər 9-dan axşam 9-a qədər səninlə əlaqədədir.
@@ -252,7 +248,7 @@ const Faq = () => {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-gold text-gold-foreground hover:bg-gold/90 hover:shadow-gold font-semibold rounded-full px-6 transition-all hover:scale-105"
+                  className="bg-white text-primary hover:bg-white/90 font-semibold rounded-full px-6 transition-all hover:scale-105"
                 >
                   <a
                     href="https://wa.me/994500000000"

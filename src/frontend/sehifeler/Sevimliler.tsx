@@ -29,7 +29,7 @@ const Sevimliler = () => {
 
           <div className="text-center max-w-2xl mx-auto mb-12">
             <Heart className="h-8 w-8 text-destructive mx-auto mb-3 fill-destructive/20" />
-            <h1 className="font-serif text-4xl md:text-5xl font-medium text-foreground">
+            <h1 className="text-4xl md:text-5xl font-semibold text-foreground">
               Sevimlilər
             </h1>
             <p className="text-muted-foreground mt-2">
@@ -65,7 +65,7 @@ const Sevimliler = () => {
                       <img src={e.sekiller[0]} alt={e.baslq} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                     </div>
                     <div className="p-4">
-                      <h2 className="font-serif text-lg font-semibold group-hover:text-primary transition-colors">
+                      <h2 className="text-lg font-semibold group-hover:text-primary transition-colors">
                         {e.baslq}
                       </h2>
                       <div className="flex items-center justify-between text-xs text-muted-foreground mt-1">

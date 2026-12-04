@@ -41,7 +41,7 @@ export const TovsiyeEvler = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
-            <h2 className="font-serif text-3xl md:text-4xl font-medium text-foreground max-w-xl">
+            <h2 className="text-3xl md:text-4xl font-semibold text-foreground max-w-xl">
               {t("homes.title")}
             </h2>
             <p className="mt-2 text-muted-foreground text-sm">{t("homes.subtitle")}</p>
@@ -73,7 +73,7 @@ export const TovsiyeEvler = () => {
 
                   {/* Yeni etiketi (sol yuxarı) */}
                   {yenidir && (
-                    <div className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-md" style={{ background: 'hsl(36 50% 46%)', color: 'hsl(40 33% 96%)' }}>
+                    <div className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary text-primary-foreground">
                       <Sparkles className="h-2.5 w-2.5" />
                       Yeni
                     </div>
@@ -94,7 +94,7 @@ export const TovsiyeEvler = () => {
 
                   {/* Reyting (alt sağ) */}
                   <div className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full glass-dark text-background text-[11px] font-semibold">
-                    <Star className="h-2.5 w-2.5 fill-gold text-gold" />
+                    <Star className="h-2.5 w-2.5 fill-gold-light text-gold-light" />
                     {h.reyting}
                   </div>
                   <div className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-background/90 text-foreground text-[11px] font-medium">
@@ -104,14 +104,14 @@ export const TovsiyeEvler = () => {
                 </div>
 
                 <div className="px-1">
-                  <h3 className="font-serif text-base font-medium text-foreground leading-tight group-hover:text-primary transition-colors line-clamp-1">
+                  <h3 className="text-base font-semibold text-foreground leading-tight group-hover:text-primary transition-colors line-clamp-1">
                     {h.baslq}
                   </h3>
                   <p className="text-xs text-muted-foreground mb-2">
                     {h.rayon} · {h.rey_sayi} rəy
                   </p>
                   <div className="flex items-baseline gap-1">
-                    <span className="font-serif text-lg font-semibold text-foreground">
+                    <span className="text-lg font-semibold text-foreground">
                       {yekunQiymet}₼
                     </span>
                     <span className="text-xs text-muted-foreground">{t("homes.perNight")}</span>

@@ -3,83 +3,67 @@
 @tailwind utilities;
 
 /* ============================================================
-   KƏNDIM — Dizayn sistemi: "Sakit kənd"
-   Məqsəd: uzun müddət baxanda göz yormayan, sakit interfeys.
+   KƏNDIM — Dizayn sistemi: "Sadə yaşıl"
+   Məqsəd: sadə, təmiz, göz yormayan interfeys.
 
-   - Primary:    Meşə yaşılı   hsl(152 28% 27%)  — az doymuş, sakit
-   - Gold:       Yumşaq oxra   hsl(36 50% 46%)   — aksent, az istifadə
-   - Background: İsti kağız    hsl(40 24% 97%)
-   - Mətn:       Yumşaq tünd   hsl(152 18% 15%)  — tam qara deyil
-   - Kölgələr incə, animasiyalar qısa; prefers-reduced-motion dəstəklənir
+   - Rənglər:   yaşıl (əsas), ağ (fon), krem/ət rəngi (yumşaq səthlər)
+   - Şrift:     yalnız Inter (azərbaycan hərfləri tam dəstəklənir)
+   - Gradient, qızılı aksent və parlaq bəzəklər yoxdur
    ============================================================ */
 
 @layer base {
   :root {
-    /* ── Səthlər — yumşaq, isti kağız tonu (göz yormur) ── */
-    --background: 40 24% 97%;
-    --foreground: 152 18% 15%;
+    /* ── Səthlər — ağ fon, krem kartlar ── */
+    --background: 0 0% 100%;
+    --foreground: 150 20% 14%;
 
-    --card: 40 30% 99%;
-    --card-foreground: 152 18% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 150 20% 14%;
 
-    --popover: 40 30% 99%;
-    --popover-foreground: 152 18% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 20% 14%;
 
-    /* ── Brend — sakit meşə yaşılı + yumşaq oxra ── */
-    --primary: 152 28% 27%;
-    --primary-foreground: 40 33% 96%;
-    --primary-glow: 150 22% 36%;
+    /* ── Brend — yaşıl ── */
+    --primary: 150 38% 30%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 150 30% 40%;
 
-    --secondary: 90 14% 92%;
-    --secondary-foreground: 152 22% 20%;
+    /* Krem / ət rəngi — yumşaq ikinci səth */
+    --secondary: 30 40% 96%;
+    --secondary-foreground: 150 20% 18%;
 
-    --muted: 80 12% 93%;
-    --muted-foreground: 150 8% 36%;
+    --muted: 30 30% 96%;
+    --muted-foreground: 150 6% 40%;
 
-    --accent: 120 16% 40%;
-    --accent-foreground: 40 33% 96%;
+    --accent: 140 30% 94%;
+    --accent-foreground: 150 38% 24%;
 
-    /* ── Oxra — gözü yormayan, az doymuş qızılı ── */
-    --gold: 36 50% 46%;
-    --gold-light: 38 52% 62%;
-    --gold-foreground: 152 22% 12%;
+    /* Əvvəlki qızılı aksent artıq yaşıl tonundadır (ayrı rəng yoxdur) */
+    --gold: 150 38% 34%;
+    --gold-light: 145 32% 70%;
+    --gold-foreground: 0 0% 100%;
 
     --destructive: 0 58% 45%;
-    --destructive-foreground: 40 33% 96%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 80 10% 86%;
-    --input: 80 10% 82%;
-    --ring: 152 28% 27%;
+    --border: 30 16% 89%;
+    --input: 30 14% 85%;
+    --ring: 150 38% 30%;
 
     --radius: 0.75rem;
 
-    /* ── Gradientlər — yumşaq keçidlər ── */
-    --gradient-hero: linear-gradient(135deg,
-      hsl(40 24% 97%) 0%,
-      hsl(80 14% 93%) 60%,
-      hsl(100 16% 88%) 100%);
+    /* ── Gradientlər — tək rəngli, sakit ── */
+    --gradient-hero: linear-gradient(180deg, hsl(30 40% 97%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-warm: linear-gradient(0deg, hsl(150 38% 30%) 0%, hsl(150 38% 30%) 100%);
+    --gradient-forest: linear-gradient(0deg, hsl(150 38% 22%) 0%, hsl(150 38% 22%) 100%);
+    --gradient-gold: linear-gradient(0deg, hsl(150 38% 34%) 0%, hsl(150 38% 34%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(150 30% 8% / 0.7) 100%);
 
-    --gradient-warm: linear-gradient(135deg,
-      hsl(152 28% 27%) 0%,
-      hsl(120 16% 40%) 100%);
-
-    --gradient-forest: linear-gradient(160deg,
-      hsl(152 22% 15%) 0%,
-      hsl(152 20% 20%) 100%);
-
-    --gradient-gold: linear-gradient(135deg,
-      hsl(36 50% 46%) 0%,
-      hsl(38 52% 58%) 100%);
-
-    --gradient-overlay: linear-gradient(180deg,
-      transparent 0%,
-      hsl(152 22% 8% / 0.78) 100%);
-
-    /* ── Kölgələr — incə, sakit ── */
-    --shadow-soft:    0 2px 12px -4px hsl(152 20% 10% / 0.08);
-    --shadow-elegant: 0 12px 32px -16px hsl(152 20% 10% / 0.18);
-    --shadow-gold:    0 8px 24px -12px hsl(36 50% 40% / 0.30);
-    --shadow-navbar:  0 1px 12px -4px hsl(152 20% 8% / 0.16);
+    /* ── Kölgələr — çox incə ── */
+    --shadow-soft:    0 1px 3px hsl(150 20% 10% / 0.06);
+    --shadow-elegant: 0 4px 16px -8px hsl(150 20% 10% / 0.12);
+    --shadow-gold:    0 4px 16px -8px hsl(150 20% 10% / 0.12);
+    --shadow-navbar:  0 1px 0 hsl(30 16% 89%);
 
     --transition-smooth: cubic-bezier(0.23, 1, 0.32, 1);
   }
@@ -131,14 +115,14 @@
     font-feature-settings: 'cv11', 'ss01';
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-feature-settings: 'ss01';
-    letter-spacing: -0.015em;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.15;
     text-wrap: balance;
   }
   ::selection {
-    background: hsl(var(--gold) / 0.25);
+    background: hsl(var(--primary) / 0.18);
   }
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
@@ -157,16 +141,15 @@
 }
 
 @layer utilities {
+  /* Bütün saytda tək şrift: .font-serif də Inter-dir */
   .font-serif {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   /* ── Glass effects ── */
   .glass {
-    background: hsl(38 30% 99% / 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid hsl(38 30% 100% / 0.45);
+    background: hsl(0 0% 100%);
+    border: 1px solid hsl(var(--border));
   }
   .glass-dark {
     background: hsl(150 40% 8% / 0.55);
@@ -177,13 +160,12 @@
 
   /* ── Navbar states — always readable ── */
   .navbar-solid {
-    background: hsl(152 22% 15%);
+    background: hsl(0 0% 100%);
     box-shadow: var(--shadow-navbar);
   }
   .navbar-transparent {
-    background: hsl(152 22% 10% / 0.55);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: hsl(0 0% 100% / 0.92);
+    box-shadow: var(--shadow-navbar);
   }
 
   /* ── Text gradients ── */

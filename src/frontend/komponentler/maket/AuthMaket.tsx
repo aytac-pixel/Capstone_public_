@@ -44,7 +44,7 @@ export const AuthMaket = ({
           <span className="inline-block rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium tracking-wide backdrop-blur-sm">
             {nisan}
           </span>
-          <h2 className="font-serif text-4xl xl:text-[2.75rem] font-medium">{panelBasliq}</h2>
+          <h2 className="text-4xl xl:text-[2.75rem] font-semibold">{panelBasliq}</h2>
           <p className="text-base leading-relaxed text-white/80">{panelMetn}</p>
         </div>
       </aside>
@@ -61,14 +61,14 @@ export const AuthMaket = ({
           </Link>
           <Link to="/" className="inline-flex items-center gap-2 text-foreground">
             <Mountain className="h-5 w-5 text-gold" />
-            <span className="font-serif text-lg font-semibold">Kəndim</span>
+            <span className="text-lg font-semibold">Kəndim</span>
           </Link>
         </div>
 
         <div className="flex flex-1 items-center justify-center py-10">
           <div className="w-full max-w-[400px]">
             <div className="mb-8">
-              <h1 className="font-serif text-3xl font-medium text-foreground">{formaBasliq}</h1>
+              <h1 className="text-3xl font-semibold text-foreground">{formaBasliq}</h1>
               <p className="mt-2 text-sm text-muted-foreground">{formaAlt}</p>
             </div>
 

@@ -80,7 +80,7 @@ const ElanDetal = () => {
         <YuxariPanel />
         <main className="flex-1 flex items-center justify-center pt-32 pb-20">
           <div className="text-center">
-            <h1 className="font-serif text-3xl">Elan tapılmadı</h1>
+            <h1 className="text-3xl">Elan tapılmadı</h1>
             <Link to="/elanlar" className="text-primary underline mt-3 inline-block">
               Bütün elanlara qayıt
             </Link>
@@ -167,7 +167,7 @@ const ElanDetal = () => {
             {/* SOL: Detallar */}
             <div>
               <div>
-                <h1 className="font-serif text-3xl md:text-4xl font-medium text-foreground">
+                <h1 className="text-3xl md:text-4xl font-semibold text-foreground">
                   {elan.baslq}
                 </h1>
                 <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-muted-foreground">
@@ -186,13 +186,13 @@ const ElanDetal = () => {
               </div>
 
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="font-serif text-2xl mb-3">Bu məkan haqqında</h2>
+                <h2 className="text-2xl mb-3">Bu məkan haqqında</h2>
                 <p className="text-foreground/80 leading-relaxed">{elan.tesvir}</p>
               </div>
 
               {/* Mövcud xidmətlər (imkanlar) */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="font-serif text-2xl mb-4">Mövcud xidmətlər</h2>
+                <h2 className="text-2xl mb-4">Mövcud xidmətlər</h2>
                 <div className="grid grid-cols-2 gap-3">
                   {elan.imkanlar.map((im) => {
                     const I = IKONLAR[im] || HomeIcon;
@@ -211,7 +211,7 @@ const ElanDetal = () => {
 
               {/* Fəaliyyətlər */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="font-serif text-2xl mb-4">Təklif olunan fəaliyyətlər</h2>
+                <h2 className="text-2xl mb-4">Təklif olunan fəaliyyətlər</h2>
                 <div className="flex flex-wrap gap-2">
                   {elan.xidmetler.map((acar) => {
                     const x = XIDMETLER.find((y) => y.acar === acar);
@@ -232,7 +232,7 @@ const ElanDetal = () => {
 
               {/* Otaqlar */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="font-serif text-2xl mb-4">Otaqlar</h2>
+                <h2 className="text-2xl mb-4">Otaqlar</h2>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl ring-1 ring-border">
                     <Bed className="h-5 w-5 text-primary" />
@@ -251,7 +251,7 @@ const ElanDetal = () => {
 
               {/* Google Maps */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="font-serif text-2xl mb-4">Yerləşmə xəritədə</h2>
+                <h2 className="text-2xl mb-4">Yerləşmə xəritədə</h2>
                 <div className="rounded-2xl overflow-hidden ring-1 ring-border shadow-soft aspect-video">
                   {(() => {
                     const { lat, lng } = validateCoordinates(elan.enlik, elan.uzunluq);
@@ -277,7 +277,7 @@ const ElanDetal = () => {
 
               {/* Rəylər (BR-21) */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="font-serif text-2xl mb-4">Rəylər</h2>
+                <h2 className="text-2xl mb-4">Rəylər</h2>
                 {reyler.length === 0 ? <p className="text-sm text-muted-foreground">Hələ rəy yoxdur.</p> : (
                   <div className="grid gap-3">
                     {reyler.map((r) => (
@@ -293,7 +293,7 @@ const ElanDetal = () => {
 
               {/* Ev sahibi əlaqəsi */}
               <div className="border-t border-border mt-6 pt-6">
-                <h2 className="font-serif text-2xl mb-4">Ev sahibi ilə əlaqə</h2>
+                <h2 className="text-2xl mb-4">Ev sahibi ilə əlaqə</h2>
                 <div className="flex items-center gap-4 p-4 rounded-xl bg-secondary/40">
                   <div className="h-14 w-14 rounded-full bg-gradient-warm text-background flex items-center justify-center text-xl font-semibold">
                     {elan.ev_sahibi[0]}
@@ -319,7 +319,7 @@ const ElanDetal = () => {
             <aside className="lg:sticky lg:top-28 self-start">
               <div className="bg-card rounded-2xl p-5 ring-1 ring-border shadow-elegant">
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="font-serif text-3xl font-semibold text-foreground">
+                  <span className="text-3xl font-semibold text-foreground">
                     {yekunQiymet}₼
                   </span>
                   <span className="text-sm text-muted-foreground">/ gecə</span>

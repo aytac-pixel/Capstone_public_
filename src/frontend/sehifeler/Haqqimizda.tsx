@@ -21,14 +21,14 @@ const Haqqimizda = () => {
             alt="Azərbaycan kənd mənzərəsi"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/40 to-background" />
+          <div className="absolute inset-0 bg-foreground/50" />
           <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16">
-            <p className="text-gold text-xs uppercase tracking-[0.3em] font-semibold mb-3">
+            <p className="text-gold-light text-xs uppercase tracking-[0.3em] font-semibold mb-3">
               Haqqımızda
             </p>
-            <h1 className="font-serif text-4xl md:text-6xl font-medium text-background max-w-3xl leading-tight drop-shadow-2xl">
+            <h1 className="text-4xl md:text-6xl font-semibold text-background max-w-3xl leading-tight">
               Biz Azərbaycan kəndlərinin
-              <span className="block italic text-gold font-light">ruhuna inanırıq</span>
+              <span className="block text-gold-light">ruhuna inanırıq</span>
             </h1>
           </div>
         </section>
@@ -36,7 +36,7 @@ const Haqqimizda = () => {
         {/* Hekayəmiz */}
         <section className="py-20">
           <div className="container mx-auto px-6 max-w-3xl">
-            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">
+            <h2 className="text-3xl md:text-4xl text-foreground mb-6">
               Hekayəmiz
             </h2>
             <div className="space-y-4 text-foreground/80 leading-relaxed text-lg">
@@ -57,9 +57,8 @@ const Haqqimizda = () => {
 
         {/* Missiya — tünd yaşıl bento blok */}
         <section className="py-20 bg-primary text-primary-foreground relative overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-[400px] h-[400px] rounded-full bg-gold/10 blur-3xl pointer-events-none" />
           <div className="container mx-auto px-6 relative">
-            <h2 className="font-serif text-3xl md:text-4xl mb-12 text-center">
+            <h2 className="text-3xl md:text-4xl mb-12 text-center">
               Missiyamız
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -87,10 +86,10 @@ const Haqqimizda = () => {
               ].map(({ icon: Icon, ad, metn }, i) => (
                 <div
                   key={i}
-                  className="rounded-2xl p-7 bg-background/5 ring-1 ring-gold/20 backdrop-blur-sm hover:bg-background/10 transition-all duration-500 hover:-translate-y-1"
+                  className="rounded-2xl p-7 bg-background/5 ring-1 ring-white/15 backdrop-blur-sm hover:bg-background/10 transition-all duration-500 hover:-translate-y-1"
                 >
-                  <Icon className="h-8 w-8 text-gold mb-4" strokeWidth={1.4} />
-                  <h3 className="font-serif text-xl mb-2">{ad}</h3>
+                  <Icon className="h-8 w-8 text-gold-light mb-4" strokeWidth={1.4} />
+                  <h3 className="text-xl mb-2">{ad}</h3>
                   <p className="text-sm text-primary-foreground/75 leading-relaxed">{metn}</p>
                 </div>
               ))}
@@ -101,7 +100,7 @@ const Haqqimizda = () => {
         {/* Rəqəmlərlə biz */}
         <section className="py-20">
           <div className="container mx-auto px-6">
-            <h2 className="font-serif text-3xl md:text-4xl text-foreground text-center mb-12">
+            <h2 className="text-3xl md:text-4xl text-foreground text-center mb-12">
               Rəqəmlərlə biz
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -115,7 +114,7 @@ const Haqqimizda = () => {
                   key={i}
                   className="text-center p-6 rounded-2xl bg-secondary/40 ring-1 ring-border"
                 >
-                  <div className="font-serif text-4xl md:text-5xl text-primary font-medium">
+                  <div className="text-4xl md:text-5xl text-primary font-semibold whitespace-nowrap">
                     {r.reqem}
                   </div>
                   <div className="text-xs uppercase tracking-wider text-muted-foreground mt-2">
@@ -130,7 +129,7 @@ const Haqqimizda = () => {
         {/* Dəyərlərimiz */}
         <section className="py-20 bg-secondary/30">
           <div className="container mx-auto px-6 max-w-4xl">
-            <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-10">
+            <h2 className="text-3xl md:text-4xl text-foreground mb-10">
               Dəyərlərimiz
             </h2>
             <div className="space-y-5">
@@ -141,11 +140,11 @@ const Haqqimizda = () => {
                 ["Səmimiyyət", "Stok şəkillər yox — real evlər, real insanlar."],
               ].map(([ad, metn], i) => (
                 <div key={i} className="flex gap-4 items-baseline">
-                  <span className="font-serif text-2xl text-gold w-10 shrink-0">
+                  <span className="text-2xl text-gold w-10 shrink-0">
                     0{i + 1}
                   </span>
                   <div>
-                    <h3 className="font-serif text-xl text-foreground">{ad}</h3>
+                    <h3 className="text-xl text-foreground">{ad}</h3>
                     <p className="text-muted-foreground">{metn}</p>
                   </div>
                 </div>
@@ -155,10 +154,9 @@ const Haqqimizda = () => {
         </section>
 
         {/* CTA */}
-        <section className="py-24 bg-foreground text-background relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-transparent" />
+        <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
           <div className="container mx-auto px-6 relative text-center max-w-2xl">
-            <h2 className="font-serif text-3xl md:text-5xl mb-4">
+            <h2 className="text-3xl md:text-5xl mb-4">
               Sən də bizə qoşul
             </h2>
             <p className="text-background/70 mb-8">
@@ -166,7 +164,7 @@ const Haqqimizda = () => {
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link to="/elanlar">
-                <Button className="rounded-full bg-gold text-gold-foreground hover:bg-gold/90 px-7 h-12">
+                <Button className="rounded-full bg-white text-primary hover:bg-white/90 px-7 h-12">
                   Ev tap
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>

@@ -36,7 +36,7 @@ const Rezervasiyalar = () => {
     return (
       <Kart>
         <div className="flex-1 min-w-[220px]">
-          <Link to={`/elan/${r.elan_slug}`} className="font-serif text-xl hover:text-primary">{r.elan_basliq}</Link>
+          <Link to={`/elan/${r.elan_slug}`} className="text-xl hover:text-primary">{r.elan_basliq}</Link>
           <p className="text-sm text-muted-foreground">
             {r.giris} → {r.cixis} · {r.gece} gecə · {r.qonaq_sayi} qonaq · {r.mebleg} ₼
             {sahibem && r.komissiya != null && ` (komissiya ${r.komissiya} ₼)`}
@@ -67,7 +67,7 @@ const Rezervasiyalar = () => {
 
   const Bolme = ({ basliq, siyahi, sahibem }: { basliq: string; siyahi: Rezervasiya[]; sahibem: boolean }) => (
     <section className="mb-12">
-      <h2 className="font-serif text-2xl mb-4">{basliq}</h2>
+      <h2 className="text-2xl mb-4">{basliq}</h2>
       {siyahi.length === 0 ? <p className="text-muted-foreground">Hələ heç nə yoxdur.</p>
         : <div className="grid gap-3">{siyahi.map((r) => <RezKarti key={r.id} r={r} sahibem={sahibem} />)}</div>}
     </section>

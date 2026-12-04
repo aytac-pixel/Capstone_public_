@@ -61,7 +61,7 @@ const Giris = () => {
   return (
     <AuthMaket
       nisan="Xoş gəldin"
-      panelBasliq={<>Kəndin <span className="italic">nəfəsini</span> yaşa</>}
+      panelBasliq={<>Kəndin nəfəsini yaşa</>}
       panelMetn="Xınalıqdan Lahıca, dağ sularından üzüm bağlarına — hesabına daxil ol və yarımçıq qalan səyahətini davam etdir."
       formaBasliq="Yenidən salam"
       formaAlt="Hesabına daxil ol və səyahətə davam et"
