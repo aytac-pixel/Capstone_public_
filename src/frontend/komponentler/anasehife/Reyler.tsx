@@ -2,6 +2,7 @@
 import { useTranslation } from "react-i18next";
 import { Star, Quote } from "lucide-react";
 import { useReyler } from "@/backend/api";
+import { useMetn } from "@/frontend/dil/metn";
 
 const NUMUNE = [
   {
@@ -26,9 +27,10 @@ const NUMUNE = [
 
 export const Reyler = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
   const { reyler: db } = useReyler();
   const reyler = db.length
-    ? db.slice(0, 3).map((r) => ({ sitat: r.metn, ad: r.ad_soyad || "Qonaq", yer: "", reyting: r.ulduz }))
+    ? db.slice(0, 3).map((r) => ({ sitat: r.metn, ad: r.ad_soyad || m("Qonaq"), yer: "", reyting: r.ulduz }))
     : NUMUNE;
 
   return (
@@ -36,10 +38,10 @@ export const Reyler = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">
-            {t("reviews.title", "Qonaq Rəyləri")}
+            {m("Qonaq rəyləri")}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            {t("reviews.subtitle", "Minlərlə qonaqımızdan gələn rəylər")}
+            {m("Minlərlə qonağımızdan gələn rəylər")}
           </p>
         </div>
 
@@ -51,12 +53,12 @@ export const Reyler = () => {
             >
               <Quote className="h-8 w-8 text-gold mb-4" />
               <p className="text-foreground mb-4 leading-relaxed">
-                "{rey.sitat}"
+                "{m(rey.sitat)}"
               </p>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-semibold text-foreground">{rey.ad}</p>
-                  <p className="text-sm text-muted-foreground">{rey.yer}</p>
+                  <p className="font-semibold text-foreground">{m(rey.ad)}</p>
+                  <p className="text-sm text-muted-foreground">{rey.yer && m(rey.yer)}</p>
                 </div>
                 <div className="flex">
                   {[...Array(rey.reyting)].map((_, i) => (

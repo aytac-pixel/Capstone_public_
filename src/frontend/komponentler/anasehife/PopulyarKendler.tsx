@@ -8,6 +8,7 @@ import sheki from "@/frontend/medialar/kendler/sheki.jpg";
 import gabala from "@/frontend/medialar/kendler/gabala.jpg";
 import quba from "@/frontend/medialar/kendler/quba.jpg";
 import ismayilli from "@/frontend/medialar/kendler/ismayilli.jpg";
+import { useMetn } from "@/frontend/dil/metn";
 
 const kendler = [
   { ad: "Xınalıq",   rayon: "Quba",       slug: "quba-xacmaz",      sekil: khinalig,  evler: 24, tesvir: "Dünyanın ən hündür yaşayış məntəqələrindən biri." },
@@ -20,6 +21,7 @@ const kendler = [
 
 export const PopulyarKendler = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
 
   return (
     <section id="populyar-kendler" className="py-24 bg-background scroll-mt-20">
@@ -38,7 +40,7 @@ export const PopulyarKendler = () => {
             to="/elanlar"
             className="text-sm font-semibold text-primary hover:text-accent transition-colors whitespace-nowrap"
           >
-            Bütün elanlar →
+            {m("Bütün elanlar")} →
           </Link>
         </div>
 
@@ -52,7 +54,7 @@ export const PopulyarKendler = () => {
               <div className="aspect-[3/4] overflow-hidden">
                 <img
                   src={v.sekil}
-                  alt={`${v.ad} kəndi, ${v.rayon}`}
+                  alt={`${m(v.ad)}, ${m(v.rayon)}`}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
                 />
@@ -61,12 +63,12 @@ export const PopulyarKendler = () => {
 
               <div className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full glass-dark text-background text-[10px] font-medium">
                 <MapPin className="h-2.5 w-2.5" />
-                {v.rayon}
+                {m(v.rayon)}
               </div>
 
               <div className="absolute bottom-0 left-0 right-0 p-3 text-background">
-                <h3 className="text-lg font-semibold leading-tight">{v.ad}</h3>
-                <p className="text-[11px] text-background/75 mb-1.5 line-clamp-1">{v.tesvir}</p>
+                <h3 className="text-lg font-semibold leading-tight">{m(v.ad)}</h3>
+                <p className="text-[11px] text-background/75 mb-1.5 line-clamp-1">{m(v.tesvir)}</p>
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] uppercase tracking-wider text-white/80 font-semibold">
                     {t("villages.homes", { count: v.evler })}

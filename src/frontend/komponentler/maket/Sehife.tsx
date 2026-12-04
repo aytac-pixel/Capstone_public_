@@ -5,9 +5,11 @@ import { ArrowLeft } from "lucide-react";
 import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { useSessiya } from "@/backend/api";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const Sehife = ({ basliq, girisLazim, children }: { basliq: string; girisLazim?: boolean; children: ReactNode }) => {
   const navigate = useNavigate();
+  const { m } = useMetn();
   const { pathname } = useLocation();
   const { istifadeci, yuklenir } = useSessiya();
 
@@ -21,10 +23,10 @@ export const Sehife = ({ basliq, girisLazim, children }: { basliq: string; giris
       <main className="flex-1 pt-28 pb-20">
         <div className="container mx-auto px-6 max-w-5xl">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors">
-            <ArrowLeft className="h-4 w-4" /> Ana səhifəyə qayıt
+            <ArrowLeft className="h-4 w-4" /> {m("Ana səhifəyə qayıt")}
           </Link>
           <h1 className="text-4xl font-semibold text-foreground mb-8">{basliq}</h1>
-          {girisLazim && (yuklenir || !istifadeci) ? <p className="text-muted-foreground">Yüklənir...</p> : children}
+          {girisLazim && (yuklenir || !istifadeci) ? <p className="text-muted-foreground">{m("Yüklənir...")}</p> : children}
         </div>
       </main>
       <AltPanel />

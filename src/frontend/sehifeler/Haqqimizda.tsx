@@ -7,6 +7,7 @@ import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
 import xinaliq from "@/frontend/medialar/banner/xinaliq-mountains.jpg";
+import { useMetn } from "@/frontend/dil/metn";
 
 const KOMANDA = [
   {
@@ -22,6 +23,7 @@ const KOMANDA = [
 ];
 
 const Haqqimizda = () => {
+  const { m } = useMetn();
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <YuxariPanel />
@@ -31,14 +33,14 @@ const Haqqimizda = () => {
         <section id="haqqimizda-hero" className="relative h-[70vh] min-h-[480px] w-full overflow-hidden">
           <img
             src={xinaliq}
-            alt="Azərbaycan kənd mənzərəsi"
+            alt={m("Azərbaycan kənd mənzərəsi")}
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-foreground/50" />
           <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16">
             <h1 className="text-4xl md:text-6xl font-semibold text-background max-w-3xl leading-tight">
-              Biz Azərbaycan kəndlərinin
-              <span className="block">ruhuna inanırıq</span>
+              {m("Biz Azərbaycan kəndlərinin")}
+              <span className="block">{m("ruhuna inanırıq")}</span>
             </h1>
           </div>
         </section>
@@ -47,19 +49,14 @@ const Haqqimizda = () => {
         <section className="py-20">
           <div className="container mx-auto px-6 max-w-3xl">
             <h2 className="text-3xl md:text-4xl text-foreground mb-6">
-              Hekayəmiz
+              {m("Hekayəmiz")}
             </h2>
             <div className="space-y-4 text-foreground/80 leading-relaxed text-lg">
               <p>
-                Bir tərəfdə Xınalıqda evi olan Səkinə xala vardı —
-                qonaq qəbul etmək istəyirdi, amma necə tapacağını bilmirdi.
-                Digər tərəfdə Bakıdan gələn ailə vardı — əsl kənd həyatını
-                axtarırdı, otel deyil, ailə.
+                {m("Bir tərəfdə Xınalıqda evi olan Səkinə xala vardı — qonaq qəbul etmək istəyirdi, amma necə tapacağını bilmirdi. Digər tərəfdə Bakıdan gələn ailə vardı — əsl kənd həyatını axtarırdı, otel deyil, ailə.")}
               </p>
               <p>
-                <span className="font-semibold text-primary">Kəndim</span> bu iki ehtiyacın
-                arasında körpü olaraq doğuldu. Biz nə otel platformasıyıq, nə də turizm agentliyi.
-                Biz Azərbaycan kəndlərinin qapısıyıq.
+                <span className="font-semibold text-primary">{m("Kəndim")}</span> {m("bu iki ehtiyacın arasında körpü olaraq doğuldu. Biz nə otel platformasıyıq, nə də turizm agentliyi. Biz Azərbaycan kəndlərinin qapısıyıq.")}
               </p>
             </div>
           </div>
@@ -69,7 +66,7 @@ const Haqqimizda = () => {
         <section className="py-20">
           <div className="container mx-auto px-6">
             <h2 className="text-3xl md:text-4xl text-foreground text-center mb-12">
-              Rəqəmlərlə biz
+              {m("Rəqəmlərlə biz")}
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
               {[
@@ -86,7 +83,7 @@ const Haqqimizda = () => {
                     {r.reqem}
                   </div>
                   <div className="text-xs uppercase tracking-wider text-muted-foreground mt-2">
-                    {r.ad}
+                    {m(r.ad)}
                   </div>
                 </div>
               ))}
@@ -98,7 +95,7 @@ const Haqqimizda = () => {
         <section className="py-20 bg-secondary/30">
           <div className="container mx-auto px-6 max-w-4xl">
             <h2 className="text-3xl md:text-4xl text-foreground mb-10">
-              Dəyərlərimiz
+              {m("Dəyərlərimiz")}
             </h2>
             <div className="space-y-5">
               {[
@@ -112,8 +109,8 @@ const Haqqimizda = () => {
                     0{i + 1}
                   </span>
                   <div>
-                    <h3 className="text-xl text-foreground">{ad}</h3>
-                    <p className="text-muted-foreground">{metn}</p>
+                    <h3 className="text-xl text-foreground">{m(ad)}</h3>
+                    <p className="text-muted-foreground">{m(metn)}</p>
                   </div>
                 </div>
               ))}
@@ -125,11 +122,10 @@ const Haqqimizda = () => {
         <section id="komanda" className="py-20 scroll-mt-24">
           <div className="container mx-auto px-6 max-w-4xl">
             <h2 className="text-3xl md:text-4xl text-foreground mb-3">
-              Komanda
+              {m("Komanda")}
             </h2>
             <p className="text-muted-foreground mb-10 max-w-2xl">
-              Kəndim Qarabağ Universitetində VBİS fənni üzrə
-              capstone layihəsi kimi hazırlanıb: problem analizindən verilənlər bazasına və işlək sayta qədər.
+              {m("Kəndim Qarabağ Universitetində VBİS fənni üzrə capstone layihəsi kimi hazırlanıb: problem analizindən verilənlər bazasına və işlək sayta qədər.")}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {KOMANDA.map((u) => (
@@ -139,8 +135,8 @@ const Haqqimizda = () => {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-foreground">{u.ad}</h3>
-                    <p className="text-sm text-primary font-medium">{u.rol}</p>
-                    <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{u.metn}</p>
+                    <p className="text-sm text-primary font-medium">{m(u.rol)}</p>
+                    <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{m(u.metn)}</p>
                   </div>
                 </div>
               ))}
@@ -152,15 +148,15 @@ const Haqqimizda = () => {
         <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
           <div className="container mx-auto px-6 relative text-center max-w-2xl">
             <h2 className="text-3xl md:text-5xl mb-4">
-              Sən də bizə qoşul
+              {m("Sən də bizə qoşul")}
             </h2>
             <p className="text-background/70 mb-8">
-              İstər qonaq, istər ev sahibi ol — Kəndim sənin də hekayənə yer açır.
+              {m("İstər qonaq, istər ev sahibi ol — Kəndim sənin də hekayənə yer açır.")}
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link to="/elanlar">
                 <Button className="rounded-full bg-white text-primary hover:bg-white/90 px-7 h-12">
-                  Ev tap
+                  {m("Ev tap")}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
@@ -169,7 +165,7 @@ const Haqqimizda = () => {
                   variant="outline"
                   className="rounded-full border-background/40 text-background bg-transparent hover:bg-background/10 px-7 h-12"
                 >
-                  Elan yerləşdir
+                  {m("Elan yerləşdir")}
                 </Button>
               </Link>
             </div>

@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const KendliCagirisi = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
 
   return (
     <section id="kendli-cagirisi" className="py-24 bg-background">

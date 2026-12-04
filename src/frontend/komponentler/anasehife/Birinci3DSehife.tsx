@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { Sehne3D } from "./Sehne3D";
 import kendDag from "@/frontend/medialar/banner/kend-dag.jpg";
 import { useElanlar } from "@/backend/api";
+import { useMetn } from "@/frontend/dil/metn";
 
 const HERFLER = ["K", "ə", "n", "d", "i", "m"];
 
@@ -39,6 +40,7 @@ class SehneQoruyucu extends Component<{ children: ReactNode }, { xeta: boolean }
 export const Birinci3DSehife = () => {
   const { t } = useTranslation();
   const [hazir, setHazir] = useState(false);
+  const { m } = useMetn();
 
   useEffect(() => {
     const t = setTimeout(() => setHazir(true), 150);
@@ -198,7 +200,7 @@ export const Birinci3DSehife = () => {
                       {e.baslq}
                     </h3>
                     <div className="text-[11px] font-semibold">
-                      {e.qiymet}₼/gecə
+                      {e.qiymet}₼/{m("gecə")}
                     </div>
                   </div>
                 </div>

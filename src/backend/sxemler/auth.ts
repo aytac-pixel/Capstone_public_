@@ -48,8 +48,8 @@ export type QeydiyyatDeyerleri = z.infer<typeof qeydiyyatSxemi>;
 
 // Profilin redaktəsi.
 export const profilSxemi = z.object({
-  adSoyad: z.string().trim().min(2).max(80),
-  email: z.string().trim().email().max(255),
+  adSoyad: z.string().trim().min(2, { message: "Ad Soyad ən azı 2 simvol olmalıdır" }).max(80),
+  email: z.string().trim().email({ message: "Düzgün email daxil edin" }).max(255),
 });
 export type ProfilDeyerleri = z.infer<typeof profilSxemi>;
 

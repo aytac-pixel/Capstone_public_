@@ -27,3 +27,11 @@ i18n
   });
 
 export default i18n;
+
+// <html lang> seçilmiş dilə uyğun olsun: böyük hərfə çevirmə (uppercase) düzgün işləsin
+// (məs. ingiliscədə "i" → "I", azərbaycancada "i" → "İ").
+const langYaz = (dil: string) => {
+  if (typeof document !== "undefined") document.documentElement.lang = (dil || "az").slice(0, 2);
+};
+langYaz(i18n.resolvedLanguage || i18n.language);
+i18n.on("languageChanged", langYaz);
