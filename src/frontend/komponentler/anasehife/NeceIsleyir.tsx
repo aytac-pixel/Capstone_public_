@@ -13,7 +13,6 @@ export const NeceIsleyir = () => {
 
   return (
     <section className="py-24 bg-secondary/40 relative overflow-hidden">
-      <div className="absolute top-20 right-10 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
 
       <div className="container mx-auto px-6 relative">
         <div className="text-center max-w-2xl mx-auto mb-16">

@@ -3,7 +3,7 @@
 
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Sparkles, Search, X } from "lucide-react";
+import { ListChecks, Search, X } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -54,7 +54,7 @@ export const XidmetSecici = ({ secilmisler, deyisdi }: Props) => {
           type="button"
           className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/40 transition-colors w-full text-left border-l border-border/40"
         >
-          <Sparkles className="h-5 w-5 text-primary shrink-0" />
+          <ListChecks className="h-5 w-5 text-primary shrink-0" />
           <div className="flex-1 min-w-0">
             <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
               {t("hero.service")}

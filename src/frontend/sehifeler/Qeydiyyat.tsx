@@ -72,7 +72,6 @@ const Qeydiyyat = () => {
 
   return (
     <AuthMaket
-      nisan="Xoş gəlmisən"
       panelBasliq={<>Yeni macəra başlayır</>}
       panelMetn="120+ kənddə yerli ailələrin evində unudulmaz təcrübələri kəşf et — sadəcə bir hesabla."
       formaBasliq="Bizə qoşul"
