@@ -129,9 +129,6 @@ const Missiyamiz = () => {
           />
           <div className="absolute inset-0 bg-foreground/50" />
           <div className="container mx-auto px-6 relative z-10 h-full flex flex-col justify-end pb-16">
-            <p className="text-white/80 text-xs uppercase tracking-[0.3em] font-semibold mb-3">
-              Missiyamız
-            </p>
             <h1 className="text-4xl md:text-6xl font-semibold text-white max-w-3xl leading-tight">
               Kəndləri səyahətçilərlə, səyahətçiləri kəndlərlə birləşdiririk
             </h1>

@@ -4,7 +4,7 @@
 // Kartlar daha kompakt — mobile 1, sm 2, lg 3, xl 4 sütun.
 
 import { useTranslation } from "react-i18next";
-import { Star, Bed, ArrowUpRight, Heart, Sparkles } from "lucide-react";
+import { Star, Bed, ArrowUpRight, Heart } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useElanlar, useSevimliler, useSessiya } from "@/backend/api";
@@ -73,8 +73,7 @@ export const TovsiyeEvler = () => {
 
                   {/* Yeni etiketi (sol yuxarı) */}
                   {yenidir && (
-                    <div className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary text-primary-foreground">
-                      <Sparkles className="h-2.5 w-2.5" />
+                    <div className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary text-primary-foreground">
                       Yeni
                     </div>
                   )}

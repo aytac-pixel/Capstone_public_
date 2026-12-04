@@ -9,7 +9,6 @@ import { ArrowLeft, Mountain } from "lucide-react";
 import xinaliqDag from "@/frontend/medialar/banner/xinaliq-mountains.jpg";
 
 type Props = {
-  nisan: string;
   panelBasliq: ReactNode;
   panelMetn: string;
   formaBasliq: ReactNode;
@@ -19,7 +18,6 @@ type Props = {
 };
 
 export const AuthMaket = ({
-  nisan,
   panelBasliq,
   panelMetn,
   formaBasliq,
@@ -41,9 +39,6 @@ export const AuthMaket = ({
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(152_22%_10%/0.85)] via-[hsl(152_22%_10%/0.35)] to-transparent" />
 
         <div className="relative z-10 max-w-md space-y-4 text-[hsl(40_33%_96%)]">
-          <span className="inline-block rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium tracking-wide backdrop-blur-sm">
-            {nisan}
-          </span>
           <h2 className="text-4xl xl:text-[2.75rem] font-semibold">{panelBasliq}</h2>
           <p className="text-base leading-relaxed text-white/80">{panelMetn}</p>
         </div>
