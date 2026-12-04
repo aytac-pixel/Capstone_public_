@@ -12,10 +12,6 @@
     "favorites": "Favorites"
   },
   "hero": {
-    "tagline": "Village breath",
-    "title": "Live the village",
-    "titleAccent": "true hospitality",
-    "subtitle": "From Khinalig to Lahij, mountain hamlets to vineyard hills — unforgettable stays with local families.",
     "where": "Where",
     "when": "When",
     "service": "Service",
@@ -24,7 +20,13 @@
     "startDate": "Start date",
     "endDate": "End date",
     "search": "Search",
-    "scrollHint": "Scroll down"
+    "scrollHint": "Scroll down",
+    "stats": {
+      "villages": "Villages",
+      "regions": "Regions",
+      "rating": "Average rating",
+      "guests": "Guests"
+    }
   },
   "regions": {
     "title": "Pick a region",
