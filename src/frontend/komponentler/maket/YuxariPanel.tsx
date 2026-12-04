@@ -13,19 +13,21 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { useSessiya, useBildirisler } from "@/backend/api";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const YuxariPanel = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
   const { istifadeci, profil, admindir } = useSessiya();
   const { oxunmamis } = useBildirisler(istifadeci?.id);
   const hesabLinkleri = [
-    { to: "/elanlarim", ad: "Elanlarım" },
-    { to: "/rezervasiyalar", ad: "Rezervasiyalarım" },
-    { to: "/mesajlar", ad: "Mesajlar" },
-    { to: "/bildirisler", ad: oxunmamis ? `Bildirişlər (${oxunmamis})` : "Bildirişlər" },
-    { to: "/sevimliler", ad: "Sevimlilər" },
-    { to: "/profil", ad: "Profil" },
-    ...(admindir ? [{ to: "/admin", ad: "Admin paneli" }] : []),
+    { to: "/elanlarim", ad: m("Elanlarım") },
+    { to: "/rezervasiyalar", ad: m("Rezervasiyalarım") },
+    { to: "/mesajlar", ad: m("Mesajlar") },
+    { to: "/bildirisler", ad: oxunmamis ? `${m("Bildirişlər")} (${oxunmamis})` : m("Bildirişlər") },
+    { to: "/sevimliler", ad: m("Sevimlilər") },
+    { to: "/profil", ad: m("Profil") },
+    ...(admindir ? [{ to: "/admin", ad: m("Admin paneli") }] : []),
   ];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -38,11 +40,11 @@ export const YuxariPanel = () => {
 
   // Menyu sırası: Elanlara bax, Elan yerləşdir, Yardım, Haqqımızda, Missiyamız
   const navItems: { label: string; to?: string; onClick?: (e: React.MouseEvent) => void; vurgu?: boolean }[] = [
-    { label: "Elanlara bax", to: "/elanlar" },
-    { label: "Elan yerləşdir", to: "/evini-yerlesdir", vurgu: true },
-    { label: "Yardım", to: "/faq" },
-    { label: "Haqqımızda", to: "/haqqimizda" },
-    { label: "Missiyamız", to: "/missiyamiz" },
+    { label: m("Elanlara bax"), to: "/elanlar" },
+    { label: m("Elan yerləşdir"), to: "/evini-yerlesdir", vurgu: true },
+    { label: m("Yardım"), to: "/faq" },
+    { label: m("Haqqımızda"), to: "/haqqimizda" },
+    { label: m("Missiyamız"), to: "/missiyamiz" },
   ];
 
   const basHerfleri = (() => {
@@ -108,7 +110,7 @@ export const YuxariPanel = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
-                  aria-label="Profil"
+                  aria-label={m("Profil")}
                   className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full font-semibold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   {basHerfleri}
@@ -140,7 +142,7 @@ export const YuxariPanel = () => {
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden p-2 rounded-lg text-foreground hover:bg-muted transition-colors"
-            aria-label="menu"
+            aria-label={m("Menyu")}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

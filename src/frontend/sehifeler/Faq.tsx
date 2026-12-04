@@ -20,6 +20,7 @@ import {
   Phone,
   MessageCircle,
 } from "lucide-react";
+import { useMetn } from "@/frontend/dil/metn";
 
 // Kateqoriya tipi və sual strukturu
 type Kateqoriya = "hamisi" | "qonaq" | "evsahibi" | "odenis";
@@ -94,6 +95,7 @@ const Faq = () => {
   const [aktivKat, setAktivKat] = useState<Kateqoriya>("hamisi");
   const [axtaris, setAxtaris] = useState("");
 
+  const { m } = useMetn();
   const topSuallar = useMemo(() => SUALLAR.filter((s) => s.top), []);
 
   const filtirlenmis = useMemo(() => {
@@ -101,10 +103,12 @@ const Faq = () => {
       const katUygun = aktivKat === "hamisi" || s.k === aktivKat;
       const ax = axtaris.trim().toLowerCase();
       const axUygun =
-        !ax || s.s.toLowerCase().includes(ax) || s.c.toLowerCase().includes(ax);
+        !ax || s.s.toLowerCase().includes(ax) || s.c.toLowerCase().includes(ax) ||
+        m(s.s).toLowerCase().includes(ax) || m(s.c).toLowerCase().includes(ax);
       return katUygun && axUygun;
     });
-  }, [aktivKat, axtaris]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aktivKat, axtaris, m]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -116,10 +120,10 @@ const Faq = () => {
         <div className="container mx-auto px-6 max-w-4xl relative z-10">
           <div className="text-center space-y-5">
             <h1 className="text-5xl md:text-6xl font-semibold text-background">
-              Tez-tez verilən suallar
+              {m("Tez-tez verilən suallar")}
             </h1>
             <p className="text-background/80 max-w-xl mx-auto text-lg">
-              Kəndim platforması haqqında bilmək istədiklərinə cavablar — və daha çoxu.
+              {m("Kəndim platforması haqqında bilmək istədiklərinə cavablar — və daha çoxu.")}
             </p>
 
             {/* Axtarış paneli */}
@@ -129,7 +133,7 @@ const Faq = () => {
                 <Input
                   value={axtaris}
                   onChange={(e) => setAxtaris(e.target.value)}
-                  placeholder="Sualını yaz..."
+                  placeholder={m("Sualını yaz...")}
                   className="pl-11 h-12 bg-background/10 backdrop-blur-md border-background/30 text-background placeholder:text-background/50 focus-visible:ring-gold"
                 />
               </div>
@@ -145,7 +149,7 @@ const Faq = () => {
             <div className="mb-12">
               <div className="mb-5">
                 <h2 className="text-xl font-semibold text-foreground">
-                  Ən populyar suallar
+                  {m("Ən populyar suallar")}
                 </h2>
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
@@ -160,7 +164,7 @@ const Faq = () => {
                         {i + 1}
                       </div>
                       <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                        {q.s}
+                        {m(q.s)}
                       </p>
                     </div>
                   </a>
@@ -185,7 +189,7 @@ const Faq = () => {
                   }`}
                 >
                   <Ikon className="h-3.5 w-3.5" />
-                  {k.ad}
+                  {m(k.ad)}
                 </button>
               );
             })}
@@ -194,7 +198,7 @@ const Faq = () => {
           {/* Suallar accordion — reveal-on-scroll fade-in */}
           {filtirlenmis.length === 0 ? (
             <div className="text-center py-16 text-muted-foreground">
-              Sualına uyğun nəticə tapılmadı.
+              {m("Sualına uyğun nəticə tapılmadı.")}
             </div>
           ) : (
             <Accordion
@@ -212,10 +216,10 @@ const Faq = () => {
                     className="border-b last:border-0 animate-fade-in"
                   >
                     <AccordionTrigger className="px-4 text-left font-medium hover:no-underline hover:text-primary">
-                      {q.s}
+                      {m(q.s)}
                     </AccordionTrigger>
                     <AccordionContent className="px-4 text-muted-foreground leading-relaxed">
-                      {q.c}
+                      {m(q.c)}
                     </AccordionContent>
                   </AccordionItem>
                 );
@@ -228,10 +232,10 @@ const Faq = () => {
 
             <div className="relative z-10 space-y-5 max-w-xl mx-auto">
               <h3 className="text-3xl md:text-4xl font-semibold text-background">
-                Cavabını tapmadın?
+                {m("Cavabını tapmadın?")}
               </h3>
               <p className="text-background/80">
-                Komandamız hər gün səhər 9-dan axşam 9-a qədər səninlə əlaqədədir.
+                {m("Komandamız hər gün səhər 9-dan axşam 9-a qədər səninlə əlaqədədir.")}
               </p>
               <div className="flex flex-wrap gap-3 justify-center pt-2">
                 <Button
@@ -245,7 +249,7 @@ const Faq = () => {
                     rel="noopener noreferrer"
                   >
                     <MessageCircle className="h-4 w-4 mr-2" />
-                    WhatsApp-da yaz
+                    {m("WhatsApp-da yaz")}
                   </a>
                 </Button>
                 <Button
@@ -256,7 +260,7 @@ const Faq = () => {
                 >
                   <a href="tel:+994500000000">
                     <Phone className="h-4 w-4 mr-2" />
-                    Zəng et
+                    {m("Zəng et")}
                   </a>
                 </Button>
               </div>

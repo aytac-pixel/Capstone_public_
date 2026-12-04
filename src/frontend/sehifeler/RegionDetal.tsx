@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useElanlar, useRegionlar } from "@/backend/api";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
+import { useMetn } from "@/frontend/dil/metn";
 
 const TIP_ETIKETLERI: Record<string, string> = {
   butov_ev: "Bütöv ev",
@@ -40,6 +41,7 @@ const REYTING_ARALIQI = [
 
 const RegionDetal = () => {
   const { slug = "" } = useParams();
+  const { m } = useMetn();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { regionlar } = useRegionlar();
@@ -105,9 +107,9 @@ const RegionDetal = () => {
         <YuxariPanel />
         <main className="flex-1 flex items-center justify-center pt-32 pb-20">
           <div className="text-center">
-            <h1 className="text-3xl">Region tapılmadı</h1>
+            <h1 className="text-3xl">{m("Region tapılmadı")}</h1>
             <Link to="/elanlar" className="text-primary underline mt-3 inline-block">
-              Bütün elanlara bax
+              {m("Bütün elanlara bax")}
             </Link>
           </div>
         </main>
@@ -128,17 +130,17 @@ const RegionDetal = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="rounded-full">
-                  Xidmətlər: {xidmetler.length > 0 ? `${xidmetler.length} seçildi` : "Hamısı"}
+                  {m("Xidmətlər:")} {xidmetler.length > 0 ? m("{{n}} seçildi", { n: xidmetler.length }) : m("Hamısı")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-popover z-50 max-h-72 overflow-y-auto">
-                <DropdownMenuLabel>Xidmət növü (çoxlu seçim)</DropdownMenuLabel>
+                <DropdownMenuLabel>{m("Xidmət növü (çoxlu seçim)")}</DropdownMenuLabel>
                 <div className="px-2 py-1">
                   <button
                     onClick={() => setXidmetler([])}
                     className="text-xs text-primary hover:underline"
                   >
-                    Hamısını təmizlə
+                    {m("Hamısını təmizlə")}
                   </button>
                 </div>
                 {XIDMETLER.map((x) => (
@@ -154,7 +156,7 @@ const RegionDetal = () => {
                     }}
                   >
                     <Checkbox checked={xidmetler.includes(x.acar)} />
-                    <span className="text-sm">{x.ad}</span>
+                    <span className="text-sm">{m(x.ad)}</span>
                   </div>
                 ))}
               </DropdownMenuContent>
@@ -164,14 +166,14 @@ const RegionDetal = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="rounded-full">
-                  Yerləşmə növü: {tip ? TIP_ETIKETLERI[tip] : "Hamısı"}
+                  {m("Yerləşmə növü:")} {tip ? m(TIP_ETIKETLERI[tip]) : m("Hamısı")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-popover z-50">
-                <DropdownMenuItem onClick={() => setTip(null)}>Hamısı</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTip(null)}>{m("Hamısı")}</DropdownMenuItem>
                 {Object.entries(TIP_ETIKETLERI).map(([k, v]) => (
                   <DropdownMenuItem key={k} onClick={() => setTip(k)}>
-                    {v}
+                    {m(v)}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -181,17 +183,17 @@ const RegionDetal = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="rounded-full">
-                  Fəaliyyətlər: {fealiyyetler.length > 0 ? `${fealiyyetler.length} seçildi` : "Hamısı"}
+                  {m("Fəaliyyətlər:")} {fealiyyetler.length > 0 ? m("{{n}} seçildi", { n: fealiyyetler.length }) : m("Hamısı")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-popover z-50 max-h-72 overflow-y-auto">
-                <DropdownMenuLabel>Fəaliyyət növü (çoxlu seçim)</DropdownMenuLabel>
+                <DropdownMenuLabel>{m("Fəaliyyət növü (çoxlu seçim)")}</DropdownMenuLabel>
                 <div className="px-2 py-1">
                   <button
                     onClick={() => setFealiyyetler([])}
                     className="text-xs text-primary hover:underline"
                   >
-                    Hamısını təmizlə
+                    {m("Hamısını təmizlə")}
                   </button>
                 </div>
                 {XIDMETLER.map((x) => (
@@ -207,7 +209,7 @@ const RegionDetal = () => {
                     }}
                   >
                     <Checkbox checked={fealiyyetler.includes(x.acar)} />
-                    <span className="text-sm">{x.ad}</span>
+                    <span className="text-sm">{m(x.ad)}</span>
                   </div>
                 ))}
               </DropdownMenuContent>
@@ -217,13 +219,13 @@ const RegionDetal = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="rounded-full">
-                  Gecəlik qiymət: {qiymet.ad}
+                  {m("Gecəlik qiymət:")} {m(qiymet.ad)}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-popover z-50">
                 {QIYMET_ARALIQI.map((q) => (
                   <DropdownMenuItem key={q.ad} onClick={() => setQiymet(q)}>
-                    {q.ad}
+                    {m(q.ad)}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -233,13 +235,13 @@ const RegionDetal = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="rounded-full">
-                  Reytinq: {reyting.ad}
+                  {m("Reytinq:")} {m(reyting.ad)}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-popover z-50">
                 {REYTING_ARALIQI.map((r) => (
                   <DropdownMenuItem key={r.ad} onClick={() => setReyting(r)}>
-                    {r.ad}
+                    {m(r.ad)}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -250,31 +252,31 @@ const RegionDetal = () => {
           <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
             <Link to="/" className="hover:text-primary inline-flex items-center gap-1">
               <Home className="h-3 w-3" />
-              Ana səhifə
+              {m("Ana səhifə")}
             </Link>
             <ChevronRight className="h-3 w-3" />
-            <Link to="/elanlar" className="hover:text-primary">Elanlar</Link>
+            <Link to="/elanlar" className="hover:text-primary">{m("Elanlar")}</Link>
             {region && (
               <>
                 <ChevronRight className="h-3 w-3" />
-                <span className="text-foreground font-medium">{region.ad}</span>
+                <span className="text-foreground font-medium">{m(region.ad)}</span>
               </>
             )}
             {!region && bolgeAdi && (
               <>
                 <ChevronRight className="h-3 w-3" />
-                <span className="text-foreground font-medium">{bolgeAdi}</span>
+                <span className="text-foreground font-medium">{m(bolgeAdi)}</span>
               </>
             )}
           </nav>
 
           <div className="mb-8">
             <h1 className="text-3xl md:text-4xl font-semibold text-foreground">
-              {region ? region.ad : bolgeAdi || "Bütün Elanlar"}
+              {region ? m(region.ad) : bolgeAdi ? m(bolgeAdi) : m("Bütün elanlar")}
             </h1>
             <p className="text-muted-foreground mt-1">
-              {elanlar.length} elan tapıldı
-              {region && ` · ${region.qisa_tesvir}`}
+              {m("{{n}} elan tapıldı", { n: elanlar.length })}
+              {region && ` · ${m(region.qisa_tesvir ?? "")}`}
             </p>
           </div>
 
@@ -282,7 +284,7 @@ const RegionDetal = () => {
           {elanlar.length === 0 ? (
             <div className="text-center py-20 bg-secondary/40 rounded-2xl">
               <p className="text-muted-foreground">
-                Bu filterlər üzrə elan tapılmadı. Filterləri sıfırla.
+                {m("Bu filterlər üzrə elan tapılmadı. Filterləri sıfırla.")}
               </p>
             </div>
           ) : (
@@ -321,7 +323,7 @@ const RegionDetal = () => {
                           {e.yatag}
                         </span>
                         <span>· {e.metr}m²</span>
-                        <span>· {TIP_ETIKETLERI[e.tip]}</span>
+                        <span>· {m(TIP_ETIKETLERI[e.tip] ?? e.tip)}</span>
                       </div>
                       <div className="flex flex-wrap gap-1 mt-2 min-h-[20px]">
                         {e.xidmetler.slice(0, 3).map((acar) => {
@@ -332,7 +334,7 @@ const RegionDetal = () => {
                               key={acar}
                               className="text-[10px] px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground"
                             >
-                              {x.ad}
+                              {m(x.ad)}
                             </span>
                           );
                         })}
@@ -342,14 +344,14 @@ const RegionDetal = () => {
                           <span className="text-lg font-semibold text-foreground">
                             {yekunQiymet}₼
                           </span>
-                          <span className="text-[11px] text-muted-foreground"> / gecə</span>
+                          <span className="text-[11px] text-muted-foreground"> {m("/ gecə")}</span>
                         </div>
                         <Button
                           size="sm"
                           onClick={() => navigate(`/elan/${e.slug}`)}
                           className="rounded-full bg-gradient-warm text-primary-foreground hover:shadow-gold h-8 text-xs"
                         >
-                          Təklifə bax
+                          {m("Təklifə bax")}
                           <ArrowRight className="ml-1 h-3 w-3" />
                         </Button>
                       </div>

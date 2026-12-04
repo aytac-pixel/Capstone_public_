@@ -6,9 +6,11 @@ import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
 import { useElanlar, useSevimliler, useSessiya } from "@/backend/api";
+import { useMetn } from "@/frontend/dil/metn";
 
 const Sevimliler = () => {
   const { istifadeci } = useSessiya();
+  const { m } = useMetn();
   const { elanlar } = useElanlar();
   const { idler, cixar } = useSevimliler();
 
@@ -24,30 +26,30 @@ const Sevimliler = () => {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            Ana səhifəyə qayıt
+            {m("Ana səhifəyə qayıt")}
           </Link>
 
           <div className="text-center max-w-2xl mx-auto mb-12">
             <Heart className="h-8 w-8 text-destructive mx-auto mb-3 fill-destructive/20" />
             <h1 className="text-4xl md:text-5xl font-semibold text-foreground">
-              Sevimlilər
+              {m("Sevimlilər")}
             </h1>
             <p className="text-muted-foreground mt-2">
-              Saxladığın evlərə bir kliklə qayıt
+              {m("Saxladığın evlərə bir kliklə qayıt")}
             </p>
           </div>
 
           {!istifadeci ? (
             <div className="text-center py-20 bg-secondary/40 rounded-2xl">
               <p className="text-muted-foreground mb-4">
-                Sevimliləri görmək üçün daxil ol.
+                {m("Sevimliləri görmək üçün daxil ol.")}
               </p>
-              <Link to="/giris"><Button>Daxil ol</Button></Link>
+              <Link to="/giris"><Button>{m("Daxil ol")}</Button></Link>
             </div>
           ) : sevimli.length === 0 ? (
             <div className="text-center py-20 bg-secondary/40 rounded-2xl">
-              <p className="text-muted-foreground mb-4">Hələ heç bir ev seçməmisən.</p>
-              <Link to="/elanlar"><Button>Bütün elanlara bax</Button></Link>
+              <p className="text-muted-foreground mb-4">{m("Hələ heç bir ev seçməmisən.")}</p>
+              <Link to="/elanlar"><Button>{m("Bütün elanlara bax")}</Button></Link>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -56,7 +58,7 @@ const Sevimliler = () => {
                   <button
                     onClick={() => cixar(e.id)}
                     className="absolute top-3 right-3 z-10 h-8 w-8 rounded-full bg-background/90 backdrop-blur flex items-center justify-center hover:bg-destructive hover:text-destructive-foreground transition-colors"
-                    aria-label="Sevimlilərdən sil"
+                    aria-label={m("Sevimlilərdən sil")}
                   >
                     <X className="h-4 w-4" />
                   </button>

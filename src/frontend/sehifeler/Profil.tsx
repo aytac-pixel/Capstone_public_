@@ -21,9 +21,11 @@ import {
   type ParolDeyisDeyerleri,
   type ProfilDeyerleri,
 } from "@/backend/sxemler/auth";
+import { useMetn, serverXetasi } from "@/frontend/dil/metn";
 
 const Profil = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
   const navigate = useNavigate();
   const { istifadeci, profil, yuklenir, setProfil } = useSessiya();
   const [redakteRejimi, setRedakteRejimi] = useState(false);
@@ -58,7 +60,7 @@ const Profil = () => {
       .maybeSingle();
 
     if (error) {
-      toast.error(error.message);
+      toast.error(serverXetasi(error.message));
       return;
     }
     // Email auth-da da yenilənsin (təsdiq tələb edə bilər)
@@ -73,7 +75,7 @@ const Profil = () => {
   const parolSaxla = async (d: ParolDeyisDeyerleri) => {
     const { error } = await supabase.auth.updateUser({ password: d.yeniParol });
     if (error) {
-      toast.error(error.message);
+      toast.error(serverXetasi(error.message));
       return;
     }
     parolForm.reset();
@@ -112,7 +114,7 @@ const Profil = () => {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            Ana səhifəyə qayıt
+            {m("Ana səhifəyə qayıt")}
           </Link>
 
           {/* Başlıq + avatar */}
@@ -122,10 +124,10 @@ const Profil = () => {
             </div>
             <div>
               <h1 className="text-3xl font-semibold text-foreground">
-                Salam!
+                {m("Salam!")}
               </h1>
               <p className="text-base text-foreground/80 font-medium mt-1">
-                {profil?.ad_soyad || "Ad Soyadı"}
+                {profil?.ad_soyad || m("Ad Soyad")}
               </p>
             </div>
           </div>
@@ -174,7 +176,7 @@ const Profil = () => {
                 </div>
                 {profilForm.formState.errors.adSoyad && (
                   <p className="text-xs text-destructive">
-                    {profilForm.formState.errors.adSoyad.message}
+                    {m(profilForm.formState.errors.adSoyad.message ?? "")}
                   </p>
                 )}
               </div>
@@ -192,7 +194,7 @@ const Profil = () => {
                 </div>
                 {profilForm.formState.errors.email && (
                   <p className="text-xs text-destructive">
-                    {profilForm.formState.errors.email.message}
+                    {m(profilForm.formState.errors.email.message ?? "")}
                   </p>
                 )}
               </div>
@@ -236,12 +238,12 @@ const Profil = () => {
                       type="password"
                       {...parolForm.register("yeniParol")}
                       className="pl-10"
-                      placeholder="ən azı 6 simvol"
+                      placeholder={m("ən az 8 simvol")}
                     />
                   </div>
                   {parolForm.formState.errors.yeniParol && (
                     <p className="text-xs text-destructive">
-                      {parolForm.formState.errors.yeniParol.message}
+                      {m(parolForm.formState.errors.yeniParol.message ?? "")}
                     </p>
                   )}
                 </div>
@@ -254,12 +256,12 @@ const Profil = () => {
                       type="password"
                       {...parolForm.register("parolTesdiqi")}
                       className="pl-10"
-                      placeholder="yeni parolu təkrar yaz"
+                      placeholder={m("yeni parolu təkrar yaz")}
                     />
                   </div>
                   {parolForm.formState.errors.parolTesdiqi && (
                     <p className="text-xs text-destructive">
-                      {parolForm.formState.errors.parolTesdiqi.message}
+                      {m(parolForm.formState.errors.parolTesdiqi.message ?? "")}
                     </p>
                   )}
                 </div>

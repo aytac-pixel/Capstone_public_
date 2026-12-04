@@ -17,6 +17,7 @@ import {
   type Bolge,
   type BolgeQrupu,
 } from "@/backend/melumat/bolgeler";
+import { useMetn } from "@/frontend/dil/metn";
 
 type Props = {
   deyer: Bolge | null;
@@ -34,11 +35,19 @@ const QRUP_SIRASI: BolgeQrupu[] = [
 
 export const BolgeSecici = ({ deyer, deyisdi }: Props) => {
   const { t } = useTranslation();
+  const { m, dil } = useMetn();
   const [acik, setAcik] = useState(false);
   const [soz, setSoz] = useState("");
 
   // Yazılan mətnə görə süzülmüş bölgələr.
-  const suzulmus = useMemo(() => bolgeleriSuz(soz), [soz]);
+  const suzulmus = useMemo(() => {
+    const q = soz.trim().toLocaleLowerCase();
+    if (!q) return bolgeleriSuz("");
+    return BOLGELER.filter(
+      (b) => bolgeleriSuz(soz).includes(b) || m(b.ad).toLocaleLowerCase().includes(q) || m(b.rayon).toLocaleLowerCase().includes(q),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [soz, dil]);
   const qruplar = useMemo(() => bolgeleriQruplasdir(suzulmus), [suzulmus]);
   const yazirMi = soz.trim().length > 0;
 
@@ -61,7 +70,7 @@ export const BolgeSecici = ({ deyer, deyisdi }: Props) => {
               {t("hero.where")}
             </div>
             <div className="text-sm font-medium text-foreground truncate">
-              {deyer ? `${deyer.ad}, ${deyer.rayon}` : t("hero.selectRegion")}
+              {deyer ? `${m(deyer.ad)}, ${m(deyer.rayon)}` : t("hero.selectRegion")}
             </div>
           </div>
         </button>
@@ -100,8 +109,8 @@ export const BolgeSecici = ({ deyer, deyisdi }: Props) => {
                       onClick={() => sec(b)}
                       className="w-full text-left px-3 py-2 rounded-lg hover:bg-muted transition-colors flex items-center justify-between"
                     >
-                      <span className="text-sm font-medium text-foreground">{b.ad}</span>
-                      <span className="text-xs text-muted-foreground">{b.rayon}</span>
+                      <span className="text-sm font-medium text-foreground">{m(b.ad)}</span>
+                      <span className="text-xs text-muted-foreground">{m(b.rayon)}</span>
                     </button>
                   </li>
                 ))}
@@ -122,7 +131,7 @@ export const BolgeSecici = ({ deyer, deyisdi }: Props) => {
                         onClick={() => sec(b)}
                         className="px-2.5 py-1 rounded-full text-xs font-medium bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
                       >
-                        {b.ad}
+                        {m(b.ad)}
                       </button>
                     ))}
                   </div>
@@ -133,7 +142,7 @@ export const BolgeSecici = ({ deyer, deyisdi }: Props) => {
         </div>
 
         <div className="px-3 py-2 border-t border-border text-[11px] text-muted-foreground">
-          Cəmi {BOLGELER.length} bölgə
+          {m("Cəmi {{n}} bölgə", { n: BOLGELER.length })}
         </div>
       </PopoverContent>
     </Popover>

@@ -9,9 +9,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useElanlar, useSevimliler, useSessiya } from "@/backend/api";
 import { toast } from "sonner";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const TovsiyeEvler = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
   const { elanlar } = useElanlar();
   const { idler, dey } = useSevimliler();
   const { istifadeci } = useSessiya();
@@ -25,7 +27,7 @@ export const TovsiyeEvler = () => {
     e.preventDefault();
     e.stopPropagation();
     if (!istifadeci) {
-      toast.error("Sevimliyə əlavə etmək üçün daxil ol.");
+      toast.error(m("Sevimliyə əlavə etmək üçün daxil ol."));
       navigate("/giris");
       return;
     }
@@ -74,14 +76,14 @@ export const TovsiyeEvler = () => {
                   {/* Yeni etiketi (sol yuxarı) */}
                   {yenidir && (
                     <div className="absolute top-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-primary text-primary-foreground">
-                      Yeni
+                      {m("Yeni")}
                     </div>
                   )}
 
                   {/* Sevimli ürək ikonu (sağ yuxarı) */}
                   <button
                     onClick={(e) => sevimliKlik(e, h.id)}
-                    aria-label={sevimlidir ? "Sevimlidən çıxar" : "Sevimliyə əlavə et"}
+                    aria-label={sevimlidir ? m("Sevimlidən çıxar") : m("Sevimliyə əlavə et")}
                     className="absolute top-3 right-3 h-8 w-8 rounded-full bg-background/80 backdrop-blur hover:bg-background flex items-center justify-center transition-all hover:scale-110"
                   >
                     <Heart
@@ -98,7 +100,7 @@ export const TovsiyeEvler = () => {
                   </div>
                   <div className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-background/90 text-foreground text-[11px] font-medium">
                     <Bed className="h-2.5 w-2.5" />
-                    {h.yatag} otaq
+                    {m("{{n}} otaq", { n: h.yatag })}
                   </div>
                 </div>
 
@@ -107,7 +109,7 @@ export const TovsiyeEvler = () => {
                     {h.baslq}
                   </h3>
                   <p className="text-xs text-muted-foreground mb-2">
-                    {h.rayon} · {h.rey_sayi} rəy
+                    {h.rayon} · {m("{{n}} rəy", { n: h.rey_sayi })}
                   </p>
                   <div className="flex items-baseline gap-1">
                     <span className="text-lg font-semibold text-foreground">

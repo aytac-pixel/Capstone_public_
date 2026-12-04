@@ -16,6 +16,7 @@ import type { Bolge } from "@/backend/melumat/bolgeler";
 import { useSessiya, elanYarat, sekilYukle } from "@/backend/api";
 import { supabase } from "@/backend/supabase";
 import { z } from "zod";
+import { useMetn } from "@/frontend/dil/metn";
 
 // Ev yerləşdirmə forması üçün validation sxemi
 const evYerlesdirSxemi = z.object({
@@ -29,6 +30,7 @@ const evYerlesdirSxemi = z.object({
 
 const EviniYerleshdir = () => {
   const navigate = useNavigate();
+  const { m } = useMetn();
   const { istifadeci, profil, yuklenir: sessiyaYuklenir } = useSessiya();
 
   // Auth gate — daxil olmayan istifadəçini girişə yönləndir,
@@ -55,20 +57,20 @@ const EviniYerleshdir = () => {
   const gonder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!istifadeci) {
-      toast.error("Elan göndərmək üçün daxil ol.");
+      toast.error(m("Elan göndərmək üçün daxil ol."));
       navigate("/giris");
       return;
     }
 
     if (!bolge) {
-      toast.error("Bölgə seçilməlidir.");
+      toast.error(m("Bölgə seçilməlidir."));
       return;
     }
 
     // BR-06, BR-07
-    if (!unvan.trim()) return toast.error("Ünvan məcburidir.");
-    if (+qonaq < 1 || +otaq < 1) return toast.error("Qonaq və otaq sayı ən azı 1 olmalıdır.");
-    if (sekiller.length < 1 || sekiller.length > 10) return toast.error("1-dən 10-a qədər şəkil seçin.");
+    if (!unvan.trim()) return toast.error(m("Ünvan məcburidir."));
+    if (+qonaq < 1 || +otaq < 1) return toast.error(m("Qonaq və otaq sayı ən azı 1 olmalıdır."));
+    if (sekiller.length < 1 || sekiller.length > 10) return toast.error(m("1-dən 10-a qədər şəkil seçin."));
 
     // Validation
     const validation = evYerlesdirSxemi.safeParse({
@@ -79,7 +81,7 @@ const EviniYerleshdir = () => {
     });
 
     if (!validation.success) {
-      toast.error(validation.error.errors[0].message);
+      toast.error(m(validation.error.errors[0].message));
       return;
     }
 
@@ -102,10 +104,10 @@ const EviniYerleshdir = () => {
         yatag: +otaq,
         sekiller: urller,
       });
-      toast.success("Elanın dərc olundu!");
+      toast.success(m("Elanın dərc olundu!"));
       navigate(`/elan/${slug}`);
     } catch (err) {
-      toast.error((err as Error).message);
+      toast.error(m((err as Error).message));
     } finally {
       setYuklenir(false);
     }
@@ -119,10 +121,10 @@ const EviniYerleshdir = () => {
         <div id="elan-hero" className="container mx-auto px-6 max-w-3xl">
           <div className="text-center mb-10">
             <h1 className="text-4xl font-semibold text-foreground">
-              Evini yerləşdir
+              {m("Evini yerləşdir")}
             </h1>
             <p className="text-muted-foreground mt-2">
-              Yalnız 3% komissiya. Hər rezervasiyaya sən təsdiq verirsən.
+              {m("Yalnız 3% komissiya. Hər rezervasiyaya sən təsdiq verirsən.")}
             </p>
           </div>
 
@@ -135,31 +137,31 @@ const EviniYerleshdir = () => {
             <section className="space-y-4">
               <h2 className="text-xl flex items-center gap-2">
                 <Home className="h-5 w-5 text-primary" />
-                Əsas məlumatlar
+                {m("Əsas məlumatlar")}
               </h2>
               <div>
-                <Label>Evin adı</Label>
+                <Label>{m("Evin adı")}</Label>
                 <Input
                   value={ad}
                   onChange={(e) => setAd(e.target.value)}
-                  placeholder="məs. Xınalıq Daş Evi"
+                  placeholder={m("məs. Xınalıq Daş Evi")}
                 />
               </div>
               <div>
-                <Label>Yerləşmə növü</Label>
+                <Label>{m("Yerləşmə növü")}</Label>
                 <select
                   value={tip}
                   onChange={(e) => setTip(e.target.value)}
                   className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
                 >
-                  <option value="butov_ev">Bütöv ev</option>
-                  <option value="xususi_otaq">Xüsusi otaq</option>
-                  <option value="daxma">Daxma</option>
-                  <option value="daw_ev">Daş ev</option>
+                  <option value="butov_ev">{m("Bütöv ev")}</option>
+                  <option value="xususi_otaq">{m("Xüsusi otaq")}</option>
+                  <option value="daxma">{m("Daxma")}</option>
+                  <option value="daw_ev">{m("Daş ev")}</option>
                 </select>
               </div>
               <div>
-                <Label>Bölgə</Label>
+                <Label>{m("Bölgə")}</Label>
                 <div className="rounded-xl ring-1 ring-input">
                   <BolgeSecici deyer={bolge} deyisdi={setBolge} />
                 </div>
@@ -170,16 +172,16 @@ const EviniYerleshdir = () => {
             <section className="space-y-4 border-t border-border pt-6">
               <h2 className="text-xl flex items-center gap-2">
                 <ImagePlus className="h-5 w-5 text-primary" />
-                Şəkillər və xidmətlər
+                {m("Şəkillər və xidmətlər")}
               </h2>
               <label className="w-full h-32 rounded-xl border-2 border-dashed border-border hover:border-primary transition-colors flex flex-col items-center justify-center gap-2 text-muted-foreground hover:text-primary cursor-pointer">
                 <ImagePlus className="h-6 w-6" />
-                <span className="text-sm">{sekiller.length ? `${sekiller.length} şəkil seçilib` : "Şəkilləri yüklə (1–10)"}</span>
+                <span className="text-sm">{sekiller.length ? m("{{n}} şəkil seçilib", { n: sekiller.length }) : m("Şəkilləri yüklə (1–10)")}</span>
                 <input type="file" accept="image/*" multiple className="hidden"
                   onChange={(e) => setSekiller(Array.from(e.target.files ?? []).slice(0, 10))} />
               </label>
               <div>
-                <Label>Təklif etdiyin fəaliyyətlər</Label>
+                <Label>{m("Təklif etdiyin fəaliyyətlər")}</Label>
                 <div className="rounded-xl ring-1 ring-input">
                   <XidmetSecici secilmisler={xidmetler} deyisdi={setXidmetler} />
                 </div>
@@ -189,31 +191,31 @@ const EviniYerleshdir = () => {
             {/* Addım 3: qiymət + təsvir */}
             <section className="space-y-4 border-t border-border pt-6">
               <h2 className="text-xl flex items-center gap-2">
-                Qiymət və təsvir
+                {m("Qiymət və təsvir")}
               </h2>
               <div>
-                <Label>Gecəlik qiymət (AZN)</Label>
+                <Label>{m("Gecəlik qiymət (AZN)")}</Label>
                 <Input
                   type="number"
                   value={qiymet}
                   onChange={(e) => setQiymet(e.target.value)}
-                  placeholder="məs. 65"
+                  placeholder={m("məs. 65")}
                 />
                 <p className="text-[11px] text-muted-foreground mt-1">
-                  Platforma komissiyası (hazırda 10%) qazancından çıxılır.
+                  {m("Platforma komissiyası (hazırda 10%) qazancından çıxılır.")}
                 </p>
               </div>
               <div>
-                <Label>Təsvir</Label>
+                <Label>{m("Təsvir")}</Label>
                 <Textarea
                   rows={4}
                   value={tesvir}
                   onChange={(e) => setTesvir(e.target.value)}
-                  placeholder="Evini, mühitini və qonağa təklif etdiklərini yaz..."
+                  placeholder={m("Evini, mühitini və qonağa təklif etdiklərini yaz...")}
                 />
               </div>
               <div>
-                <Label>Əlaqə telefonu</Label>
+                <Label>{m("Əlaqə telefonu")}</Label>
                 <Input
                   value={telefon}
                   onChange={(e) => setTelefon(e.target.value)}
@@ -221,16 +223,16 @@ const EviniYerleshdir = () => {
                 />
               </div>
               <div>
-                <Label>Ünvan</Label>
-                <Input value={unvan} onChange={(e) => setUnvan(e.target.value)} placeholder="Kənd, küçə, ev" />
+                <Label>{m("Ünvan")}</Label>
+                <Input value={unvan} onChange={(e) => setUnvan(e.target.value)} placeholder={m("Kənd, küçə, ev")} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Maksimum qonaq</Label>
+                  <Label>{m("Maksimum qonaq")}</Label>
                   <Input type="number" min={1} value={qonaq} onChange={(e) => setQonaq(e.target.value)} />
                 </div>
                 <div>
-                  <Label>Otaq sayı</Label>
+                  <Label>{m("Otaq sayı")}</Label>
                   <Input type="number" min={1} value={otaq} onChange={(e) => setOtaq(e.target.value)} />
                 </div>
               </div>
@@ -241,7 +243,7 @@ const EviniYerleshdir = () => {
               disabled={yuklenir}
               className="w-full bg-gradient-warm text-primary-foreground hover:shadow-gold"
             >
-              {yuklenir ? "Göndərilir..." : "Elanı göndər"}
+              {yuklenir ? m("Göndərilir...") : m("Elanı göndər")}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </form>

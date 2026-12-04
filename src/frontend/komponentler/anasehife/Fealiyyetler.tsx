@@ -2,9 +2,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
+import { useMetn } from "@/frontend/dil/metn";
 
 export const Fealiyyetler = () => {
   const { t } = useTranslation();
+  const { m } = useMetn();
   const [aktiv, setAktiv] = useState(0);
 
   return (
@@ -32,7 +34,7 @@ export const Fealiyyetler = () => {
                 }`}
               >
                 <I className={`h-4 w-4 transition-transform duration-300 ${seciliMi ? "text-primary-foreground" : "text-primary"} group-hover:rotate-12`} />
-                <span className="font-medium text-sm">{it.ad}</span>
+                <span className="font-medium text-sm">{m(it.ad)}</span>
               </button>
             );
           })}
