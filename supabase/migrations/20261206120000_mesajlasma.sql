@@ -39,7 +39,9 @@ DROP POLICY IF EXISTS "Sohbet: qonaq baslayir" ON public.sohbetler;
 DROP POLICY IF EXISTS "Mesaj: istirakcilar gorur" ON public.mesajlar;
 DROP POLICY IF EXISTS "Mesaj: istirakcilar yazir" ON public.mesajlar;
 DROP POLICY IF EXISTS "Mesaj: oxundu qeydi" ON public.mesajlar;
-CREATE POLICY "Sohbet: istirakcilar gorur" ON public.sohbetler FOR SELECT USING (sohbet_istirakcisi(id));
+-- Diqqət: sohbet_istirakcisi(id) burada işlənmir, yeni yaradılan söhbəti görmür
+CREATE POLICY "Sohbet: istirakcilar gorur" ON public.sohbetler FOR SELECT
+  USING (auth.uid() = qonaq_id OR auth.uid() = elan_sahibi(elan_id));
 CREATE POLICY "Sohbet: qonaq baslayir" ON public.sohbetler FOR INSERT
   WITH CHECK (auth.uid() = qonaq_id AND auth.uid() <> elan_sahibi(elan_id));
 CREATE POLICY "Mesaj: istirakcilar gorur" ON public.mesajlar FOR SELECT USING (sohbet_istirakcisi(sohbet_id));

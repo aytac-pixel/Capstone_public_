@@ -28,6 +28,7 @@ const AUTH_XETALARI: [RegExp, string][] = [
   [/unable to validate email|invalid email/i, "Düzgün email daxil edin"],
   [/failed to fetch|network/i, "Serverə qoşulmaq olmadı. İnternet bağlantısını yoxlayın."],
   [/exclusion|excl/i, "Bu tarixlər artıq tutulub."],
+  [/row-level security|permission denied/i, "Bu əməliyyat alınmadı. Səhifəni yeniləyib yenidən daxil olun, problem qalsa bizə yazın."],
 ];
 
 const doldur = (metn: string, d?: Deyisenler) =>
