@@ -26,7 +26,7 @@ import { useElan, useSessiya, useReyler, rezervasiyaEt, sohbetAc, evSahibiTelefo
 import { SikayetDuymesi } from "@/frontend/komponentler/forma/SikayetDuymesi";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
 import { toast } from "sonner";
-import { useMetn } from "@/frontend/dil/metn";
+import { serverXetasi, useMetn } from "@/frontend/dil/metn";
 
 // İmkan adı → ikon uyğunlaşdırması
 const IKONLAR: Record<string, typeof Wifi> = {
@@ -109,7 +109,7 @@ const ElanDetal = () => {
       return navigate("/mesajlar");
     }
     try { navigate(`/mesajlar?s=${await sohbetAc(elan.id, istifadeci.id)}`); }
-    catch (e) { toast.error(m((e as Error).message)); }
+    catch (e) { toast.error(serverXetasi((e as Error).message)); }
   };
   const gece = giris && cixis
     ? Math.max(1, Math.round((+new Date(cixis) - +new Date(giris)) / 86400000))

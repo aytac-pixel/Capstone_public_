@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Sehife } from "@/frontend/komponentler/maket/Sehife";
 import { SikayetDuymesi } from "@/frontend/komponentler/forma/SikayetDuymesi";
 import { useSessiya, useSohbetler, useMesajlar, type Sohbet } from "@/backend/api";
-import { useMetn, yerliKod } from "@/frontend/dil/metn";
+import { serverXetasi, useMetn, yerliKod } from "@/frontend/dil/metn";
 
 const basHerf = (ad: string | null) => (ad?.trim()?.[0] ?? "?").toLocaleUpperCase("az-AZ");
 
@@ -48,7 +48,7 @@ const Mesajlar = () => {
     if (!t || !istifadeci || gonderilir) return;
     setGonderilir(true);
     try { await gonder(istifadeci.id, t); setMetn(""); }
-    catch (x) { toast.error(m((x as Error).message)); }
+    catch (x) { toast.error(serverXetasi((x as Error).message)); }
     finally { setGonderilir(false); }
   };
 
