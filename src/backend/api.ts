@@ -234,18 +234,68 @@ export async function sohbetAc(elanId: string, qonaqId: string) {
   return movcud?.id ?? bax(await supabase.from("sohbetler").insert({ elan_id: elanId, qonaq_id: qonaqId }).select("id").single()).id;
 }
 
+type SohbetSetri = Cedvel<"sohbetler"> & {
+  elan: Pick<Elan, "baslq" | "slug" | "sahib_id" | "ev_sahibi" | "sekiller"> | null;
+  mesajlar: Pick<Mesaj, "metn" | "gonderilme_tarixi" | "gonderen_id" | "oxunma_tarixi">[];
+};
+export type Sohbet = SohbetSetri & {
+  menimElanim: boolean;          // mən ev sahibiyəm
+  qarsiTerefAdi: string | null;  // qarşı tərəfin adı (bilinmirsə null)
+  sonMesaj: SohbetSetri["mesajlar"][number] | null;
+  oxunmamis: number;
+};
+
+// Söhbət siyahısı: hər söhbət üçün son mesaj, oxunmamış sayı və qarşı tərəfin adı
 export function useSohbetler(istifadeciId?: string) {
   const q = useQuery({
     queryKey: ["sohbetler", istifadeciId],
     enabled: !!istifadeciId,
-    queryFn: async () => bax(await supabase.from("sohbetler").select("*, elan:elanlar(baslq, slug, sahib_id)")
-      .order("yaradilma_tarixi", { ascending: false })) as unknown as
-      (Cedvel<"sohbetler"> & { elan: Pick<Elan, "baslq" | "slug" | "sahib_id"> | null })[],
+    refetchInterval: 15000,
+    queryFn: async (): Promise<Sohbet[]> => {
+      const setirler = bax(await supabase.from("sohbetler")
+        .select("*, elan:elanlar(baslq, slug, sahib_id, ev_sahibi, sekiller), mesajlar(metn, gonderilme_tarixi, gonderen_id, oxunma_tarixi)")
+      ) as unknown as SohbetSetri[];
+      // Adlar üçün SQL funksiyası (mesajlasma.sql); yoxdursa adsız davam edirik
+      const adlar = new Map<string, { qonaq_adi: string | null; ev_sahibi_adi: string | null }>();
+      const { data } = await supabase.rpc("sohbet_adlari" as never);
+      for (const r of (data as { sohbet_id: string; qonaq_adi: string | null; ev_sahibi_adi: string | null }[] | null) ?? []) adlar.set(r.sohbet_id, r);
+      return setirler.map((s) => {
+        const menimElanim = s.elan?.sahib_id === istifadeciId;
+        const siralanmis = [...(s.mesajlar ?? [])].sort((a, b) => a.gonderilme_tarixi.localeCompare(b.gonderilme_tarixi));
+        const ad = adlar.get(s.id);
+        return {
+          ...s,
+          elan: s.elan ? { ...s.elan, sekiller: (s.elan.sekiller ?? []).map(sekilHelli) } : null,
+          menimElanim,
+          qarsiTerefAdi: menimElanim ? ad?.qonaq_adi ?? null : ad?.ev_sahibi_adi ?? s.elan?.ev_sahibi ?? null,
+          sonMesaj: siralanmis.at(-1) ?? null,
+          oxunmamis: siralanmis.filter((m) => m.gonderen_id !== istifadeciId && !m.oxunma_tarixi).length,
+        };
+      })
+        // Ev sahibi boş söhbəti görmür (qonaq hələ heç nə yazmayıb)
+        .filter((s) => !s.menimElanim || s.sonMesaj)
+        .sort((a, b) => (b.sonMesaj?.gonderilme_tarixi ?? b.yaradilma_tarixi).localeCompare(a.sonMesaj?.gonderilme_tarixi ?? a.yaradilma_tarixi));
+    },
   });
   return { sohbetler: q.data ?? [], yuklenir: q.isLoading };
 }
 
-export function useMesajlar(sohbetId?: string) {
+// Bütün söhbətlərdə oxunmamış mesaj sayı (menyu və profil üçün)
+export function useOxunmamisMesajlar(istifadeciId?: string) {
+  const q = useQuery({
+    queryKey: ["mesajlar", "oxunmamis", istifadeciId],
+    enabled: !!istifadeciId,
+    refetchInterval: 30000,
+    queryFn: async () => {
+      const { count, error } = await supabase.from("mesajlar").select("id", { count: "exact", head: true })
+        .neq("gonderen_id", istifadeciId!).is("oxunma_tarixi", null);
+      return error ? 0 : count ?? 0;
+    },
+  });
+  return q.data ?? 0;
+}
+
+export function useMesajlar(sohbetId?: string, istifadeciId?: string) {
   const yenile = useYenile();
   const q = useQuery({
     queryKey: ["mesajlar", sohbetId],
@@ -255,9 +305,17 @@ export function useMesajlar(sohbetId?: string) {
   });
   const gonder = async (gonderenId: string, metn: string) => {
     bax(await supabase.from("mesajlar").insert({ sohbet_id: sohbetId!, gonderen_id: gonderenId, metn }));
-    yenile("mesajlar");
+    yenile("mesajlar", "sohbetler");
   };
-  return { mesajlar: q.data ?? [], gonder };
+  // Açıq söhbətdə qarşı tərəfin mesajları oxundu sayılır
+  const oxunmamisVar = (q.data ?? []).some((x) => x.gonderen_id !== istifadeciId && !x.oxunma_tarixi);
+  useEffect(() => {
+    if (!sohbetId || !istifadeciId || !oxunmamisVar) return;
+    supabase.from("mesajlar").update({ oxunma_tarixi: new Date().toISOString() })
+      .eq("sohbet_id", sohbetId).neq("gonderen_id", istifadeciId).is("oxunma_tarixi", null)
+      .then(({ error }) => { if (!error) yenile("mesajlar", "sohbetler"); });
+  }, [sohbetId, istifadeciId, oxunmamisVar]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { mesajlar: q.data ?? [], gonder, yuklenir: q.isLoading };
 }
 
 // ===== Bildirişlər (BR-27) =====

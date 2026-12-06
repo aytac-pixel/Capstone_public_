@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LogOut, User, Mail, Lock, Save, KeyRound, X, ArrowLeft } from "lucide-react";
+import { LogOut, User, Mail, Lock, Save, KeyRound, X, ArrowLeft, MessageCircle, ChevronRight } from "lucide-react";
 import { YuxariPanel } from "@/frontend/komponentler/maket/YuxariPanel";
 import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { supabase } from "@/backend/supabase";
-import { useSessiya } from "@/backend/api";
+import { useSessiya, useOxunmamisMesajlar } from "@/backend/api";
 import {
   parolDeyisSxemi,
   profilSxemi,
@@ -30,6 +30,7 @@ const Profil = () => {
   const { istifadeci, profil, yuklenir, setProfil } = useSessiya();
   const [redakteRejimi, setRedakteRejimi] = useState(false);
   const [parolPaneli, setParolPaneli] = useState(false);
+  const yeniMesaj = useOxunmamisMesajlar(istifadeci?.id);
 
   // Daxil olmayıbsa giriş səhifəsinə at.
   useEffect(() => {
@@ -131,6 +132,26 @@ const Profil = () => {
               </p>
             </div>
           </div>
+
+          {/* Mesajlar */}
+          <Link to="/mesajlar"
+            className="group flex items-center gap-4 bg-card rounded-2xl p-5 ring-1 ring-border shadow-soft mb-6 hover:ring-primary/50 transition-colors">
+            <div className="relative h-12 w-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+              <MessageCircle className="h-6 w-6" />
+              {yeniMesaj > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1.5 rounded-full bg-destructive text-destructive-foreground text-[11px] font-semibold flex items-center justify-center ring-2 ring-card">
+                  {yeniMesaj > 99 ? "99+" : yeniMesaj}
+                </span>
+              )}
+            </div>
+            <div className="flex-1">
+              <h2 className="text-xl font-semibold text-foreground">{m("Mesajlar")}</h2>
+              <p className="text-sm text-muted-foreground">
+                {yeniMesaj > 0 ? `${yeniMesaj} ${m("yeni mesaj")}` : m("Ev sahibləri və qonaqlarla yazışmalarınız")}
+              </p>
+            </div>
+            <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+          </Link>
 
           {/* Profil məlumatları kartı */}
           <div className="bg-card rounded-2xl p-6 ring-1 ring-border shadow-soft mb-6">

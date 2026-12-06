@@ -104,7 +104,10 @@ const ElanDetal = () => {
   };
   const mesaj = async () => {
     if (!istifadeci) return navigate(`/giris?redirect=/elan/${elan.slug}`);
-    if (istifadeci.id === elan.sahib_id) return navigate("/mesajlar");
+    if (istifadeci.id === elan.sahib_id) {
+      toast.info(m("Bu sizin öz elanınızdır. Qonaqların yazdığı mesajlar \"Mesajlar\" bölməsində görünəcək."));
+      return navigate("/mesajlar");
+    }
     try { navigate(`/mesajlar?s=${await sohbetAc(elan.id, istifadeci.id)}`); }
     catch (e) { toast.error(m((e as Error).message)); }
   };
@@ -308,9 +311,9 @@ const ElanDetal = () => {
                     <Phone className="h-3 w-3 mr-1" />
                     {m("Zəng")}
                   </Button>
-                  <Button variant="outline" size="sm" className="rounded-full" onClick={mesaj}>
+                  <Button size="sm" className="rounded-full" onClick={mesaj}>
                     <MessageCircle className="h-3 w-3 mr-1" />
-                    {m("Mesaj")}
+                    {m("Ev sahibinə yaz")}
                   </Button>
                   <SikayetDuymesi hedef={{ elan_id: elan.id }} metn={m("Elana şikayət")} />
                 </div>
