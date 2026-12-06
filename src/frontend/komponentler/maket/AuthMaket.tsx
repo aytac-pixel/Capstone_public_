@@ -5,7 +5,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Mountain } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { KendimLogo } from "./KendimLogo";
 import xinaliqDag from "@/frontend/medialar/banner/xinaliq-mountains.jpg";
 import { useMetn } from "@/frontend/dil/metn";
 
@@ -57,8 +58,7 @@ export const AuthMaket = ({
             {t("auth.back")}
           </Link>
           <Link to="/" className="inline-flex items-center gap-2 text-foreground">
-            <Mountain className="h-5 w-5 text-gold" />
-            <span className="text-lg font-semibold">Kəndim</span>
+            <KendimLogo olcu="kicik" />
           </Link>
         </div>
 
