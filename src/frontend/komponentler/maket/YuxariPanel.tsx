@@ -12,7 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { useSessiya, useBildirisler } from "@/backend/api";
+import { useSessiya, useBildirisler, useOxunmamisMesajlar } from "@/backend/api";
 import { useMetn } from "@/frontend/dil/metn";
 
 export const YuxariPanel = () => {
@@ -20,10 +20,11 @@ export const YuxariPanel = () => {
   const { m } = useMetn();
   const { istifadeci, profil, admindir } = useSessiya();
   const { oxunmamis } = useBildirisler(istifadeci?.id);
-  const hesabLinkleri = [
+  const yeniMesaj = useOxunmamisMesajlar(istifadeci?.id);
+  const hesabLinkleri: { to: string; ad: string; say?: number }[] = [
     { to: "/elanlarim", ad: m("Elanlarım") },
     { to: "/rezervasiyalar", ad: m("Rezervasiyalarım") },
-    { to: "/mesajlar", ad: m("Mesajlar") },
+    { to: "/mesajlar", ad: m("Mesajlar"), say: yeniMesaj },
     { to: "/bildirisler", ad: oxunmamis ? `${m("Bildirişlər")} (${oxunmamis})` : m("Bildirişlər") },
     { to: "/sevimliler", ad: m("Sevimlilər") },
     { to: "/profil", ad: m("Profil") },
@@ -100,9 +101,10 @@ export const YuxariPanel = () => {
               <DropdownMenuTrigger asChild>
                 <button
                   aria-label={m("Profil")}
-                  className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full font-semibold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+                  className="relative hidden sm:flex h-10 w-10 items-center justify-center rounded-full font-semibold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   {basHerfleri}
+                  {yeniMesaj > 0 && <SayNisani say={yeniMesaj} className="absolute -top-1 -right-1 ring-2 ring-background bg-destructive text-destructive-foreground" />}
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
@@ -112,7 +114,10 @@ export const YuxariPanel = () => {
                 <DropdownMenuSeparator />
                 {hesabLinkleri.map((l) => (
                   <DropdownMenuItem key={l.to} asChild>
-                    <Link to={l.to} className="cursor-pointer">{l.ad}</Link>
+                    <Link to={l.to} className="cursor-pointer flex items-center justify-between">
+                      {l.ad}
+                      {!!l.say && <SayNisani say={l.say} />}
+                    </Link>
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -130,10 +135,11 @@ export const YuxariPanel = () => {
           {/* Mobile menu toggle */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden p-2 rounded-lg text-foreground hover:bg-muted transition-colors"
+            className="relative md:hidden p-2 rounded-lg text-foreground hover:bg-muted transition-colors"
             aria-label={m("Menyu")}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {!open && yeniMesaj > 0 && <span className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-destructive" />}
           </button>
         </div>
       </div>
@@ -158,8 +164,9 @@ export const YuxariPanel = () => {
               </Link>
             ))}
             {istifadeci && hesabLinkleri.map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2 text-foreground/80 hover:text-primary text-sm">
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2 text-foreground/80 hover:text-primary text-sm flex items-center gap-2">
                 {l.ad}
+                {!!l.say && <SayNisani say={l.say} />}
               </Link>
             ))}
             {istifadeci ? (
@@ -185,3 +192,10 @@ export const YuxariPanel = () => {
     </header>
   );
 };
+
+// Oxunmamış mesaj sayı nişanı
+const SayNisani = ({ say, className = "bg-primary text-primary-foreground" }: { say: number; className?: string }) => (
+  <span className={`min-w-5 h-5 px-1.5 rounded-full text-[11px] font-semibold flex items-center justify-center ${className}`}>
+    {say > 99 ? "99+" : say}
+  </span>
+);
