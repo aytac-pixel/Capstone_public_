@@ -1,4 +1,4 @@
-// Birinci 3D Səhifə — açılışdakı immersive Hero ekran.
+// Birinci Səhifə — açılışdakı Hero ekran (animasiyalı SVG kənd səhnəsi, şəkil yoxdur).
 // Editlər:
 //  - "Kəndim" yazısı bir az yuxarıda
 //  - Alt ağ yazı silindi
@@ -7,12 +7,11 @@
 //  - Şəklin üstündə tünd örtük: "Kəndim" ağ və aydın oxunur
 //  - Yazının altında əsas göstəricilər: kənd, region, reytinq, qonaq
 
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, MapPin, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Sehne3D } from "./Sehne3D";
-import kendDag from "@/frontend/medialar/banner/kend-dag.jpg";
+import { KendSehnesi } from "./KendSehnesi";
 import { useElanlar } from "@/backend/api";
 import { useMetn } from "@/frontend/dil/metn";
 
@@ -25,17 +24,6 @@ const GOSTERICILER = [
   { reqem: "4.9", acar: "rating", ulduz: true },
   { reqem: "2 400+", acar: "guests" },
 ];
-
-// 3D səhnə yüklənmədikdə (məs. bulud teksturu açılmasa) bütün səhifə ağ qalmasın.
-class SehneQoruyucu extends Component<{ children: ReactNode }, { xeta: boolean }> {
-  state = { xeta: false };
-  static getDerivedStateFromError() {
-    return { xeta: true };
-  }
-  render() {
-    return this.state.xeta ? null : this.props.children;
-  }
-}
 
 export const Birinci3DSehife = () => {
   const { t } = useTranslation();
@@ -76,72 +64,73 @@ export const Birinci3DSehife = () => {
   };
 
   return (
-    <section
-      className="relative w-full h-screen overflow-hidden bg-cover bg-center"
-      // 3D səhnə yüklənməsə də şəkil görünsün
-      style={{ backgroundImage: `url(${kendDag})` }}
-    >
-      {/* 3D arxa plan */}
-      <div className="absolute inset-0">
-        <SehneQoruyucu>
-          <Sehne3D />
-        </SehneQoruyucu>
-      </div>
-
-      {/* Tünd örtük — yazı fonla qarışmasın */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(10,25,18,0.35) 0%, rgba(10,25,18,0.55) 45%, rgba(10,25,18,0.7) 100%)",
-        }}
-      />
-
+    <section className="relative w-full h-screen min-h-[640px] overflow-hidden bg-[#f6f2e8]">
+      {/* Animasiyalı kənd səhnəsi (şəkil yoxdur) */}
+      <KendSehnesi />
 
       {/* "Kəndim" yazısı — mərkəzdə */}
       <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 pb-48 md:pb-56">
-        <h1
-          className="font-semibold text-white select-none"
-          style={{
-            perspective: "800px",
-            transformStyle: "preserve-3d",
-            textShadow: "0 4px 24px rgba(0,0,0,0.45)",
-          }}
-        >
-          <span className="flex items-end gap-0.5 md:gap-1 text-7xl md:text-9xl tracking-tight">
+        <h1 className="relative select-none text-center" style={{ perspective: "800px" }}>
+          <span className="sr-only">Kəndim</span>
+          <span
+            aria-hidden="true"
+            className="flex items-end justify-center gap-0.5 md:gap-1 text-[4.5rem] leading-[1.05] sm:text-8xl md:text-[9.5rem] font-extrabold tracking-[-0.04em]"
+          >
             {HERFLER.map((h, i) => (
               <span
                 key={i}
-                className="inline-block transition-all duration-700 ease-out"
+                className="kendim-herf inline-block bg-gradient-to-b from-[hsl(150_40%_34%)] to-[hsl(154_50%_17%)] bg-clip-text text-transparent transition-all duration-700 ease-out"
                 style={{
-                  transform: hazir
-                    ? "translateY(0) translateZ(0) scale(1)"
-                    : "translateY(80px) translateZ(-200px) scale(0.4)",
+                  transform: hazir ? "translateY(0) scale(1)" : "translateY(60px) scale(0.6)",
                   opacity: hazir ? 1 : 0,
-                  transitionDelay: `${i * 130}ms`,
+                  transitionDelay: `${i * 110}ms`,
                 }}
               >
                 {h}
               </span>
             ))}
           </span>
+          {/* Əl ilə çəkilmiş kimi xətt — bir dəfə çəkilir */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 24"
+            className="mx-auto -mt-1 md:-mt-2 h-4 md:h-6 w-[68%]"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M6 16 C 90 4, 190 4, 260 10 S 370 18, 394 8"
+              fill="none"
+              stroke="hsl(148 42% 42%)"
+              strokeWidth="6"
+              strokeLinecap="round"
+              pathLength={1}
+              className="kendim-xett"
+              style={{ strokeDasharray: 1, strokeDashoffset: hazir ? 0 : 1 }}
+            />
+          </svg>
+          <span
+            className="mt-3 md:mt-4 block text-xs md:text-sm font-semibold uppercase tracking-[0.35em] text-[hsl(152_35%_28%)] transition-opacity duration-700"
+            style={{ opacity: hazir ? 1 : 0, transitionDelay: "800ms" }}
+          >
+            {m("Azərbaycanın kəndləri")}
+          </span>
         </h1>
 
         {/* Əsas göstəricilər — reytinq birbaşa ilk ekranda */}
         <dl
-          className="mt-6 md:mt-8 grid grid-cols-2 md:flex md:items-stretch gap-3 md:gap-0 rounded-2xl bg-black/30 ring-1 ring-white/20 backdrop-blur-sm px-4 py-4 md:px-2 md:py-5 text-white transition-opacity duration-700"
+          className="mt-6 md:mt-8 grid grid-cols-2 md:flex md:items-stretch gap-3 md:gap-0 rounded-2xl bg-white/75 ring-1 ring-[hsl(150_30%_40%/0.15)] shadow-[0_12px_40px_-16px_hsl(152_40%_20%/0.35)] backdrop-blur-md px-4 py-4 md:px-2 md:py-5 text-[hsl(152_45%_20%)] transition-opacity duration-700"
           style={{ opacity: hazir ? 1 : 0, transitionDelay: "900ms" }}
         >
           {GOSTERICILER.map(({ reqem, acar, ulduz }, i) => (
             <div
               key={acar}
-              className={`flex flex-col items-center md:px-8 ${i > 0 ? "md:border-l md:border-white/25" : ""}`}
+              className={`flex flex-col items-center md:px-8 ${i > 0 ? "md:border-l md:border-[hsl(150_30%_40%/0.18)]" : ""}`}
             >
-              <dt className="order-2 mt-1 text-sm md:text-base tracking-wide text-white/85">
+              <dt className="order-2 mt-1 text-sm md:text-base tracking-wide text-[hsl(150_15%_30%)]">
                 {t(`hero.stats.${acar}`)}
               </dt>
               <dd className="order-1 inline-flex items-center gap-1.5 text-3xl md:text-4xl font-semibold leading-none">
-                {ulduz && <Star className="h-6 w-6 md:h-7 md:w-7 fill-current text-white" aria-hidden="true" />}
+                {ulduz && <Star className="h-6 w-6 md:h-7 md:w-7 fill-current text-[hsl(148_42%_40%)]" aria-hidden="true" />}
                 {reqem}
               </dd>
             </div>
@@ -221,6 +210,11 @@ export const Birinci3DSehife = () => {
       </div>
 
       <style>{`
+        .kendim-herf { filter: drop-shadow(0 6px 18px rgba(255,255,255,0.7)); }
+        .kendim-xett { transition: stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) 900ms; }
+        @media (prefers-reduced-motion: reduce) {
+          .kendim-herf, .kendim-xett { transition: none !important; }
+        }
         .mask-fade {
           mask-image: linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%);
           -webkit-mask-image: linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%);
