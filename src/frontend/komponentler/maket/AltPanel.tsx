@@ -1,7 +1,7 @@
 // Səhifənin alt paneli (footer).
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { KendimLogo } from "./KendimLogo";
+import { Mountain } from "lucide-react";
 
 const basliq = "text-sm font-semibold uppercase tracking-wider mb-4 text-white";
 const link = "hover:text-white transition-colors";
@@ -15,7 +15,8 @@ export const AltPanel = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div>
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <KendimLogo tonu="tund" />
+              <Mountain className="h-6 w-6" />
+              <span className="text-xl font-semibold">Kəndim</span>
             </Link>
             <p className="text-white/60 text-sm leading-relaxed">{t("footer.tagline")}</p>
           </div>
