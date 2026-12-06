@@ -2,8 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink as RNavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Menu, X, LogOut } from "lucide-react";
-import { KendimLogo } from "./KendimLogo";
+import { Mountain, Menu, X, LogOut } from "lucide-react";
 import { DilSecici } from "./DilSecici";
 import { Button } from "@/components/ui/button";
 import {
@@ -65,7 +64,10 @@ export const YuxariPanel = () => {
       <div className="container mx-auto px-6 flex items-center justify-between">
         {/* ── Logo ── */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <KendimLogo />
+          <Mountain className="h-6 w-6 text-primary" />
+          <span className="text-xl font-semibold tracking-tight text-primary">
+            Kəndim
+          </span>
         </Link>
 
         {/* ── Desktop Nav ── */}
