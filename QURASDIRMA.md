@@ -44,10 +44,22 @@ npm run lint
 | `supabase/kendim_tam_sxem.sql` | Boş, yeni Supabase layihəsi üçün: bütün cədvəllər, RLS, trigger-lər (BR-01..BR-30) bir faylda. |
 | `supabase/migrations/20261206120000_mesajlasma.sql` | Tam sxemdən sonra: mesajlaşma (oxunmamış mesajlar, `sohbet_adlari()`). Təkrar işə salmaq olar. |
 | `supabase/migrations/20261206220000_mesajlasma_duzelis.sql` | Ondan sonra: söhbət açılarkən RLS xətasının düzəlişi. |
+| `supabase/migrations/20261217120000_elan_redakte_odenis_kodu.sql` | Ondan sonra: elan redaktəsi, otaqlar (növ + m²), giriş günü yoxlaması, kodla ödəniş, qarşılıqlı reytinq. Təkrar işə salmaq olar. |
 | `supabase/seed/demo_elanlar.sql` | İstəyə görə: 5 demo elan (Şəki, Qəbələ, Lahıc, Xınalıq, Quba). Sahibi bazadakı ilk qeydiyyatlı istifadəçidir, ona görə əvvəlcə saytda qeydiyyatdan keç. |
 
 Hazırkı layihədə bunların hamısı artıq işə salınıb; yeni kompüterdə bazaya heç nə etmək lazım deyil.
 `supabase/migrations/` qovluğu dəyişikliklərin tarixçəsidir, `kendim_tam_sxem.sql` isə onların (mesajlaşmadan əvvəlki) birləşməsidir.
+
+### Ödəniş kodu email-i (Edge Function)
+
+Qonaq evi yoxlayanda ev sahibinə 6 rəqəmli kod gedir. Email üçün `supabase/functions/odenis-kodu-email/index.ts`:
+
+1. Supabase → Edge Functions → Deploy a new function → adı `odenis-kodu-email`, faylın məzmununu yapışdır.
+2. [resend.com](https://resend.com)-da pulsuz hesab aç, API açarı al.
+3. Supabase → Edge Functions → Secrets: `RESEND_API_KEY` = açar (istəyə görə `EMAIL_FROM`).
+
+Funksiya qurulmayıbsa və ya email getmirsə, kod ev sahibinə saytdakı **Bildirişlər** bölməsində göstərilir, axın dayanmır.
+Qeyd: Resend-in test göndəricisi (`onboarding@resend.dev`) yalnız Resend hesabının öz email-inə göndərir; hamıya getməsi üçün Resend-də öz domenini təsdiqlə.
 
 ## 6. Deploy
 
@@ -55,7 +67,7 @@ Hazırkı layihədə bunların hamısı artıq işə salınıb; yeni kompüterd�
 https://aytac-pixel.github.io/Capstone_public_/ ünvanına çıxır. Əl ilə heç nə etmək lazım deyil;
 nəticəni repoda **Actions** bölməsində görmək olar.
 
-İş qaydası: yeni branch → dəyişiklik → Pull Request → `main`-ə merge.
+İş qaydası: dəyişikliklər birbaşa `main`-ə push olunur.
 
 ## 7. Kodun quruluşu (qısa)
 

@@ -118,11 +118,25 @@ export const slugla = (m: string) =>
 
 // BR-09: elan admin təsdiqi olmadan dərhal dərc olunur
 export type YeniElan = Pick<Elan, "baslq" | "tesvir" | "region" | "rayon" | "tip" | "qiymet" | "qonaq" | "yatag"
-  | "unvan" | "xidmetler" | "sekiller" | "ev_sahibi">;
+  | "unvan" | "xidmetler" | "sekiller" | "ev_sahibi" | "metr"> & { otaqlar: Otaq[] };
+
+// Evin otaqları: növü və sahəsi (m²)
+export type Otaq = { nov: string; kvadrat: number };
+export const OTAQ_NOVLERI = ["Yataq otağı", "Uşaq otağı", "Böyük otaq (qonaq otağı)", "Mətbəx", "Vanna otağı",
+  "Tualet", "Eyvan / veranda", "Zal", "Digər"];
+export const otaqlariOxu = (e: Pick<Elan, "otaqlar">): Otaq[] =>
+  Array.isArray(e.otaqlar) ? (e.otaqlar as unknown as Otaq[]).filter((o) => o && typeof o.nov === "string") : [];
 export async function elanYarat(sahibId: string, e: YeniElan) {
   return bax(await supabase.from("elanlar").insert({
     ...e, sahib_id: sahibId, region_slug: slugla(e.rayon), slug: `${slugla(e.baslq)}-${Date.now().toString(36)}`,
   }).select("slug").single());
+}
+
+// Elanın redaktəsi (yalnız sahibi; reytinq və s. serverdə qorunur)
+export async function elanYenile(id: string, e: YeniElan) {
+  return bax(await supabase.from("elanlar").update({
+    ...e, region_slug: slugla(e.rayon),
+  }).eq("id", id).select("slug").single());
 }
 
 export async function elanStatus(id: string, status: "aktiv" | "gizli" | "silinib") {
@@ -185,7 +199,7 @@ export function useRezervasiyalar(istifadeciId?: string) {
       status === "ode"
         ? bax(await supabase.rpc("rezervasiyani_ode", { _rez: id }))
         : bax(await supabase.from("rezervasiyalar").update({ status }).eq("id", id)),
-    onSettled: () => yenile("rezervasiyalar", "bildirisler"),
+    onSettled: () => yenile("rezervasiyalar", "bildirisler", "istifadeci-reytinqi"),
   });
   const hamisi = q.data ?? [];
   return {
@@ -203,6 +217,50 @@ export async function evSahibiTelefonu(elanId: string) {
 export async function odenisHesabiYaz(istifadeciId: string, hesab_sahibi: string, hesab_nomresi: string) {
   bax(await supabase.from("odenis_hesablari").update({ aktivdir: false }).eq("istifadeci_id", istifadeciId));
   return bax(await supabase.from("odenis_hesablari").insert({ istifadeci_id: istifadeciId, hesab_sahibi, hesab_nomresi }));
+}
+
+export function useAktivHesab(istifadeciId?: string) {
+  const q = useQuery({
+    queryKey: ["hesab", istifadeciId],
+    enabled: !!istifadeciId,
+    queryFn: async () => bax(await supabase.from("odenis_hesablari").select("hesab_sahibi, hesab_nomresi")
+      .eq("istifadeci_id", istifadeciId!).eq("aktivdir", true).maybeSingle()),
+  });
+  return { hesab: q.data ?? null, yuklenir: q.isLoading };
+}
+
+// ===== Giriş günü yoxlaması və kodla ödəniş =====
+// Qonaq evi yoxlayır: "tam" (hər şey qaydasındadır) və ya "yari" (səbəblə).
+// Kod ev sahibinin email-inə Edge Function ilə gedir; email işləməsə saytda bildirişlə çatdırılır.
+export async function qonaqCavabi(rez: string, netice: "tam" | "yari", sebeb?: string) {
+  bax(await supabase.rpc("qonaq_cavabi", { _rez: rez, _netice: netice, _sebeb: sebeb ?? undefined }));
+  const { data, error } = await supabase.functions.invoke("odenis-kodu-email", { body: { rezervasiya_id: rez } });
+  if (error || !data || data.xeta) {
+    await supabase.rpc("odenis_kodu_gonderildi", { _rez: rez, _email_ile: false });
+    return { email: false };
+  }
+  return { email: !!data.email };
+}
+
+export async function odenisKodunuTesdiqle(rez: string, kod: string) {
+  return bax(await supabase.rpc("odenis_kodunu_tesdiqle", { _rez: rez, _kod: kod }));
+}
+
+// ===== Qarşılıqlı qiymətləndirmə (qonaq ↔ ev sahibi) =====
+export async function qarsiTerefiQiymetlendir(rez: string, ulduz: number, serh: string) {
+  return bax(await supabase.rpc("qarsi_terefi_qiymetlendir", { _rez: rez, _ulduz: ulduz, _serh: serh }));
+}
+
+export function useIstifadeciReytinqi(id?: string | null) {
+  const q = useQuery({
+    queryKey: ["istifadeci-reytinqi", id],
+    enabled: !!id,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("istifadeci_reytinqi", { _id: id! });
+      return error ? null : (data?.[0] ?? null);
+    },
+  });
+  return q.data ?? null;
 }
 
 // ===== Rəylər (BR-21) =====

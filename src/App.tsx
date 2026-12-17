@@ -50,6 +50,7 @@ const App = () => (
           <Route path="/regionlar" element={<Navigate to="/" replace />} />
           <Route path="/regionlar/:slug" element={<RegionDetal />} />
           <Route path="/elan/:id" element={<ElanDetal />} />
+          <Route path="/elan/:slug/redakte" element={<EviniYerleshdir />} />
           <Route path="/hekayeler" element={<Navigate to="/missiyamiz#hekayeler" replace />} />
           <Route path="/sevimliler" element={<Sevimliler />} />
           <Route path="/faq" element={<Faq />} />

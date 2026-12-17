@@ -112,6 +112,7 @@ export type Database = {
           id: string
           imkanlar: string[]
           metr: number
+          otaqlar: Json
           qiymet: number
           qonaq: number
           rayon: string
@@ -142,6 +143,7 @@ export type Database = {
           id?: string
           imkanlar?: string[]
           metr?: number
+          otaqlar?: Json
           qiymet?: number
           qonaq?: number
           rayon: string
@@ -172,6 +174,7 @@ export type Database = {
           id?: string
           imkanlar?: string[]
           metr?: number
+          otaqlar?: Json
           qiymet?: number
           qonaq?: number
           rayon?: string
@@ -682,6 +685,11 @@ export type Database = {
           sahib_id: string | null
           status: string | null
           yaradilma_tarixi: string | null
+          qonaq_cavabi: string | null
+          qonaq_sebebi: string | null
+          kod_istifade_olunub: boolean | null
+          menim_qiymetim_var: boolean | null
+          qonaq_adi: string | null
         }
         Relationships: []
       }
@@ -694,6 +702,14 @@ export type Database = {
       rezervasiyalari_yenile: { Args: never; Returns: undefined }
       rezervasiyani_ode: { Args: { _rez: string }; Returns: undefined }
       sistemdir: { Args: never; Returns: boolean }
+      qonaq_cavabi: { Args: { _rez: string; _netice: string; _sebeb?: string }; Returns: undefined }
+      odenis_kodu_gonderildi: { Args: { _rez: string; _email_ile: boolean }; Returns: undefined }
+      odenis_kodunu_tesdiqle: { Args: { _rez: string; _kod: string }; Returns: string }
+      qarsi_terefi_qiymetlendir: { Args: { _rez: string; _ulduz: number; _serh?: string }; Returns: undefined }
+      istifadeci_reytinqi: {
+        Args: { _id: string }
+        Returns: { reyting: number; say: number; yari_odenis: number }[]
+      }
       sohbet_istirakcisi: { Args: { _s: string }; Returns: boolean }
     }
     Enums: {

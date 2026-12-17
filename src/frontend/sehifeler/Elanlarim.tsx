@@ -1,4 +1,4 @@
-// Elanlarım — ev sahibinin elanları: gizlət, sil, tarix bağla, ödəniş hesabı (BR-09, 10, 29)
+// Elanlarım — ev sahibinin elanları: redaktə et, gizlət, sil, tarix bağla, ödəniş hesabı (BR-09, 10, 29)
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
@@ -38,6 +38,7 @@ const Elanlarim = () => {
           <p className="text-sm text-muted-foreground">{e.region}, {e.rayon} · {e.qiymet} ₼ / {m("gecə")}</p>
         </div>
         <Nisan>{m(STATUS[e.status] ?? e.status)}</Nisan>
+        <Link to={`/elan/${e.slug}/redakte`}><Button variant="outline" size="sm">{m("Redaktə et")}</Button></Link>
         <Button variant="outline" size="sm" onClick={() => et(() => elanStatus(e.id, e.status === "aktiv" ? "gizli" : "aktiv"), "Yeniləndi")}>
           {e.status === "aktiv" ? m("Gizlət") : m("Dərc et")}
         </Button>

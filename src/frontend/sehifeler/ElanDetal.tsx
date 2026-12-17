@@ -22,7 +22,7 @@ import { AltPanel } from "@/frontend/komponentler/maket/AltPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useElan, useSessiya, useReyler, rezervasiyaEt, sohbetAc, evSahibiTelefonu } from "@/backend/api";
+import { useElan, useSessiya, useReyler, rezervasiyaEt, sohbetAc, evSahibiTelefonu, otaqlariOxu, useIstifadeciReytinqi } from "@/backend/api";
 import { SikayetDuymesi } from "@/frontend/komponentler/forma/SikayetDuymesi";
 import { XIDMETLER } from "@/backend/melumat/xidmetler";
 import { toast } from "sonner";
@@ -58,6 +58,7 @@ const ElanDetal = () => {
   const { elan, yuklenir } = useElan(id);
   const { istifadeci } = useSessiya();
   const { reyler } = useReyler(elan?.id);
+  const sahibReytinqi = useIstifadeciReytinqi(elan?.sahib_id);
   const [gonderilir, setGonderilir] = useState(false);
 
   const [giris, setGiris] = useState("");
@@ -175,6 +176,9 @@ const ElanDetal = () => {
                 <h1 className="text-3xl md:text-4xl font-semibold text-foreground">
                   {elan.baslq}
                 </h1>
+                {istifadeci?.id === elan.sahib_id && (
+                  <Link to={`/elan/${elan.slug}/redakte`} className="text-sm text-primary underline">{m("Elanı redaktə et")}</Link>
+                )}
                 <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-4 w-4" />
@@ -235,23 +239,28 @@ const ElanDetal = () => {
                 </div>
               </div>
 
-              {/* Otaqlar */}
+              {/* Otaqlar: elanda yazılıbsa növ və sahə ilə, yoxdursa köhnə görünüş */}
               <div className="border-t border-border mt-6 pt-6">
                 <h2 className="text-2xl mb-4">{m("Otaqlar")}</h2>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl ring-1 ring-border">
-                    <Bed className="h-5 w-5 text-primary" />
-                    <p className="font-medium mt-2">{m("Yataq otağı")}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {m("{{n}} yataq", { n: elan.yatag })}
-                    </p>
+                {otaqlariOxu(elan).length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {otaqlariOxu(elan).map((o, i) => (
+                      <div key={i} className="p-4 rounded-xl ring-1 ring-border">
+                        {/yataq|uşaq/i.test(o.nov) ? <Bed className="h-5 w-5 text-primary" /> : <HomeIcon className="h-5 w-5 text-primary" />}
+                        <p className="font-medium mt-2">{m(o.nov)}</p>
+                        <p className="text-sm text-muted-foreground">{o.kvadrat} m²</p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="p-4 rounded-xl ring-1 ring-border">
-                    <HomeIcon className="h-5 w-5 text-primary" />
-                    <p className="font-medium mt-2">{m("Vanna otağı")}</p>
-                    <p className="text-sm text-muted-foreground">{m("1 vanna")}</p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 rounded-xl ring-1 ring-border">
+                      <Bed className="h-5 w-5 text-primary" />
+                      <p className="font-medium mt-2">{m("Yataq otağı")}</p>
+                      <p className="text-sm text-muted-foreground">{m("{{n}} yataq", { n: elan.yatag })}</p>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Google Maps */}
@@ -305,7 +314,12 @@ const ElanDetal = () => {
                   </div>
                   <div className="flex-1">
                     <p className="font-medium">{elan.ev_sahibi}</p>
-                    <p className="text-xs text-muted-foreground">{m("Ev sahibi")}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {m("Ev sahibi")}
+                      {sahibReytinqi && sahibReytinqi.say > 0
+                        ? <> · <span className="text-gold">★</span> {sahibReytinqi.reyting} ({m("{{n}} qiymət", { n: sahibReytinqi.say })})</>
+                        : <> · {m("Hələ qiymətləndirilməyib")}</>}
+                    </p>
                   </div>
                   <Button variant="outline" size="sm" className="rounded-full" onClick={zeng}>
                     <Phone className="h-3 w-3 mr-1" />
