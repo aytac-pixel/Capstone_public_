@@ -1,0 +1,14 @@
+{
+  "name": "kendim-db-api-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kəndim: PostgreSQL bazasına qoşulan sadə REST API prototipi (parametrli sorğular / prepared statements)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}

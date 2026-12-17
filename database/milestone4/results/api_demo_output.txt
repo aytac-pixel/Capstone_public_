@@ -1,0 +1,26 @@
+$ curl -s 'http://localhost:3000/api/listings?region=Quba&guests=2'
+[
+  {"id":"2","title":"Qrızda daş ev","village":"Qrız","region":"Quba","price_per_night":"60.00","max_guests":4,"avg_rating":"4.00"},
+  {"id":"1","title":"Xınalıqda dağ evi","village":"Xınalıq","region":"Quba","price_per_night":"80.00","max_guests":6,"avg_rating":"5.00"}
+]
+
+$ curl -s "http://localhost:3000/api/listings?region=Quba'%20OR%20'1'='1"   # SQL injection cəhdi → boş nəticə
+[]
+
+$ curl -s 'http://localhost:3000/api/listings/5/price?check_in=2027-02-01&check_out=2027-02-04'
+{"nights":3,"price_per_night":"90.00","total_amount":"270.00","commission_rate":"8.00","commission":"21.60","host_earning":"248.40"}
+
+$ curl -s -X POST -H 'X-User-Id: 10' -H 'Content-Type: application/json' -d '{"listing_id":3,"check_in":"2027-03-01","check_out":"2027-03-03","guests":2}' http://localhost:3000/api/bookings
+{"booking_id":"24"}
+
+$ curl -s -X POST -H 'X-User-Id: 10' -H 'Content-Type: application/json' -d '{"listing_id":7,"check_in":"2027-03-05","check_out":"2027-03-07","guests":6}' http://localhost:3000/api/bookings   # BR-11
+{"error":"BR-11: qonaq sayı (6) elanın tutumunu (3) keçir"}
+
+$ curl -s -H 'X-User-Id: 10' http://localhost:3000/api/my-bookings   # RLS: yalnız Orxanın rezervasiyaları
+[
+  {"id":"4","listing_id":"6","guest_id":"10","check_in":"2026-08-01","check_out":"2026-08-04","status":"paid_out"},
+  {"id":"13","listing_id":"11","guest_id":"10","check_in":"2026-11-05","check_out":"2026-11-07","status":"completed"},
+  {"id":"19","listing_id":"2","guest_id":"10","check_in":"2026-11-20","check_out":"2026-11-22","status":"cancelled"},
+  {"id":"24","listing_id":"3","guest_id":"10","check_in":"2027-03-01","check_out":"2027-03-03","status":"pending"}
+]
+

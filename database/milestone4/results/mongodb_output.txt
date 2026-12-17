@@ -1,0 +1,19 @@
+Daxil edilən sənəd sayı: 12
+GÖZLƏNİLƏN XƏTA (validator): Document failed validation
+
+--- Sorğu 1: Quba + Wi-Fi axtarışları (ən yenisi birinci) ---
+{"user_id":11,"ts":{"$date":"2026-12-01T15:25:00Z"},"filters":{"guests":3,"amenities":["Wi-Fi"]},"results_count":2}
+{"user_id":7,"ts":{"$date":"2026-07-28T05:15:00Z"},"filters":{"guests":2,"amenities":["Wi-Fi","Kamin"]},"results_count":2}
+
+--- Sorğu 2: Axtarışda ən çox istənilən şəraitlər ---
+{"axtaris_sayi":4,"rayonlar":["Quba","Qəbələ","Qusar"],"serait":"Wi-Fi"}
+{"axtaris_sayi":2,"rayonlar":["Şəki","Qusar"],"serait":"Manqal"}
+{"axtaris_sayi":1,"rayonlar":["Qusar"],"serait":"Hovuz"}
+{"axtaris_sayi":1,"rayonlar":["Quba"],"serait":"Kamin"}
+{"axtaris_sayi":1,"rayonlar":["Şəki"],"serait":"Parkinq"}
+{"axtaris_sayi":1,"rayonlar":["Qəbələ"],"serait":"Uşaq meydançası"}
+
+--- Sorğu 3: Platformalar üzrə fəaliyyət ---
+{"hadise_sayi":4,"platforma":"ios","istifadeci_sayi":2,"orta_baxis_san":207.5}
+{"hadise_sayi":3,"platforma":"android","istifadeci_sayi":2,"orta_baxis_san":145}
+{"hadise_sayi":2,"platforma":"web","istifadeci_sayi":2,"orta_baxis_san":null}

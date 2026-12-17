@@ -1,0 +1,270 @@
+SET
+SET
+Null display is "∅".
+ id |       title       |  kend   |   rayon   |    ev_sahibi    | gecelik_qiymet | max_qonaq 
+----+-------------------+---------+-----------+-----------------+----------------+-----------
+ 11 | Lerikdə dağ evi   | Zuvand  | Lerik     | Lalə Məmmədova  |          45.00 |         4
+  7 | Çay bağı evi      | Haftoni | Lənkəran  | Lalə Məmmədova  |          55.00 |         3
+  2 | Qrızda daş ev     | Qrız    | Quba      | Rauf Həsənov    |          60.00 |         4
+  3 | Lahıcda bağ evi   | Lahıc   | İsmayıllı | Səbinə Quliyeva |          60.00 |         5
+  4 | Misgər evi        | Lahıc   | İsmayıllı | Səbinə Quliyeva |          70.00 |         4
+  8 | Car qoz bağı evi  | Car     | Zaqatala  | Tural Nəsirov   |          75.00 |         5
+  9 | Nicdə bağ evi     | Nic     | Qəbələ    | Kamran Əliyev   |          75.00 |         6
+  1 | Xınalıqda dağ evi | Xınalıq | Quba      | Rauf Həsənov    |          80.00 |         6
+  5 | Kişdə meşə evi    | Kiş     | Şəki      | Kamran Əliyev   |          90.00 |         6
+ 10 | İlisu qala evi    | İlisu   | Qax       | Tural Nəsirov   |          95.00 |         8
+  6 | Laza şəlalə evi   | Laza    | Qusar     | Rauf Həsənov    |         100.00 |         8
+(11 rows)
+
+ id |       title       | sevimli_sayi | rezervasiya_sayi 
+----+-------------------+--------------+------------------
+  1 | Xınalıqda dağ evi |            2 |                2
+  6 | Laza şəlalə evi   |            2 |                2
+ 10 | İlisu qala evi    |            2 |                2
+  3 | Lahıcda bağ evi   |            1 |                2
+  5 | Kişdə meşə evi    |            1 |                2
+  7 | Çay bağı evi      |            1 |                2
+  4 | Misgər evi        |            1 |                1
+  2 | Qrızda daş ev     |            0 |                2
+  9 | Nicdə bağ evi     |            0 |                2
+ 11 | Lerikdə dağ evi   |            0 |                2
+  8 | Car qoz bağı evi  |            0 |                1
+ 12 | Daşaltı qaya evi  |            0 |                1
+(12 rows)
+
+ id |      title       | status 
+----+------------------+--------
+  8 | Car qoz bağı evi | active
+(1 row)
+
+ rezervasiya |       elan        |   rayon   |      qonaq       | rezervasiya_statusu | odenis | komissiya | odenis_statusu | ev_sahibine | kocurme_statusu 
+-------------+-------------------+-----------+------------------+---------------------+--------+-----------+----------------+-------------+-----------------
+           1 | Xınalıqda dağ evi | Quba      | Aynur Rzayeva    | paid_out            | 320.00 |     32.00 | released       |      288.00 | completed
+           2 | Kişdə meşə evi    | Şəki      | Murad Kərimov    | paid_out            | 270.00 |     27.00 | released       |      243.00 | completed
+           3 | Lahıcda bağ evi   | İsmayıllı | Günay İsmayılova | completed           | 120.00 |     12.00 | held           |           ∅ | ∅
+           4 | Laza şəlalə evi   | Qusar     | Orxan Babayev    | paid_out            | 300.00 |     30.00 | released       |      270.00 | completed
+           5 | Çay bağı evi      | Lənkəran  | Leyla Hüseynova  | paid_out            | 165.00 |     16.50 | released       |      148.50 | completed
+           6 | Çay bağı evi      | Lənkəran  | Fərid Cəfərov    | cancelled           |      ∅ |         ∅ | ∅              |           ∅ | ∅
+           7 | Car qoz bağı evi  | Zaqatala  | Aynur Rzayeva    | disputed            | 225.00 |     22.50 | held           |           ∅ | ∅
+           8 | İlisu qala evi    | Qax       | Səbinə Quliyeva  | paid_out            | 380.00 |     38.00 | released       |      342.00 | completed
+           9 | Qrızda daş ev     | Quba      | Murad Kərimov    | paid_out            | 120.00 |     12.00 | released       |      108.00 | completed
+          10 | Nicdə bağ evi     | Qəbələ    | Günay İsmayılova | completed           | 225.00 |     22.50 | released       |      202.50 | pending
+          11 | Xınalıqda dağ evi | Quba      | Leyla Hüseynova  | confirmed           |      ∅ |         ∅ | ∅              |           ∅ | ∅
+          12 | Misgər evi        | İsmayıllı | Fərid Cəfərov    | completed           | 210.00 |     21.00 | released       |      189.00 | pending
+          13 | Lerikdə dağ evi   | Lerik     | Orxan Babayev    | completed           |  90.00 |      9.00 | held           |           ∅ | ∅
+          14 | Laza şəlalə evi   | Qusar     | Fərid Cəfərov    | refunded            | 200.00 |      0.00 | refunded       |           ∅ | ∅
+          15 | Lahıcda bağ evi   | İsmayıllı | Aynur Rzayeva    | pending             |      ∅ |         ∅ | ∅              |           ∅ | ∅
+          16 | Kişdə meşə evi    | Şəki      | Leyla Hüseynova  | rejected            |      ∅ |         ∅ | ∅              |           ∅ | ∅
+          17 | Nicdə bağ evi     | Qəbələ    | Murad Kərimov    | paid                | 225.00 |     18.00 | held           |           ∅ | ∅
+          18 | İlisu qala evi    | Qax       | Günay İsmayılova | in_progress         | 380.00 |     30.40 | held           |           ∅ | ∅
+          19 | Qrızda daş ev     | Quba      | Orxan Babayev    | cancelled           |      ∅ |         ∅ | ∅              |           ∅ | ∅
+          20 | Lerikdə dağ evi   | Lerik     | Fərid Cəfərov    | paid_out            |  90.00 |      9.00 | released       |       81.00 | failed
+          21 | Daşaltı qaya evi  | Şuşa      | Aynur Rzayeva    | paid_out            | 255.00 |     25.50 | released       |      229.50 | completed
+(21 rows)
+
+       title       |               seraitler               
+-------------------+---------------------------------------
+ Xınalıqda dağ evi | Kamin, Mətbəx, Wi-Fi
+ Qrızda daş ev     | Kamin, Mətbəx
+ Lahıcda bağ evi   | Bağ, Mətbəx, Wi-Fi
+ Misgər evi        | Mətbəx, Wi-Fi
+ Kişdə meşə evi    | Manqal, Parkinq, Wi-Fi
+ Laza şəlalə evi   | Hovuz, Manqal, Mətbəx, Parkinq, Wi-Fi
+ Çay bağı evi      | Bağ
+ Car qoz bağı evi  | Manqal, Parkinq
+ Nicdə bağ evi     | Mətbəx, Uşaq meydançası
+ İlisu qala evi    | Hovuz, Wi-Fi
+ Daşaltı qaya evi  | Kamin
+(11 rows)
+
+   rayon   | odenis_sayi | dovriyye | platforma_komissiyasi | orta_odenis 
+-----------+-------------+----------+-----------------------+-------------
+ Qax       |           2 |   760.00 |                 68.40 |      380.00
+ Qəbələ    |           2 |   450.00 |                 40.50 |      225.00
+ Quba      |           2 |   440.00 |                 44.00 |      220.00
+ İsmayıllı |           2 |   330.00 |                 33.00 |      165.00
+ Qusar     |           1 |   300.00 |                 30.00 |      300.00
+ Şəki      |           1 |   270.00 |                 27.00 |      270.00
+ Şuşa      |           1 |   255.00 |                 25.50 |      255.00
+ Zaqatala  |           1 |   225.00 |                 22.50 |      225.00
+(8 rows)
+
+ id |    ev_sahibi    | elan_sayi | min_qiymet | max_qiymet | orta_qiymet | umumi_baxis 
+----+-----------------+-----------+------------+------------+-------------+-------------
+  2 | Rauf Həsənov    |         3 |      60.00 |     100.00 |       80.00 |        1470
+  3 | Səbinə Quliyeva |         3 |      60.00 |      85.00 |       71.67 |         870
+  6 | Tural Nəsirov   |         2 |      75.00 |      95.00 |       85.00 |         690
+  4 | Kamran Əliyev   |         2 |      75.00 |      90.00 |       82.50 |         750
+  5 | Lalə Məmmədova  |         2 |      45.00 |      55.00 |       50.00 |         245
+(5 rows)
+
+       title       | rey_sayi | orta_reytinq | en_asagi | en_yuksek 
+-------------------+----------+--------------+----------+-----------
+ Misgər evi        |        1 |         5.00 |        5 |         5
+ Laza şəlalə evi   |        1 |         5.00 |        5 |         5
+ İlisu qala evi    |        1 |         5.00 |        5 |         5
+ Xınalıqda dağ evi |        1 |         5.00 |        5 |         5
+ Lerikdə dağ evi   |        1 |         4.00 |        4 |         4
+ Qrızda daş ev     |        1 |         4.00 |        4 |         4
+ Lahıcda bağ evi   |        1 |         4.00 |        4 |         4
+ Kişdə meşə evi    |        1 |         4.00 |        4 |         4
+(8 rows)
+
+  status   | say | gece_sayi | mebleg  
+-----------+-----+-----------+---------
+ paid_out  |   8 |        24 | 1900.00
+ completed |   4 |        10 |  645.00
+ cancelled |   2 |         4 |  230.00
+(3 rows)
+
+ id |      qonaq       |          email           
+----+------------------+--------------------------
+  3 | Səbinə Quliyeva  | sabina.quliyeva@mail.az
+  7 | Aynur Rzayeva    | aynur.rzayeva@gmail.com
+  8 | Murad Kərimov    | murad.kerimov@gmail.com
+  9 | Günay İsmayılova | gunay.ismayilova@mail.ru
+ 10 | Orxan Babayev    | orxan.babayev@gmail.com
+ 11 | Leyla Hüseynova  | leyla.huseynova@mail.az
+ 12 | Fərid Cəfərov    | farid.jafarov@gmail.com
+(7 rows)
+
+ id |  istifadeci   | status  
+----+---------------+---------
+ 13 | Samir Vəliyev | blocked
+(1 row)
+
+       title       |   rayon   | price_per_night | rayon_orta |  ferq  
+-------------------+-----------+-----------------+------------+--------
+ Lerikdə dağ evi   | Lerik     |           45.00 |      45.00 |   0.00
+ Çay bağı evi      | Lənkəran  |           55.00 |      55.00 |   0.00
+ İlisu qala evi    | Qax       |           95.00 |      95.00 |   0.00
+ Xınalıqda dağ evi | Quba      |           80.00 |      70.00 |  10.00
+ Qrızda daş ev     | Quba      |           60.00 |      70.00 | -10.00
+ Laza şəlalə evi   | Qusar     |          100.00 |     100.00 |   0.00
+ Nicdə bağ evi     | Qəbələ    |           75.00 |      75.00 |   0.00
+ Car qoz bağı evi  | Zaqatala  |           75.00 |      75.00 |   0.00
+ Misgər evi        | İsmayıllı |           70.00 |      65.00 |   5.00
+ Lahıcda bağ evi   | İsmayıllı |           60.00 |      65.00 |  -5.00
+ Daşaltı qaya evi  | Şuşa      |           85.00 |      85.00 |   0.00
+ Kişdə meşə evi    | Şəki      |           90.00 |      90.00 |   0.00
+(12 rows)
+
+      qonaq       | rezervasiya_sayi | umumi_xerc 
+------------------+------------------+------------
+ Aynur Rzayeva    |                3 |     800.00
+ Günay İsmayılova |                3 |     725.00
+ Murad Kərimov    |                3 |     615.00
+(3 rows)
+
+ yer |    ev_sahibi    | rezervasiya | xalis_qazanc 
+-----+-----------------+-------------+--------------
+   1 | Tural Nəsirov   |           3 |       894.10
+   2 | Rauf Həsənov    |           4 |       666.00
+   3 | Kamran Əliyev   |           3 |       652.50
+   4 | Səbinə Quliyeva |           3 |       526.50
+   5 | Lalə Məmmədova  |           3 |       310.50
+(5 rows)
+
+   rayon   |       title       | price_per_night 
+-----------+-------------------+-----------------
+ Qusar     | Laza şəlalə evi   |          100.00
+ Qax       | İlisu qala evi    |           95.00
+ Şəki      | Kişdə meşə evi    |           90.00
+ Quba      | Xınalıqda dağ evi |           80.00
+ Zaqatala  | Car qoz bağı evi  |           75.00
+ Qəbələ    | Nicdə bağ evi     |           75.00
+ İsmayıllı | Misgər evi        |           70.00
+ Lənkəran  | Çay bağı evi      |           55.00
+ Lerik     | Lerikdə dağ evi   |           45.00
+(9 rows)
+
+   ay    | komissiya | kumulyativ | evvelki_aya_gore 
+---------+-----------+------------+------------------
+ 2026-04 |     12.00 |      12.00 |                ∅
+ 2026-05 |     16.50 |      28.50 |             4.50
+ 2026-06 |     27.00 |      55.50 |            10.50
+ 2026-07 |     77.00 |     132.50 |            50.00
+ 2026-08 |     54.50 |     187.00 |           -22.50
+ 2026-09 |     58.50 |     245.50 |             4.00
+ 2026-10 |     31.50 |     277.00 |           -27.00
+ 2026-12 |     48.40 |     325.40 |            16.90
+(8 rows)
+
+       title       | view_count | ugurlu_rezerv | cevrilme_faizi | populyarliq_yeri | qrup 
+-------------------+------------+---------------+----------------+------------------+------
+ Laza şəlalə evi   |        720 |             2 |           0.28 |                1 |    1
+ Kişdə meşə evi    |        610 |             1 |           0.16 |                2 |    1
+ Xınalıqda dağ evi |        540 |             2 |           0.37 |                3 |    1
+ İlisu qala evi    |        430 |             2 |           0.47 |                4 |    1
+ Lahıcda bağ evi   |        380 |             2 |           0.53 |                5 |    2
+ Daşaltı qaya evi  |        300 |             1 |           0.33 |                6 |    2
+ Car qoz bağı evi  |        260 |             1 |           0.38 |                7 |    2
+ Qrızda daş ev     |        210 |             1 |           0.48 |                8 |    2
+ Misgər evi        |        190 |             1 |           0.53 |                9 |    3
+ Çay bağı evi      |        150 |             1 |           0.67 |               10 |    3
+ Nicdə bağ evi     |        140 |             2 |           1.43 |               11 |    3
+ Lerikdə dağ evi   |         95 |             2 |           2.11 |               12 |    3
+(12 rows)
+
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+ANALYZE
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on listings  (cost=0.00..1.21 rows=9 width=30) (actual time=0.004..0.006 rows=8 loops=1)
+   Filter: ((price_per_night >= '50'::numeric) AND (price_per_night <= '90'::numeric) AND ((status)::text = 'active'::text))
+   Rows Removed by Filter: 4
+ Planning Time: 0.102 ms
+ Execution Time: 0.012 ms
+(5 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=6.64..6.77 rows=10 width=39) (actual time=0.043..0.046 rows=10 loops=1)
+   Group Key: r.name
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=5
+   ->  Hash Join  (cost=5.13..6.57 rows=15 width=12) (actual time=0.026..0.036 rows=15 loops=1)
+         Hash Cond: (v.region_id = r.id)
+         Buffers: shared hit=5
+         ->  Hash Join  (cost=3.91..5.28 rows=15 width=13) (actual time=0.017..0.026 rows=15 loops=1)
+               Hash Cond: (l.village_id = v.id)
+               Buffers: shared hit=4
+               ->  Hash Join  (cost=2.66..3.98 rows=15 width=13) (actual time=0.013..0.020 rows=15 loops=1)
+                     Hash Cond: (b.listing_id = l.id)
+                     Buffers: shared hit=3
+                     ->  Hash Join  (cost=1.39..2.66 rows=15 width=13) (actual time=0.009..0.014 rows=15 loops=1)
+                           Hash Cond: (b.id = p.booking_id)
+                           Buffers: shared hit=2
+                           ->  Seq Scan on bookings b  (cost=0.00..1.21 rows=21 width=16) (actual time=0.001..0.002 rows=21 loops=1)
+                                 Buffers: shared hit=1
+                           ->  Hash  (cost=1.20..1.20 rows=15 width=13) (actual time=0.005..0.005 rows=15 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on payments p  (cost=0.00..1.20 rows=15 width=13) (actual time=0.002..0.003 rows=15 loops=1)
+                                       Filter: ((status)::text <> 'refunded'::text)
+                                       Rows Removed by Filter: 1
+                                       Buffers: shared hit=1
+                     ->  Hash  (cost=1.12..1.12 rows=12 width=16) (actual time=0.003..0.003 rows=12 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=1
+                           ->  Seq Scan on listings l  (cost=0.00..1.12 rows=12 width=16) (actual time=0.001..0.002 rows=12 loops=1)
+                                 Buffers: shared hit=1
+               ->  Hash  (cost=1.11..1.11 rows=11 width=16) (actual time=0.003..0.003 rows=11 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on villages v  (cost=0.00..1.11 rows=11 width=16) (actual time=0.001..0.002 rows=11 loops=1)
+                           Buffers: shared hit=1
+         ->  Hash  (cost=1.10..1.10 rows=10 width=15) (actual time=0.007..0.007 rows=10 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on regions r  (cost=0.00..1.10 rows=10 width=15) (actual time=0.003..0.004 rows=10 loops=1)
+                     Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=188
+ Planning Time: 0.387 ms
+ Execution Time: 0.102 ms
+(44 rows)
+

@@ -1,0 +1,750 @@
+SET search_path TO kendim, public;
+SET
+SET timezone TO 'Asia/Baku';
+SET
+Null display is "∅".
+CREATE OR REPLACE VIEW vw_region_performance AS
+WITH lst AS (
+    SELECT v.region_id,
+           COUNT(DISTINCT v.id)                                 AS village_count,
+           COUNT(DISTINCT l.id) FILTER (WHERE l.status = 'active') AS active_listings
+    FROM villages v
+    LEFT JOIN listings l ON l.village_id = v.id
+    GROUP BY v.region_id
+), fin AS (
+    SELECT v.region_id,
+           COUNT(DISTINCT b.id) FILTER (WHERE b.status IN ('paid','in_progress','completed','paid_out','disputed')) AS successful_bookings,
+           COALESCE(SUM(p.amount - p.refund_amount), 0)     AS turnover,
+           COALESCE(SUM(p.commission_amount), 0)            AS commission,
+           ROUND(AVG(rv.rating) FILTER (WHERE rv.status = 'visible'), 2) AS avg_rating
+    FROM villages v
+    JOIN listings l      ON l.village_id = v.id
+    JOIN bookings b      ON b.listing_id = l.id
+    LEFT JOIN payments p ON p.booking_id = b.id
+    LEFT JOIN reviews rv ON rv.booking_id = b.id
+    GROUP BY v.region_id
+)
+SELECT r.id AS region_id, r.name AS region,
+       lst.village_count, lst.active_listings,
+       COALESCE(fin.successful_bookings, 0) AS successful_bookings,
+       COALESCE(fin.turnover, 0)            AS turnover,
+       COALESCE(fin.commission, 0)          AS commission,
+       fin.avg_rating
+FROM regions r
+LEFT JOIN lst ON lst.region_id = r.id
+LEFT JOIN fin ON fin.region_id = r.id;
+CREATE VIEW
+SELECT * FROM vw_region_performance ORDER BY turnover DESC;
+ region_id |  region   | village_count | active_listings | successful_bookings | turnover | commission | avg_rating 
+-----------+-----------+---------------+-----------------+---------------------+----------+------------+------------
+         9 | Qax       |             1 |               1 |                   2 |   760.00 |      68.40 |       5.00
+         7 | Qəbələ    |             1 |               1 |                   2 |   450.00 |      40.50 |       2.00
+         1 | Quba      |             2 |               2 |                   2 |   440.00 |      44.00 |       4.50
+         3 | İsmayıllı |             1 |               2 |                   2 |   330.00 |      33.00 |       4.50
+         2 | Qusar     |             1 |               1 |                   1 |   300.00 |      30.00 |       5.00
+         4 | Şəki      |             1 |               1 |                   1 |   270.00 |      27.00 |       4.00
+        10 | Şuşa      |             1 |               0 |                   1 |   255.00 |      25.50 |       3.00
+         6 | Zaqatala  |             1 |               1 |                   1 |   225.00 |      22.50 |          ∅
+         8 | Lerik     |             1 |               1 |                   2 |   180.00 |      18.00 |       4.00
+         5 | Lənkəran  |             1 |               1 |                   1 |   165.00 |      16.50 |       3.00
+(10 rows)
+
+CREATE OR REPLACE VIEW vw_public_listings AS
+SELECT l.id,
+       l.title,
+       v.name                       AS village,
+       r.name                       AS region,
+       h.first_name                 AS host_first_name,   -- soyad, email, telefon yoxdur
+       l.price_per_night,
+       l.max_guests,
+       l.rooms,
+       ROUND(l.latitude, 2)         AS approx_latitude,
+       ROUND(l.longitude, 2)        AS approx_longitude,
+       s.avg_rating,
+       s.review_count
+FROM listings l
+JOIN villages v ON v.id = l.village_id
+JOIN regions  r ON r.id = v.region_id
+JOIN users    h ON h.id = l.owner_id
+JOIN v_listing_summary s ON s.id = l.id
+WHERE l.status = 'active';
+CREATE VIEW
+SELECT * FROM vw_public_listings ORDER BY avg_rating DESC NULLS LAST, price_per_night;
+ id |       title       | village |  region   | host_first_name | price_per_night | max_guests | rooms | approx_latitude | approx_longitude | avg_rating | review_count 
+----+-------------------+---------+-----------+-----------------+-----------------+------------+-------+-----------------+------------------+------------+--------------
+  4 | Misgər evi        | Lahıc   | İsmayıllı | Səbinə          |           70.00 |          4 |     2 |           40.85 |            48.39 |       5.00 |            1
+  1 | Xınalıqda dağ evi | Xınalıq | Quba      | Rauf            |           80.00 |          6 |     3 |           41.18 |            48.13 |       5.00 |            1
+ 10 | İlisu qala evi    | İlisu   | Qax       | Tural           |           95.00 |          8 |     4 |           41.46 |            46.95 |       5.00 |            1
+  6 | Laza şəlalə evi   | Laza    | Qusar     | Rauf            |          100.00 |          8 |     4 |           41.16 |            48.13 |       5.00 |            1
+ 11 | Lerikdə dağ evi   | Zuvand  | Lerik     | Lalə            |           45.00 |          4 |     2 |           38.67 |            48.34 |       4.00 |            1
+  3 | Lahıcda bağ evi   | Lahıc   | İsmayıllı | Səbinə          |           60.00 |          5 |     2 |           40.85 |            48.39 |       4.00 |            1
+  2 | Qrızda daş ev     | Qrız    | Quba      | Rauf            |           60.00 |          4 |     2 |           41.21 |            48.20 |       4.00 |            1
+  5 | Kişdə meşə evi    | Kiş     | Şəki      | Kamran          |           90.00 |          6 |     3 |           41.24 |            47.19 |       4.00 |            1
+  7 | Çay bağı evi      | Haftoni | Lənkəran  | Lalə            |           55.00 |          3 |     1 |           38.71 |            48.81 |       3.00 |            1
+  9 | Nicdə bağ evi     | Nic     | Qəbələ    | Kamran          |           75.00 |          6 |     3 |           40.94 |            47.66 |       2.00 |            1
+  8 | Car qoz bağı evi  | Car     | Zaqatala  | Tural           |           75.00 |          5 |     2 |           41.69 |            46.67 |          ∅ |            0
+(11 rows)
+
+CREATE OR REPLACE VIEW vw_public_user_directory AS
+SELECT u.id,
+       u.first_name,
+       LEFT(u.last_name, 1) || '.'                AS last_initial,
+       u.role,
+       u.status,
+       (u.email_verified_at IS NOT NULL OR u.phone_verified_at IS NOT NULL) AS is_verified,
+       EXISTS (SELECT 1 FROM listings l WHERE l.owner_id = u.id)            AS is_host,
+       date_trunc('month', u.created_at)::date    AS member_since
+FROM users u;
+CREATE VIEW
+SELECT * FROM vw_public_user_directory ORDER BY id;
+ id | first_name | last_initial | role  | status  | is_verified | is_host | member_since 
+----+------------+--------------+-------+---------+-------------+---------+--------------
+  1 | Elvin      | M.           | admin | active  | t           | f       | 2026-01-01
+  2 | Rauf       | H.           | user  | active  | t           | t       | 2026-02-01
+  3 | Səbinə     | Q.           | user  | active  | t           | t       | 2026-02-01
+  4 | Kamran     | Ə.           | user  | active  | t           | t       | 2026-02-01
+  5 | Lalə       | M.           | user  | active  | t           | t       | 2026-03-01
+  6 | Tural      | N.           | user  | active  | t           | t       | 2026-03-01
+  7 | Aynur      | R.           | user  | active  | t           | f       | 2026-04-01
+  8 | Murad      | K.           | user  | active  | t           | f       | 2026-04-01
+  9 | Günay      | İ.           | user  | active  | t           | f       | 2026-04-01
+ 10 | Orxan      | B.           | user  | active  | t           | f       | 2026-05-01
+ 11 | Leyla      | H.           | user  | active  | t           | f       | 2026-05-01
+ 12 | Fərid      | C.           | user  | active  | t           | f       | 2026-06-01
+ 13 | Samir      | V.           | user  | blocked | t           | f       | 2026-06-01
+(13 rows)
+
+DROP MATERIALIZED VIEW IF EXISTS mv_monthly_listing_stats;
+psql:programmability_security.sql:108: NOTICE:  materialized view "mv_monthly_listing_stats" does not exist, skipping
+DROP MATERIALIZED VIEW
+CREATE MATERIALIZED VIEW mv_monthly_listing_stats AS
+SELECT l.id                                        AS listing_id,
+       l.title,
+       date_trunc('month', b.check_in)::date       AS month,
+       COUNT(b.id)                                 AS bookings,
+       SUM(b.check_out - b.check_in)               AS nights,
+       SUM((b.check_out - b.check_in) * b.price_per_night) AS revenue
+FROM listings l
+JOIN bookings b ON b.listing_id = l.id
+WHERE b.status IN ('paid', 'in_progress', 'completed', 'paid_out', 'disputed')
+GROUP BY l.id, l.title, date_trunc('month', b.check_in)
+WITH DATA;
+SELECT 15
+CREATE UNIQUE INDEX ux_mv_monthly_listing_stats ON mv_monthly_listing_stats(listing_id, month);
+CREATE INDEX
+SELECT * FROM mv_monthly_listing_stats ORDER BY month, listing_id;
+ listing_id |       title       |   month    | bookings | nights | revenue 
+------------+-------------------+------------+----------+--------+---------
+          2 | Qrızda daş ev     | 2026-05-01 |        1 |      2 |  120.00
+          7 | Çay bağı evi      | 2026-06-01 |        1 |      3 |  165.00
+          5 | Kişdə meşə evi    | 2026-07-01 |        1 |      3 |  270.00
+         10 | İlisu qala evi    | 2026-07-01 |        1 |      4 |  380.00
+          6 | Laza şəlalə evi   | 2026-08-01 |        1 |      3 |  300.00
+         11 | Lerikdə dağ evi   | 2026-08-01 |        1 |      2 |   90.00
+          1 | Xınalıqda dağ evi | 2026-09-01 |        1 |      4 |  320.00
+          9 | Nicdə bağ evi     | 2026-09-01 |        1 |      3 |  225.00
+         12 | Daşaltı qaya evi  | 2026-09-01 |        1 |      3 |  255.00
+          3 | Lahıcda bağ evi   | 2026-10-01 |        1 |      2 |  120.00
+          4 | Misgər evi        | 2026-10-01 |        1 |      3 |  210.00
+          8 | Car qoz bağı evi  | 2026-11-01 |        1 |      3 |  225.00
+         11 | Lerikdə dağ evi   | 2026-11-01 |        1 |      2 |   90.00
+          9 | Nicdə bağ evi     | 2026-12-01 |        1 |      3 |  225.00
+         10 | İlisu qala evi    | 2026-12-01 |        1 |      4 |  380.00
+(15 rows)
+
+CREATE OR REPLACE FUNCTION fn_calculate_booking_price(
+    p_listing_id BIGINT,
+    p_check_in   DATE,
+    p_check_out  DATE
+) RETURNS TABLE (
+    nights          INT,
+    price_per_night NUMERIC(10,2),
+    total_amount    NUMERIC(12,2),
+    commission_rate NUMERIC(5,2),
+    commission      NUMERIC(12,2),
+    host_earning    NUMERIC(12,2)
+) LANGUAGE plpgsql STABLE AS $$
+DECLARE
+    v_price NUMERIC(10,2);
+    v_rate  NUMERIC(5,2);
+BEGIN
+    IF p_check_out <= p_check_in THEN
+        RAISE EXCEPTION 'Çıxış tarixi (%) giriş tarixindən (%) sonra olmalıdır', p_check_out, p_check_in;
+    END IF;
+
+    SELECT l.price_per_night INTO v_price FROM listings l WHERE l.id = p_listing_id;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Elan tapılmadı: %', p_listing_id;
+    END IF;
+
+    -- Hazırda qüvvədə olan komissiya faizi (BR-17)
+    SELECT cs.rate_percent INTO v_rate
+    FROM commission_settings cs
+    WHERE cs.effective_from <= now()
+    ORDER BY cs.effective_from DESC
+    LIMIT 1;
+
+    nights          := p_check_out - p_check_in;
+    price_per_night := v_price;
+    total_amount    := nights * v_price;
+    commission_rate := v_rate;
+    commission      := ROUND(total_amount * v_rate / 100, 2);
+    host_earning    := total_amount - commission;
+    RETURN NEXT;
+END;
+$$;
+CREATE FUNCTION
+SELECT * FROM fn_calculate_booking_price(5, DATE '2027-01-20', DATE '2027-01-23');
+ nights | price_per_night | total_amount | commission_rate | commission | host_earning 
+--------+-----------------+--------------+-----------------+------------+--------------
+      3 |           90.00 |       270.00 |            8.00 |      21.60 |       248.40
+(1 row)
+
+CREATE OR REPLACE FUNCTION fn_is_listing_available(
+    p_listing_id BIGINT, p_check_in DATE, p_check_out DATE
+) RETURNS BOOLEAN LANGUAGE sql STABLE AS $$
+    SELECT NOT EXISTS (
+        SELECT 1 FROM bookings b
+        WHERE b.listing_id = p_listing_id
+          AND b.status IN ('confirmed', 'paid', 'in_progress', 'completed', 'paid_out', 'disputed')
+          AND daterange(b.check_in, b.check_out, '[)') && daterange(p_check_in, p_check_out, '[)'))
+    AND NOT EXISTS (
+        SELECT 1 FROM availability_blocks a
+        WHERE a.listing_id = p_listing_id
+          AND daterange(a.start_date, a.end_date, '[)') && daterange(p_check_in, p_check_out, '[)'));
+$$;
+CREATE FUNCTION
+SELECT fn_is_listing_available(1, DATE '2027-01-11', DATE '2027-01-12') AS xinaliq_11_yanvar,   -- false: təsdiqlənmiş rezervasiya var
+       fn_is_listing_available(5, DATE '2027-01-20', DATE '2027-01-23') AS kis_20_yanvar;
+ xinaliq_11_yanvar | kis_20_yanvar 
+-------------------+---------------
+ f                 | t
+(1 row)
+
+CREATE OR REPLACE PROCEDURE sp_create_booking(
+    p_listing_id   BIGINT,
+    p_guest_id     BIGINT,
+    p_check_in     DATE,
+    p_check_out    DATE,
+    p_guests_count SMALLINT,
+    INOUT p_booking_id BIGINT DEFAULT NULL
+)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = kendim, public
+AS $$
+DECLARE
+    v_owner_id BIGINT;
+    v_title    VARCHAR(150);
+    v_price    NUMERIC(10,2);
+BEGIN
+    SELECT owner_id, title, price_per_night INTO v_owner_id, v_title, v_price
+    FROM listings WHERE id = p_listing_id AND status = 'active';
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Elan (id=%) aktiv deyil və ya mövcud deyil', p_listing_id;
+    END IF;
+
+    IF NOT fn_is_listing_available(p_listing_id, p_check_in, p_check_out) THEN
+        RAISE EXCEPTION 'Elan (id=%) % – % tarixlərində boş deyil', p_listing_id, p_check_in, p_check_out;
+    END IF;
+
+    INSERT INTO bookings (listing_id, guest_id, check_in, check_out, guests_count, price_per_night, status)
+    VALUES (p_listing_id, p_guest_id, p_check_in, p_check_out, p_guests_count, v_price, 'pending')
+    RETURNING id INTO p_booking_id;
+
+    INSERT INTO notifications (user_id, booking_id, type, channel, title, body)
+    VALUES (v_owner_id, p_booking_id, 'booking_request', 'in_app', 'Yeni sorğu',
+            format('%s üçün %s – %s tarixlərinə yeni sorğu (#%s).', v_title, p_check_in, p_check_out, p_booking_id));
+
+    RAISE NOTICE 'Rezervasiya #% yaradıldı (elan: %, % gecə × % AZN)',
+        p_booking_id, v_title, p_check_out - p_check_in, v_price;
+END;
+$$;
+CREATE PROCEDURE
+CALL sp_create_booking(5, 9, DATE '2027-01-20', DATE '2027-01-23', 3::SMALLINT);
+psql:programmability_security.sql:247: NOTICE:  Rezervasiya #22 yaradıldı (elan: Kişdə meşə evi, 3 gecə × 90.00 AZN)
+ p_booking_id 
+--------------
+           22
+(1 row)
+
+SELECT b.id, b.listing_id, b.guest_id, b.check_in, b.check_out, b.price_per_night, b.status
+FROM bookings b ORDER BY b.id DESC LIMIT 1;
+ id | listing_id | guest_id |  check_in  | check_out  | price_per_night | status  
+----+------------+----------+------------+------------+-----------------+---------
+ 22 |          5 |        9 | 2027-01-20 | 2027-01-23 |           90.00 | pending
+(1 row)
+
+SELECT user_id, type, title, body FROM notifications ORDER BY id DESC LIMIT 1;
+ user_id |      type       |   title    |                                   body                                    
+---------+-----------------+------------+---------------------------------------------------------------------------
+       4 | booking_request | Yeni sorğu | Kişdə meşə evi üçün 2027-01-20 – 2027-01-23 tarixlərinə yeni sorğu (#22).
+(1 row)
+
+CALL sp_create_booking(1, 9, DATE '2027-01-11', DATE '2027-01-12', 2::SMALLINT);
+psql:programmability_security.sql:254: ERROR:  Elan (id=1) 2027-01-11 – 2027-01-12 tarixlərində boş deyil
+CONTEXT:  PL/pgSQL function sp_create_booking(bigint,bigint,date,date,smallint,bigint) line 14 at RAISE
+CREATE OR REPLACE FUNCTION fn_audit_row_change()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = kendim, public
+AS $$
+DECLARE
+    v_actor BIGINT := NULLIF(current_setting('kendim.current_user_id', true), '')::BIGINT;
+    v_diff  JSONB  := '{}'::jsonb;
+    v_key   TEXT;
+BEGIN
+    -- yalnız dəyişən sütunları jurnala yazırıq
+    FOR v_key IN SELECT jsonb_object_keys(to_jsonb(NEW)) LOOP
+        IF to_jsonb(NEW) -> v_key IS DISTINCT FROM to_jsonb(OLD) -> v_key THEN
+            v_diff := v_diff || jsonb_build_object(v_key,
+                        jsonb_build_object('old', to_jsonb(OLD) -> v_key, 'new', to_jsonb(NEW) -> v_key));
+        END IF;
+    END LOOP;
+
+    INSERT INTO audit_logs (actor_id, action, entity_type, entity_id, details)
+    VALUES (v_actor, lower(TG_OP) || '_' || TG_TABLE_NAME, rtrim(TG_TABLE_NAME, 's'), NEW.id,
+            jsonb_build_object('changes', v_diff, 'db_session_user', session_user));
+    RETURN NEW;
+END;
+$$;
+CREATE FUNCTION
+DROP TRIGGER IF EXISTS trg_bookings_status_audit ON bookings;
+psql:programmability_security.sql:288: NOTICE:  trigger "trg_bookings_status_audit" for relation "bookings" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER trg_bookings_status_audit
+AFTER UPDATE OF status ON bookings
+FOR EACH ROW
+WHEN (OLD.status IS DISTINCT FROM NEW.status)
+EXECUTE FUNCTION fn_audit_row_change();
+CREATE TRIGGER
+DROP TRIGGER IF EXISTS trg_listings_price_audit ON listings;
+psql:programmability_security.sql:295: NOTICE:  trigger "trg_listings_price_audit" for relation "listings" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER trg_listings_price_audit
+AFTER UPDATE OF price_per_night, status ON listings
+FOR EACH ROW
+WHEN (OLD.price_per_night IS DISTINCT FROM NEW.price_per_night OR OLD.status IS DISTINCT FROM NEW.status)
+EXECUTE FUNCTION fn_audit_row_change();
+CREATE TRIGGER
+CREATE OR REPLACE FUNCTION fn_booking_status_notify()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = kendim, public
+AS $$
+BEGIN
+    IF NEW.status = 'confirmed' AND OLD.status = 'pending' THEN
+        NEW.payment_deadline := now() + INTERVAL '24 hours';
+        INSERT INTO notifications (user_id, booking_id, type, channel, title, body)
+        VALUES (NEW.guest_id, NEW.id, 'booking_confirmed', 'in_app', 'Sorğu təsdiqləndi',
+                format('Rezervasiya #%s təsdiqləndi. Ödəniş müddəti: %s', NEW.id,
+                       to_char(NEW.payment_deadline, 'DD.MM.YYYY HH24:MI')));
+    ELSIF NEW.status = 'rejected' AND OLD.status = 'pending' THEN
+        INSERT INTO notifications (user_id, booking_id, type, channel, title, body)
+        VALUES (NEW.guest_id, NEW.id, 'booking_rejected', 'in_app', 'Sorğu rədd edildi',
+                format('Rezervasiya #%s ev sahibi tərəfindən rədd edildi.', NEW.id));
+    END IF;
+    RETURN NEW;
+END;
+$$;
+CREATE FUNCTION
+DROP TRIGGER IF EXISTS trg_booking_status_notify ON bookings;
+psql:programmability_security.sql:328: NOTICE:  trigger "trg_booking_status_notify" for relation "bookings" does not exist, skipping
+DROP TRIGGER
+CREATE TRIGGER trg_booking_status_notify
+BEFORE UPDATE OF status ON bookings
+FOR EACH ROW
+EXECUTE FUNCTION fn_booking_status_notify();
+CREATE TRIGGER
+SET kendim.current_user_id = '4';
+SET
+UPDATE bookings SET status = 'confirmed' WHERE id = 22;
+UPDATE 1
+SET kendim.current_user_id = '5';
+SET
+UPDATE listings SET price_per_night = 60.00 WHERE id = 7;
+UPDATE 1
+RESET kendim.current_user_id;
+RESET
+SELECT id, actor_id, action, entity_id, details -> 'changes' AS changes
+FROM audit_logs ORDER BY id DESC LIMIT 2;
+ id | actor_id |     action      | entity_id |                                                             changes                                                              
+----+----------+-----------------+-----------+----------------------------------------------------------------------------------------------------------------------------------
+ 13 |        5 | update_listings |         7 | {"price_per_night": {"new": 60.00, "old": 55.00}}
+ 12 |        4 | update_bookings |        22 | {"status": {"new": "confirmed", "old": "pending"}, "payment_deadline": {"new": "2026-12-19T02:05:32.920408+04:00", "old": null}}
+(2 rows)
+
+SELECT id, status, payment_deadline IS NOT NULL AS odenis_muddeti_teyin_olunub FROM bookings WHERE id = 22;
+ id |  status   | odenis_muddeti_teyin_olunub 
+----+-----------+-----------------------------
+ 22 | confirmed | t
+(1 row)
+
+SELECT user_id, booking_id, type, title FROM notifications ORDER BY id DESC LIMIT 1;
+ user_id | booking_id |       type        |       title       
+---------+------------+-------------------+-------------------
+       9 |         22 | booking_confirmed | Sorğu təsdiqləndi
+(1 row)
+
+SELECT b.id, b.status, p.id AS payment_id FROM bookings b LEFT JOIN payments p ON p.booking_id = b.id WHERE b.id = 11;
+ id |  status   | payment_id 
+----+-----------+------------
+ 11 | confirmed |          ∅
+(1 row)
+
+BEGIN;
+BEGIN
+INSERT INTO payments (booking_id, commission_setting_id, amount, commission_amount, status)
+    SELECT b.id, cs.id,
+           (b.check_out - b.check_in) * b.price_per_night,
+           ROUND((b.check_out - b.check_in) * b.price_per_night * cs.rate_percent / 100, 2),
+           'held'
+    FROM bookings b
+    CROSS JOIN LATERAL (SELECT id, rate_percent FROM commission_settings
+                        WHERE effective_from <= now() ORDER BY effective_from DESC LIMIT 1) cs
+    WHERE b.id = 11;
+INSERT 0 1
+UPDATE bookings SET status = 'paid' WHERE id = 11;
+UPDATE 1
+INSERT INTO notifications (user_id, booking_id, type, channel, title, body)
+    VALUES (11, 11, 'payment_received', 'sms', 'Ödəniş qəbul olundu', 'Rezervasiya #11 üçün ödəniş qəbul olundu.');
+INSERT 0 1
+SAVEPOINT after_payment;
+SAVEPOINT
+INSERT INTO payouts (payment_id, payout_account_id, amount)
+    SELECT p.id, 2, p.amount - p.commission_amount FROM payments p WHERE p.booking_id = 11;
+psql:programmability_security.sql:383: ERROR:  BR-16: köçürmə yalnız buraxılmış (released) ödəniş üçün mümkündür
+CONTEXT:  PL/pgSQL function fn_check_payout() line 10 at RAISE
+ROLLBACK TO SAVEPOINT after_payment;
+ROLLBACK
+COMMIT;
+COMMIT
+SELECT b.id, b.status, p.amount, p.commission_amount, p.status AS payment_status,
+       (SELECT COUNT(*) FROM payouts po WHERE po.payment_id = p.id) AS payout_count
+FROM bookings b JOIN payments p ON p.booking_id = b.id WHERE b.id = 11;
+ id | status | amount | commission_amount | payment_status | payout_count 
+----+--------+--------+-------------------+----------------+--------------
+ 11 | paid   | 240.00 |             19.20 | held           |            0
+(1 row)
+
+SELECT id, status FROM bookings WHERE id = 22;
+ id |  status   
+----+-----------
+ 22 | confirmed
+(1 row)
+
+SELECT COUNT(*) AS payments_before FROM payments;
+ payments_before 
+-----------------
+              17
+(1 row)
+
+BEGIN;
+BEGIN
+UPDATE bookings SET status = 'paid' WHERE id = 22;
+UPDATE 1
+SELECT id, status FROM bookings WHERE id = 22;
+ id | status 
+----+--------
+ 22 | paid
+(1 row)
+
+INSERT INTO payments (booking_id, commission_setting_id, amount, commission_amount)
+    VALUES (22, 3, 270.00, 999.00);
+psql:programmability_security.sql:408: ERROR:  new row for relation "payments" violates check constraint "chk_payments_total"
+DETAIL:  Failing row contains (18, 22, 3, 270.00, 999.00, 0.00, held, 2026-12-18 02:05:32.925572+04).
+ROLLBACK;
+ROLLBACK
+SELECT id, status FROM bookings WHERE id = 22;
+ id |  status   
+----+-----------
+ 22 | confirmed
+(1 row)
+
+SELECT COUNT(*) AS payments_after FROM payments;
+ payments_after 
+----------------
+             17
+(1 row)
+
+SELECT listing_id, title, month, bookings, revenue
+FROM mv_monthly_listing_stats WHERE month = DATE '2027-01-01';
+ listing_id | title | month | bookings | revenue 
+------------+-------+-------+----------+---------
+(0 rows)
+
+REFRESH MATERIALIZED VIEW CONCURRENTLY mv_monthly_listing_stats;
+REFRESH MATERIALIZED VIEW
+SELECT listing_id, title, month, bookings, revenue
+FROM mv_monthly_listing_stats WHERE month = DATE '2027-01-01';
+ listing_id |       title       |   month    | bookings | revenue 
+------------+-------------------+------------+----------+---------
+          1 | Xınalıqda dağ evi | 2027-01-01 |        1 |  240.00
+(1 row)
+
+SELECT setseed(0.42);
+ setseed 
+---------
+ 
+(1 row)
+
+INSERT INTO audit_logs (actor_id, action, entity_type, entity_id, details, created_at)
+SELECT NULL,
+       'load_test',
+       (ARRAY['booking', 'listing', 'payment', 'user'])[1 + floor(random() * 4)::int],
+       1 + floor(random() * 20000)::int,
+       jsonb_build_object('seq', g),
+       TIMESTAMPTZ '2026-01-01 00:00+04' + random() * INTERVAL '340 days'
+FROM generate_series(1, 200000) AS g;
+INSERT 0 200000
+ANALYZE audit_logs;
+ANALYZE
+SELECT COUNT(*) AS audit_rows FROM audit_logs;
+ audit_rows 
+------------
+     200014
+(1 row)
+
+EXPLAIN ANALYZE
+SELECT id, action, created_at
+FROM audit_logs
+WHERE entity_type = 'booking' AND entity_id = 22
+ORDER BY created_at DESC;
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=5374.85..5375.08 rows=2 width=26) (actual time=8.733..10.621 rows=3 loops=1)
+   Workers Planned: 1
+   Workers Launched: 1
+   ->  Sort  (cost=4374.84..4374.84 rows=2 width=26) (actual time=6.805..6.806 rows=2 loops=2)
+         Sort Key: created_at DESC
+         Sort Method: quicksort  Memory: 25kB
+         Worker 0:  Sort Method: quicksort  Memory: 25kB
+         ->  Parallel Seq Scan on audit_logs  (cost=0.00..4374.83 rows=2 width=26) (actual time=2.562..6.776 rows=2 loops=2)
+               Filter: (((entity_type)::text = 'booking'::text) AND (entity_id = 22))
+               Rows Removed by Filter: 100006
+ Planning Time: 0.091 ms
+ Execution Time: 10.636 ms
+(12 rows)
+
+CREATE INDEX ix_audit_logs_entity ON audit_logs (entity_type, entity_id, created_at DESC);
+CREATE INDEX
+ANALYZE audit_logs;
+ANALYZE
+EXPLAIN ANALYZE
+SELECT id, action, created_at
+FROM audit_logs
+WHERE entity_type = 'booking' AND entity_id = 22
+ORDER BY created_at DESC;
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_audit_logs_entity on audit_logs  (cost=0.42..16.21 rows=3 width=26) (actual time=0.032..0.036 rows=3 loops=1)
+   Index Cond: (((entity_type)::text = 'booking'::text) AND (entity_id = 22))
+ Planning Time: 0.119 ms
+ Execution Time: 0.049 ms
+(4 rows)
+
+SELECT pg_size_pretty(pg_relation_size('ix_audit_logs_entity')) AS index_size,
+       pg_size_pretty(pg_relation_size('audit_logs'))           AS table_size;
+ index_size | table_size 
+------------+------------
+ 7952 kB    | 20 MB
+(1 row)
+
+DELETE FROM audit_logs WHERE action = 'load_test';
+DELETE 200000
+ANALYZE audit_logs;
+ANALYZE
+DO $$
+DECLARE r TEXT;
+BEGIN
+    FOREACH r IN ARRAY ARRAY['report_user', 'app_backend', 'kendim_report_viewer', 'kendim_app_user'] LOOP
+        IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
+            EXECUTE format('DROP OWNED BY %I', r);
+            EXECUTE format('DROP ROLE %I', r);
+        END IF;
+    END LOOP;
+END $$;
+DO
+CREATE ROLE kendim_report_viewer NOLOGIN;
+CREATE ROLE
+CREATE ROLE kendim_app_user      NOLOGIN;
+CREATE ROLE
+CREATE USER report_user PASSWORD 'report_demo_2026' IN ROLE kendim_report_viewer;
+CREATE ROLE
+CREATE USER app_backend PASSWORD 'app_demo_2026'    IN ROLE kendim_app_user;
+CREATE ROLE
+REVOKE ALL ON SCHEMA kendim FROM PUBLIC;
+REVOKE
+REVOKE ALL ON ALL TABLES IN SCHEMA kendim FROM PUBLIC;
+REVOKE
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+REVOKE
+GRANT USAGE ON SCHEMA kendim TO kendim_report_viewer;
+GRANT
+GRANT SELECT ON vw_region_performance, vw_public_listings, vw_public_user_directory,
+                mv_monthly_listing_stats, v_listing_summary
+      TO kendim_report_viewer;
+GRANT
+GRANT USAGE ON SCHEMA kendim TO kendim_app_user;
+GRANT
+GRANT SELECT ON regions, villages, village_highlights, village_photos, amenities,
+                listings, listing_photos, listing_amenities, listing_nearby_places,
+                availability_blocks, commission_settings,
+                v_listing_summary, vw_public_listings, vw_public_user_directory
+      TO kendim_app_user;
+GRANT
+GRANT SELECT, INSERT, UPDATE ON bookings, favorites, conversations, messages, reviews
+      TO kendim_app_user;
+GRANT
+GRANT SELECT, UPDATE (is_read) ON notifications TO kendim_app_user;
+GRANT
+GRANT SELECT (id, first_name, last_name, role, status, email_verified_at, phone_verified_at)
+      ON users TO kendim_app_user;
+GRANT
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA kendim TO kendim_app_user;
+GRANT
+GRANT EXECUTE ON PROCEDURE sp_create_booking(BIGINT, BIGINT, DATE, DATE, SMALLINT, BIGINT) TO kendim_app_user;
+GRANT
+GRANT EXECUTE ON FUNCTION fn_calculate_booking_price(BIGINT, DATE, DATE) TO kendim_app_user;
+GRANT
+GRANT DELETE ON favorites TO kendim_app_user;
+GRANT
+REVOKE UPDATE ON reviews FROM kendim_app_user;
+REVOKE
+SELECT t.tbl AS obyekt,
+       has_table_privilege('kendim_report_viewer', 'kendim.' || t.tbl, 'SELECT') AS report_select,
+       has_table_privilege('kendim_app_user', 'kendim.' || t.tbl, 'SELECT')      AS app_select,
+       has_table_privilege('kendim_app_user', 'kendim.' || t.tbl, 'INSERT')      AS app_insert,
+       has_table_privilege('kendim_app_user', 'kendim.' || t.tbl, 'UPDATE')      AS app_update,
+       has_table_privilege('kendim_app_user', 'kendim.' || t.tbl, 'DELETE')      AS app_delete
+FROM (VALUES ('vw_region_performance'), ('vw_public_listings'), ('listings'), ('bookings'),
+             ('favorites'), ('reviews'), ('payments'), ('payout_accounts'), ('audit_logs')) AS t(tbl);
+        obyekt         | report_select | app_select | app_insert | app_update | app_delete 
+-----------------------+---------------+------------+------------+------------+------------
+ vw_region_performance | t             | f          | f          | f          | f
+ vw_public_listings    | t             | t          | f          | f          | f
+ listings              | f             | t          | f          | f          | f
+ bookings              | f             | t          | t          | t          | f
+ favorites             | f             | t          | t          | t          | t
+ reviews               | f             | t          | t          | f          | f
+ payments              | f             | f          | f          | f          | f
+ payout_accounts       | f             | f          | f          | f          | f
+ audit_logs            | f             | f          | f          | f          | f
+(9 rows)
+
+SET ROLE report_user;
+SET
+SELECT current_user;
+ current_user 
+--------------
+ report_user
+(1 row)
+
+SELECT region, active_listings, turnover FROM vw_region_performance ORDER BY turnover DESC LIMIT 3;
+ region | active_listings | turnover 
+--------+-----------------+----------
+ Qax    |               1 |   760.00
+ Quba   |               2 |   680.00
+ Qəbələ |               1 |   450.00
+(3 rows)
+
+SELECT id, email FROM users LIMIT 1;
+psql:programmability_security.sql:555: ERROR:  permission denied for table users
+UPDATE listings SET price_per_night = 1 WHERE id = 1;
+psql:programmability_security.sql:556: ERROR:  permission denied for table listings
+RESET ROLE;
+RESET
+SET ROLE app_backend;
+SET
+SELECT current_user;
+ current_user 
+--------------
+ app_backend
+(1 row)
+
+SELECT id, first_name, status FROM users WHERE id = 7;
+ id | first_name | status 
+----+------------+--------
+  7 | Aynur      | active
+(1 row)
+
+INSERT INTO favorites (user_id, listing_id) VALUES (8, 10);
+INSERT 0 1
+SELECT password_hash FROM users WHERE id = 7;
+psql:programmability_security.sql:565: ERROR:  permission denied for table users
+SELECT * FROM payout_accounts;
+psql:programmability_security.sql:566: ERROR:  permission denied for table payout_accounts
+DELETE FROM bookings WHERE id = 15;
+psql:programmability_security.sql:567: ERROR:  permission denied for table bookings
+UPDATE reviews SET rating = 5 WHERE id = 8;
+psql:programmability_security.sql:568: ERROR:  permission denied for table reviews
+INSERT INTO audit_logs (action, entity_type, entity_id) VALUES ('fake', 'user', 1);
+psql:programmability_security.sql:569: ERROR:  permission denied for table audit_logs
+RESET ROLE;
+RESET
+ALTER TABLE bookings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE
+DROP POLICY IF EXISTS pol_bookings_select ON bookings;
+psql:programmability_security.sql:585: NOTICE:  policy "pol_bookings_select" for relation "bookings" does not exist, skipping
+DROP POLICY
+CREATE POLICY pol_bookings_select ON bookings
+    FOR SELECT TO kendim_app_user
+    USING (
+        guest_id = NULLIF(current_setting('kendim.current_user_id', true), '')::BIGINT
+        OR listing_id IN (SELECT id FROM listings
+                          WHERE owner_id = NULLIF(current_setting('kendim.current_user_id', true), '')::BIGINT)
+    );
+CREATE POLICY
+DROP POLICY IF EXISTS pol_bookings_insert ON bookings;
+psql:programmability_security.sql:594: NOTICE:  policy "pol_bookings_insert" for relation "bookings" does not exist, skipping
+DROP POLICY
+CREATE POLICY pol_bookings_insert ON bookings
+    FOR INSERT TO kendim_app_user
+    WITH CHECK (guest_id = NULLIF(current_setting('kendim.current_user_id', true), '')::BIGINT);
+CREATE POLICY
+DROP POLICY IF EXISTS pol_bookings_update ON bookings;
+psql:programmability_security.sql:599: NOTICE:  policy "pol_bookings_update" for relation "bookings" does not exist, skipping
+DROP POLICY
+CREATE POLICY pol_bookings_update ON bookings
+    FOR UPDATE TO kendim_app_user
+    USING (listing_id IN (SELECT id FROM listings
+                          WHERE owner_id = NULLIF(current_setting('kendim.current_user_id', true), '')::BIGINT));
+CREATE POLICY
+SET ROLE app_backend;
+SET
+SET kendim.current_user_id = '7';
+SET
+SELECT id, listing_id, guest_id, status FROM bookings ORDER BY id;
+ id | listing_id | guest_id |  status  
+----+------------+----------+----------
+  1 |          1 |        7 | paid_out
+  7 |          8 |        7 | disputed
+ 15 |          3 |        7 | pending
+ 21 |         12 |        7 | paid_out
+(4 rows)
+
+SET kendim.current_user_id = '6';
+SET
+SELECT id, listing_id, guest_id, status FROM bookings ORDER BY id;
+ id | listing_id | guest_id |   status    
+----+------------+----------+-------------
+  7 |          8 |        7 | disputed
+  8 |         10 |        3 | paid_out
+ 18 |         10 |        9 | in_progress
+(3 rows)
+
+INSERT INTO bookings (listing_id, guest_id, check_in, check_out, guests_count, price_per_night)
+VALUES (1, 7, '2027-04-01', '2027-04-03', 2, 80.00);
+psql:programmability_security.sql:613: ERROR:  new row violates row-level security policy for table "bookings"
+RESET kendim.current_user_id;
+RESET
+RESET ROLE;
+RESET
+SELECT COUNT(*) AS admin_gorur FROM bookings;
+ admin_gorur 
+-------------
+          22
+(1 row)
+
